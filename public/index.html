@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PianoLab Studio 2.3</title>
+  <title>PianoLab Studio 2.4</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -139,6 +139,12 @@
       <b id="sightTimer"></b>
     </div>
 
+    <div id="scaleBar" hidden>
+      <label>Giọng <select id="scaleKey"></select></label>
+      <label>Loại <select id="scaleType"></select></label>
+      <label>Kiểu chạy <select id="scaleMotion"></select></label>
+    </div>
+
     <div id="course">
       <div id="steps"></div>
       <p id="lessonTip"></p>
@@ -210,7 +216,8 @@
           <label>Bù trễ (ms) <input type="number" id="offset" min="-250" max="250" value="0"></label>
           <label><input id="tick" type="checkbox" checked> Đếm nhịp</label>
           <label><input id="gradeDur" type="checkbox"> Chấm trường độ</label>
-          <label>Âm lượng <input type="range" id="vol" value="55" aria-label="Âm lượng"></label>
+          <label>Âm lượng đàn <input type="range" id="vol" value="80" aria-label="Âm lượng đàn"></label>
+          <label>Âm lượng nhịp <input type="range" id="clickVol" value="45" aria-label="Âm lượng đếm nhịp"></label>
           <select id="names" aria-label="Tên nốt">
             <option>Đô Rê Mi</option>
             <option>C D E</option>
@@ -236,6 +243,7 @@
           <button id="center">Về Đô giữa</button>
           <label><input type="checkbox" id="sheet" checked> Khuông nhạc</label>
           <label><input type="checkbox" id="staffLabels"> Tên nốt trên khuông</label>
+          <label><input type="checkbox" id="hideKeys"> Ẩn phím ảo</label>
           <span class="violet">● Trái</span>
           <b>● Phải</b>
         </section>
@@ -251,6 +259,7 @@
       </div>
 
       <div id="staff"></div>
+      <div id="countOverlay" hidden><div class="count-ring"><strong id="countNum">4</strong><small id="countMeta"></small></div></div>
       <aside id="tips"></aside>
       <div id="scroll">
         <div id="rack">

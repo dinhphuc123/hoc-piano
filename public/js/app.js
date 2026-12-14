@@ -26,6 +26,7 @@ import {
   getTechnique,
 } from './practice.js';
 import { generateAuralQuestion, computeGradeProgress } from './aural.js';
+import { KEYS_12, SCALE_TYPES, MOTIONS, isScaleLab, generateScaleExercise } from './scales.js';
 
 const $ = (id) => document.getElementById(id);
 const CODES = 'awsedftgyhujkolp;';
@@ -46,6 +47,7 @@ let userSong = null;
 let savedSongs = [];
 let currentSavedSongId = null;
 let sightSong = generateSightReading(1);
+let scaleSong = generateScaleExercise(0, 'major', 'right');
 let hand = 'right';
 let wide = 36;
 let low = 48;
@@ -119,6 +121,7 @@ function getGroups(id) {
   if (isCourse(id)) return getCourseTask(id, step);
   if (isLibrarySong(id)) return filterTimedGroups(getLibrarySong(id).groups);
   if (isSightReading(id)) return filterTimedGroups(sightSong.groups);
+  if (isScaleLab(id)) return filterTimedGroups(scaleSong.groups);
   if (isTechnique(id)) return filterTimedGroups(getTechnique(id).groups);
   if (id === 42) return filterTimedGroups(imported);
   const right = getOriginalGroups(id);
@@ -130,7 +133,7 @@ function getGroups(id) {
 }
 
 function isTimedSong(id) {
-  return id === 42 || isLibrarySong(id) || isSightReading(id) || isTechnique(id);
+  return id === 42 || isLibrarySong(id) || isSightReading(id) || isTechnique(id) || isScaleLab(id);
 }
 
 function buildAccompEvents(id, bpm, first, to) {
@@ -179,6 +182,7 @@ function getRawClicks(id) {
   if (id === 42) return imported.clicks;
   if (isLibrarySong(id)) return getLibrarySong(id).groups.clicks;
   if (isSightReading(id)) return sightSong.groups.clicks;
+  if (isScaleLab(id)) return scaleSong.groups.clicks;
   if (isTechnique(id)) return getTechnique(id).groups.clicks;
   return null;
 }
@@ -657,6 +661,8 @@ function reset(again = false) {
   $('summary').hidden = $('next').hidden = true;
 
   $('sightBar').hidden = !isSightReading(id);
+  $('scaleBar').hidden = !isScaleLab(id);
+  $('countOverlay').hidden = true;
 
   if (isLibrarySong(id)) {
     const song = getLibrarySong(id);
@@ -667,6 +673,10 @@ function reset(again = false) {
     $('title').textContent = sightSong.title;
     $('tag').textContent = `THỊ TẤU · ${sightSong.sig} · ${sightSong.level.toUpperCase()}`;
     $('goal').textContent = sightSong.desc;
+  } else if (isScaleLab(id)) {
+    $('title').textContent = scaleSong.title;
+    $('tag').textContent = `PHÒNG GAM & HỢP ÂM · ${scaleSong.sig}`;
+    $('goal').textContent = scaleSong.desc;
   } else if (isTechnique(id)) {
     const tech = getTechnique(id);
     $('title').textContent = tech.title;
@@ -785,7 +795,15 @@ function loop() {
         }
       }
       if (last !== j) {
-        msg(j < 0 ? 'Đếm vào · ' + -j : `Ô nhịp ${s.bars[j]} · ${target(j)}`);
+        if (j < 0) {
+          $('countOverlay').hidden = false;
+          $('countNum').textContent = String(-j);
+          $('countMeta').textContent = `${$('tempo').value} ${$('speed').textContent} · ${s.G[0].sig || '4/4'}`;
+          msg('Đếm vào · ' + -j);
+        } else {
+          $('countOverlay').hidden = true;
+          msg(`Ô nhịp ${s.bars[j]} · ${target(j)}`);
+        }
         last = j;
       }
       render(x, t);
@@ -916,9 +934,12 @@ function choose(i, resume = false) {
     return;
   }
   step = 0;
-  if (isLibrarySong(i) || isSightReading(i) || isTechnique(i)) {
+  if (isLibrarySong(i) || isSightReading(i) || isTechnique(i) || isScaleLab(i)) {
     currentSavedSongId = null;
-    $('hand').value = isSightReading(i) && +$('sightLevel').value < 3 ? 'right' : 'both';
+    $('hand').value =
+      (isSightReading(i) && +$('sightLevel').value < 3) || (isScaleLab(i) && $('scaleMotion').value === 'right')
+        ? 'right'
+        : 'both';
     $('tempo').value = 100;
     $('mode').value = 'wait';
   } else {
@@ -968,6 +989,7 @@ function showCourse() {
 
   const practiceHtml =
     '<h4>🎯 Luyện kỹ thuật & Thị tấu</h4>' +
+    `<button class="${id === 220 ? 'sel' : ''}" data-day="220"><span>🎹</span>Phòng Gam & Hợp âm (12 giọng)</button>` +
     `<button class="${id === 200 ? 'sel' : ''}" data-day="200"><span>🎲</span>Thị tấu (Sight-Reading)</button>` +
     TECHNIQUE_EXERCISES.map(
       (ex) => `<button class="${id === ex.id ? 'sel' : ''}" data-day="${ex.id}"><span>⚡</span>${ex.title}</button>`
@@ -1486,8 +1508,21 @@ for (const id of ['mode', 'tempo', 'offset', 'names']) {
     buildEarChoices();
   };
 }
+// Populate Scale Lab selects
+KEYS_12.forEach((k, idx) => $('scaleKey').add(new Option(k.name, String(idx))));
+SCALE_TYPES.forEach((t) => $('scaleType').add(new Option(t.name, t.id)));
+MOTIONS.forEach((m) => $('scaleMotion').add(new Option(m.name, m.id)));
+for (const elId of ['scaleKey', 'scaleType', 'scaleMotion']) {
+  $(elId).onchange = () => {
+    scaleSong = generateScaleExercise(+$('scaleKey').value, $('scaleType').value, $('scaleMotion').value);
+    choose(220);
+  };
+}
+
 $('reset').onclick = () => reset();
 $('vol').oninput = () => audio.setVolume($('vol').value / 100);
+$('clickVol').oninput = () => audio.setClickVolume($('clickVol').value / 100);
+$('hideKeys').onchange = () => ($('keys').hidden = $('hideKeys').checked);
 
 window.onkeydown = (e) => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
@@ -2000,7 +2035,7 @@ async function boot() {
   await refreshSavedSongs();
   const validId =
     Number.isInteger(data.id) &&
-    ((data.id >= 0 && data.id <= 41) || isLibrarySong(data.id) || isSightReading(data.id) || isTechnique(data.id))
+    ((data.id >= 0 && data.id <= 41) || isLibrarySong(data.id) || isSightReading(data.id) || isTechnique(data.id) || isScaleLab(data.id))
       ? data.id
       : 1;
   choose(validId, true);

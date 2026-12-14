@@ -12,6 +12,7 @@ export class AudioEngine {
     this.sustained = new Set();
     this.samples = new Map();
     this.volume = 0.8;
+    this.clickVolume = 0.45;
     this.preset = 'piano';
     this.pedalActive = false;
     this.onVoiceOff = null;
@@ -59,6 +60,10 @@ export class AudioEngine {
   setVolume(v) {
     this.volume = v;
     if (this.master) this.master.gain.value = v;
+  }
+
+  setClickVolume(v) {
+    this.clickVolume = v;
   }
 
   setPreset(p) {
@@ -124,11 +129,11 @@ export class AudioEngine {
     const g = ctx.createGain();
     const os = [];
 
-    // Metronome click
+    // Metronome click (independent clickVolume)
     if (k === 'click') {
-      g.connect(this.master);
+      g.connect(ctx.destination);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.24 * vel, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0001, 0.35 * this.clickVolume * vel), t + 0.003);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
       const o = ctx.createOscillator();
       o.type = 'triangle';

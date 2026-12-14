@@ -7,6 +7,7 @@ import { generateSightReading, TECHNIQUE_EXERCISES } from './public/js/practice.
 import { matchesChordChroma } from './public/js/mic.js';
 import { renderStaffSvg } from './public/js/staff.js';
 import { generateAuralQuestion, computeGradeProgress } from './public/js/aural.js';
+import { generateScaleExercise } from './public/js/scales.js';
 
 test('score: onset accuracy and timing', () => {
   const targets = [
@@ -100,4 +101,13 @@ test('grade progress computes Prep, Grade 1, and Grade 2 percentages', () => {
   const res = computeGradeProgress({ done: [1, 2, 3, 4, 5, 6, 7], best: { '201/0/right/wait/100': 100 }, ear: 5 });
   assert.equal(res.length, 3);
   assert.ok(res[0].pct >= 80 && res[0].pct <= 100);
+});
+
+test('scale lab generates valid 1-hand, parallel, and contrary exercises across keys', () => {
+  const r1 = generateScaleExercise(1, 'major', 'right');
+  const r2 = generateScaleExercise(0, 'harmonic', 'parallel');
+  const r3 = generateScaleExercise(5, 'arpeggio', 'contrary');
+  assert.equal(r1.groups[0].length, 1);
+  assert.equal(r2.groups[0].length, 2);
+  assert.ok(r3.groups.length >= 13);
 });
