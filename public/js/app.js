@@ -191,7 +191,11 @@ function updatePedal() {
 }
 
 function playNote(k, n, duration = 0, velocity = 95) {
-  audio.play(k, n, duration, velocity);
+  if (midiOutDevice && k !== 'click' && !String(k).startsWith('m')) {
+    sendMidiOut(n, duration, velocity);
+  } else {
+    audio.play(k, n, duration, velocity);
+  }
   if (buttons[n] && k !== 'click' && !String(k).startsWith('ear')) {
     buttons[n].classList.add('lit');
   }
@@ -213,6 +217,7 @@ function clearAll() {
   pedal = keyboardPedal = midiPedal = false;
   updatePedal();
   [...audio.voices.keys()].forEach((k) => audio.off(k));
+  if (midiOutDevice) try { midiOutDevice.send([0xb0, 123, 0]); } catch {}
   buttons.forEach((b) => b?.classList.remove('hint', 'bad', 'lit'));
 }
 
@@ -773,7 +778,10 @@ function loop() {
       while (accompCursor < accompEvents.length && accompEvents[accompCursor].ms <= t) {
         const ac = accompEvents[accompCursor++];
         if (t - ac.ms < 120) {
-          for (const n of ac.notes) audio.play('acc' + n, n, ac.duration, ac.velocity);
+          for (const n of ac.notes) {
+            if (midiOutDevice) sendMidiOut(n, ac.duration, ac.velocity);
+            else audio.play('acc' + n, n, ac.duration, ac.velocity);
+          }
         }
       }
       if (last !== j) {
@@ -1730,6 +1738,24 @@ $('samples').onchange = async (e) => {
 
 let midiAccess;
 let midiDevice;
+let midiOutDevice = null;
+
+function sendMidiOut(n, duration = 0, velocity = 95) {
+  if (!midiOutDevice || n < 21 || n > 108) return;
+  const v = Math.min(127, Math.max(1, Math.round(velocity)));
+  try {
+    midiOutDevice.send([0x90, n, v]);
+    setTimeout(() => {
+      try { midiOutDevice?.send([0x80, n, 0]); } catch {}
+    }, Math.max(80, duration || 450));
+  } catch {}
+}
+
+function selectMidiOut() {
+  if (midiOutDevice) try { midiOutDevice.send([0xb0, 123, 0]); } catch {}
+  midiOutDevice = midiAccess?.outputs.get($('midiOut').value) || null;
+  info(midiOutDevice ? 'Phát tiếng ra đàn: ' + midiOutDevice.name : 'Phát tiếng ra loa máy tính.');
+}
 
 function onMidiMessage(e) {
   if (document.body.classList.contains('real')) return;
@@ -1773,9 +1799,21 @@ function refreshMidi() {
       selectMidiDevice();
     }
   }
+  const oldOut = midiOutDevice?.id;
+  $('midiOut').replaceChildren(new Option('Loa máy tính', ''));
+  for (const d of midiAccess.outputs.values()) {
+    if (d.state !== 'disconnected') $('midiOut').add(new Option(d.name, d.id));
+  }
+  if (oldOut && midiAccess.outputs.has(oldOut) && midiAccess.outputs.get(oldOut).state !== 'disconnected') {
+    $('midiOut').value = oldOut;
+    midiOutDevice = midiAccess.outputs.get(oldOut);
+  } else if (oldOut) {
+    midiOutDevice = null;
+  }
 }
 
 $('devices').onchange = selectMidiDevice;
+$('midiOut').onchange = selectMidiOut;
 $('connect').onclick = async () => {
   try {
     audio.ensureContext();
