@@ -158,14 +158,16 @@ function isTimedSong(id) {
 
 function buildAccompEvents(id, bpm, first, to) {
   if (hand === 'both' || !$('autoAccomp').checked) return [];
+  const shift = Number($('transpose')?.value) || 0;
+  const shiftNotes = (arr) => arr.map((n) => Math.max(21, Math.min(108, n + shift)));
   if (isCourse(id)) {
     const B = 60000 / bpm;
     const rows = getCourseLesson(id);
     const full = rows.flatMap(({ mel, bass }) =>
       step === 0
-        ? mel.map((_, i) => (i === 0 ? bass : []))
+        ? mel.map((_, i) => (i === 0 ? shiftNotes(bass) : []))
         : step === 1
-        ? mel.map((n) => [n])
+        ? mel.map((n) => shiftNotes([n]))
         : []
     );
     return full
@@ -193,7 +195,7 @@ function buildAccompEvents(id, bpm, first, to) {
     .map((g) => {
       const notes = g.filter((n) => (hand === 'right' ? n < 60 : n >= 60));
       const dur = notes.length ? Math.max(...notes.map((n) => g.details?.[n]?.duration || g.beat * 0.8)) * scale : 0;
-      return { ms: (g.ms - startMs) * scale, notes, duration: dur, velocity: 68 };
+      return { ms: (g.ms - startMs) * scale, notes: shiftNotes(notes), duration: dur, velocity: 68 };
     })
     .filter((e) => e.notes.length);
 }
@@ -238,6 +240,7 @@ function clearAll() {
   waitingChord = false;
   mouseKeys.clear();
   cancelAnimationFrame(frame);
+  $('countOverlay').hidden = true;
   pedal = keyboardPedal = midiPedal = false;
   updatePedal();
   [...audio.voices.keys()].forEach((k) => audio.off(k));
@@ -639,7 +642,7 @@ function render(x, time) {
 }
 
 function lock(v) {
-  for (const id of ['tempo', 'offset', 'mode', 'names', 'range', 'hand', 'slice', 'a', 'b', 'rounds', 'whole']) {
+  for (const id of ['tempo', 'offset', 'mode', 'names', 'transpose', 'range', 'hand', 'slice', 'a', 'b', 'rounds', 'rampSpeed', 'whole']) {
     $(id).disabled = v;
   }
 }
@@ -954,10 +957,10 @@ function finish() {
 }
 
 // Course & Sidebar
-let previewTimer = 0;
+let previewTimers = [];
 function stopPreview() {
-  clearTimeout(previewTimer);
-  previewTimer = 0;
+  previewTimers.forEach((id) => clearTimeout(id));
+  previewTimers = [];
   for (const k of [...audio.voices.keys()]) if (String(k).startsWith('pv')) audio.off(k);
 }
 
@@ -1650,9 +1653,11 @@ $('libGrid').onclick = (e) => {
     const sample = g.slice(0, 8);
     const t0 = sample[0].ms;
     sample.forEach((notes, idx) => {
-      previewTimer = setTimeout(() => {
-        notes.forEach((n) => playNote('pv' + idx + '-' + n, n, (notes.details?.[n]?.duration || 400) * 0.9, 85));
-      }, notes.ms - t0);
+      previewTimers.push(
+        setTimeout(() => {
+          notes.forEach((n) => playNote('pv' + idx + '-' + n, n, (notes.details?.[n]?.duration || 400) * 0.9, 85));
+        }, notes.ms - t0)
+      );
     });
   }
 };
