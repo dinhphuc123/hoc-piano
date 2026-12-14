@@ -82,6 +82,8 @@ let timerG = 0;
 let realMicIndex = 0;
 let sightExamTimer = 0;
 let auralQ = null;
+let combo = 0;
+let maxCombo = 0;
 
 const buttons = [];
 const centers = [];
@@ -117,19 +119,37 @@ function filterTimedGroups(raw) {
     .filter((g) => g.length);
 }
 
-function getGroups(id) {
-  if (isCourse(id)) return getCourseTask(id, step);
-  if (isLibrarySong(id)) return filterTimedGroups(getLibrarySong(id).groups);
-  if (isSightReading(id)) return filterTimedGroups(sightSong.groups);
-  if (isScaleLab(id)) return filterTimedGroups(scaleSong.groups);
-  if (isTechnique(id)) return filterTimedGroups(getTechnique(id).groups);
-  if (id === 42) return filterTimedGroups(imported);
-  const right = getOriginalGroups(id);
-  if (hand === 'right') return right;
-  return right.map((g) => {
-    const left = g.map((n) => n - 24);
-    return hand === 'left' ? left : left.concat(g);
+function transposeGroups(groups) {
+  const shift = Number($('transpose')?.value) || 0;
+  if (!shift) return groups;
+  return groups.map((g) => {
+    const shifted = g.map((n) => Math.max(21, Math.min(108, n + shift)));
+    const details = g.details
+      ? Object.fromEntries(g.map((n, idx) => [shifted[idx], g.details[n]]))
+      : undefined;
+    return Object.assign(shifted, { ms: g.ms, bar: g.bar, beat: g.beat, sig: g.sig, details });
   });
+}
+
+function getGroups(id) {
+  let res;
+  if (isCourse(id)) res = getCourseTask(id, step);
+  else if (isLibrarySong(id)) res = filterTimedGroups(getLibrarySong(id).groups);
+  else if (isSightReading(id)) res = filterTimedGroups(sightSong.groups);
+  else if (isScaleLab(id)) res = filterTimedGroups(scaleSong.groups);
+  else if (isTechnique(id)) res = filterTimedGroups(getTechnique(id).groups);
+  else if (id === 42) res = filterTimedGroups(imported);
+  else {
+    const right = getOriginalGroups(id);
+    res =
+      hand === 'right'
+        ? right
+        : right.map((g) => {
+            const left = g.map((n) => n - 24);
+            return hand === 'left' ? left : left.concat(g);
+          });
+  }
+  return transposeGroups(res);
 }
 
 function isTimedSong(id) {
@@ -250,12 +270,18 @@ function press(k, n, velocity = 95, fromMic = false) {
   const r = s.input('down', k, n, t);
   waitingChord = r === 'hold';
   if (r === 'wrong') {
+    combo = 0;
+    $('combo').hidden = true;
     buttons[n]?.classList.add('bad');
     msg('Thử lại · ' + target(s.index));
     if (s.retries >= 2) s.G[s.index].forEach((x) => buttons[x]?.classList.add('hint'));
   }
   if (r === 'hold') msg('Giữ đủ các nốt đích. Dùng chuột thì bấm lần lượt từng nốt.');
   if (r === 'ok') {
+    combo++;
+    maxCombo = Math.max(maxCombo, combo);
+    $('combo').hidden = combo < 2;
+    $('combo').textContent = `🔥 Combo ×${combo}`;
     buttons.forEach((b) => b?.classList.remove('hint'));
     if (s.index === s.G.length) {
       finish();
@@ -263,6 +289,18 @@ function press(k, n, velocity = 95, fromMic = false) {
     }
     msg('✓ Tiếp theo · ' + target(s.index));
     render(s.index);
+  }
+  if (mode() === 'beat') {
+    const expected = s.G[Math.min(s.G.length - 1, Math.max(0, Math.floor(s.position(t))))];
+    if (expected?.includes(n)) {
+      combo++;
+      maxCombo = Math.max(maxCombo, combo);
+      $('combo').hidden = combo < 2;
+      $('combo').textContent = `🔥 Combo ×${combo}`;
+    } else {
+      combo = 0;
+      $('combo').hidden = true;
+    }
   }
 }
 
@@ -617,6 +655,9 @@ function reset(again = false) {
   lock(false);
   cursor = 0;
   last = -1;
+  combo = 0;
+  maxCombo = 0;
+  $('combo').hidden = true;
 
   const id = data.id;
   const bpm = Math.max(36, Math.min(160, +$('tempo').value || 72));
@@ -839,6 +880,9 @@ function finish() {
 
   if (sectionMode && lap < rounds) {
     lap++;
+    if ($('rampSpeed').checked) {
+      $('tempo').value = String(Math.min(160, (+$('tempo').value || 72) + 5));
+    }
     begin(false, true);
     return;
   }
@@ -1642,7 +1686,7 @@ $('next').onclick = () => {
 };
 $('go').onclick = () => (state === 'run' ? pause() : begin());
 $('demo').onclick = () => (state === 'demo' ? reset() : begin(true));
-for (const id of ['mode', 'tempo', 'offset', 'names']) {
+for (const id of ['mode', 'tempo', 'offset', 'names', 'transpose']) {
   $(id).onchange = () => {
     reset();
     buildEarChoices();

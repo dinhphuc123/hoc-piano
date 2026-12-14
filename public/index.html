@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PianoLab Studio 2.5</title>
+  <title>PianoLab Studio 2.6</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -242,6 +242,15 @@
             <option>Đô Rê Mi</option>
             <option>C D E</option>
           </select>
+          <label>Dịch giọng
+            <select id="transpose" aria-label="Dịch giọng">
+              <option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option>
+              <option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option>
+              <option value="0" selected>0 (Gốc)</option>
+              <option value="1">+1</option><option value="2">+2</option><option value="3">+3</option>
+              <option value="4">+4</option><option value="5">+5</option><option value="6">+6</option>
+            </select>
+          </label>
         </section>
         <section>
           <label>Phím
@@ -272,6 +281,7 @@
           <label>Từ nhóm <input id="a" type="number" value="1" min="1"></label>
           <label>đến <input id="b" type="number" min="1"></label>
           <label>Lượt <input type="number" min="1" max="10" id="rounds" value="3"></label>
+          <label><input type="checkbox" id="rampSpeed"> Tăng tốc +5%/lượt</label>
           <button id="whole">Cả bài</button>
           <button id="waltz">Thử nhịp 3/4</button>
           <b id="lap"></b>
@@ -289,6 +299,7 @@
       </div>
       <aside>
         <span id="msg" role="status"></span>
+        <span id="combo" hidden></span>
         <b id="count"></b>
       </aside>
       <progress id="progress" value="0" max="1"></progress>
