@@ -910,9 +910,100 @@ function finish() {
 }
 
 // Course & Sidebar
+let previewTimer = 0;
+function stopPreview() {
+  clearTimeout(previewTimer);
+  previewTimer = 0;
+  for (const k of [...audio.voices.keys()]) if (String(k).startsWith('pv')) audio.off(k);
+}
+
+const LIB_KEY_MAP = { 100: 0, 101: 0, 102: 11, 103: 0, 104: 3, 105: 0, 106: 0, 107: 1, 201: 0, 202: 1, 203: 11, 204: 3, 205: 0, 206: 0, 207: 0, 208: 0, 209: 0, 210: 0 };
+
+function renderLibraryHub() {
+  const q = ($('libSearch').value || '').trim().toLowerCase();
+  const cat = $('libCat').value;
+  const lvl = $('libLvl').value;
+  const favs = new Set(data.favorites || []);
+
+  const items = [
+    ...SONG_LIBRARY.map((sg) => ({
+      id: sg.id,
+      title: sg.title,
+      sub: sg.composer,
+      level: sg.level,
+      sig: sg.sig,
+      bpm: sg.bpm,
+      desc: sg.desc,
+      cat: sg.id === 105 || sg.id === 106 ? 'folk' : 'classic',
+      groups: sg.groups,
+    })),
+    ...TECHNIQUE_EXERCISES.map((ex) => ({
+      id: ex.id,
+      title: ex.title,
+      sub: ex.category,
+      level: ex.level,
+      sig: ex.sig,
+      bpm: ex.bpm,
+      desc: ex.desc,
+      cat: 'tech',
+      groups: ex.groups,
+    })),
+  ].filter((it) => {
+    if (cat === 'fav' && !favs.has(it.id)) return false;
+    if (cat !== 'all' && cat !== 'fav' && it.cat !== cat) return false;
+    if (lvl !== 'all' && it.level !== lvl) return false;
+    if (q && !`${it.title} ${it.sub} ${it.desc}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!items.length) {
+    $('libGrid').innerHTML = '<p>Không tìm thấy bài phù hợp. Thử đổi từ khóa hoặc bộ lọc.</p>';
+    return;
+  }
+
+  $('libGrid').innerHTML = items
+    .map((it) => {
+      const kIdx = LIB_KEY_MAP[it.id] ?? 0;
+      const isFav = favs.has(it.id);
+      return `<div class="lib-card">
+        <div class="lib-card-head">
+          <div><h3>${it.title}</h3><small>${it.sub}</small></div>
+          <button class="fav-btn ${isFav ? 'on' : ''}" data-fav="${it.id}" aria-label="Yêu thích">${isFav ? '★' : '☆'}</button>
+        </div>
+        <div class="lib-badges">
+          <span>${it.level}</span>
+          <span>Giọng ${KEYS_12[kIdx].name.split(' ')[0]}</span>
+          <span>Nhịp ${it.sig}</span>
+          <span>${it.bpm} BPM</span>
+        </div>
+        <small>${it.desc}</small>
+        <div class="lib-actions">
+          <button data-pv="${it.id}">▷ Nghe thử</button>
+          <button data-warm="${kIdx}">🔥 Khởi động</button>
+          <button class="lib-play" data-open="${it.id}">▶ Tập ngay</button>
+        </div>
+      </div>`;
+    })
+    .join('');
+}
+
+function openLibraryHub() {
+  pause();
+  stopPreview();
+  document.body.classList.add('onboard');
+  $('day0').hidden = true;
+  $('libraryView').hidden = false;
+  $('tag').textContent = 'THƯ VIỆN BÀI NHẠC & KỸ THUẬT';
+  $('title').textContent = 'Khám phá Thư viện';
+  $('goal').textContent = 'Tìm bài theo thể loại, cấp độ, nghe thử nhanh hoặc khởi động đúng giọng trước khi tập.';
+  renderLibraryHub();
+}
+
 function openDay0() {
   pause();
+  stopPreview();
   document.body.classList.add('onboard');
+  $('libraryView').hidden = true;
   $('day0').hidden = false;
   $('tag').textContent = 'NHẬP MÔN · DÀNH CHO NGƯỜI MỚI HOÀN TOÀN';
   $('title').textContent = 'Ngày 0 · Bắt đầu từ số 0';
@@ -922,8 +1013,10 @@ function openDay0() {
 }
 
 function choose(i, resume = false) {
+  stopPreview();
   document.body.classList.remove('onboard');
   $('day0').hidden = true;
+  $('libraryView').hidden = true;
   clearRange();
   $('next').textContent = 'Bài sau →';
   if (isCourse(i)) {
@@ -1471,6 +1564,53 @@ $('studio6').onclick = () => {
   $('mode').value = 'free';
   reset();
   $('sidebar').classList.remove('open');
+};
+$('openLibBtn').onclick = () => {
+  openLibraryHub();
+  $('sidebar').classList.remove('open');
+};
+for (const id of ['libSearch', 'libCat', 'libLvl']) {
+  $(id).oninput = $(id).onchange = renderLibraryHub;
+}
+$('libGrid').onclick = (e) => {
+  const fav = e.target.closest('[data-fav]');
+  if (fav) {
+    const id = +fav.dataset.fav;
+    data.favorites ??= [];
+    const idx = data.favorites.indexOf(id);
+    if (idx >= 0) data.favorites.splice(idx, 1);
+    else data.favorites.push(id);
+    save();
+    renderLibraryHub();
+    return;
+  }
+  const warm = e.target.closest('[data-warm]');
+  if (warm) {
+    const kIdx = +warm.dataset.warm;
+    $('scaleKey').value = String(kIdx);
+    scaleSong = generateScaleExercise(kIdx, $('scaleType').value, $('scaleMotion').value);
+    choose(220);
+    return;
+  }
+  const open = e.target.closest('[data-open]');
+  if (open) {
+    choose(+open.dataset.open);
+    return;
+  }
+  const pv = e.target.closest('[data-pv]');
+  if (pv) {
+    stopPreview();
+    const id = +pv.dataset.pv;
+    const g = (isLibrarySong(id) ? getLibrarySong(id) : getTechnique(id))?.groups;
+    if (!g) return;
+    const sample = g.slice(0, 8);
+    const t0 = sample[0].ms;
+    sample.forEach((notes, idx) => {
+      previewTimer = setTimeout(() => {
+        notes.forEach((n) => playNote('pv' + idx + '-' + n, n, (notes.details?.[n]?.duration || 400) * 0.9, 85));
+      }, notes.ms - t0);
+    });
+  }
 };
 
 // Populate lesson dropdown
