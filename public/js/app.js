@@ -67,6 +67,8 @@ let secret = null;
 let staffIndex = -1;
 let lap = 1;
 let clickIndex = 0;
+let accompEvents = [];
+let accompCursor = 0;
 let history = [];
 let sectionMode = false;
 let rounds = 1;
@@ -129,6 +131,48 @@ function getGroups(id) {
 
 function isTimedSong(id) {
   return id === 42 || isLibrarySong(id) || isSightReading(id) || isTechnique(id);
+}
+
+function buildAccompEvents(id, bpm, first, to) {
+  if (hand === 'both' || !$('autoAccomp').checked) return [];
+  if (isCourse(id)) {
+    const B = 60000 / bpm;
+    const rows = getCourseLesson(id);
+    const full = rows.flatMap(({ mel, bass }) =>
+      step === 0
+        ? mel.map((_, i) => (i === 0 ? bass : []))
+        : step === 1
+        ? mel.map((n) => [n])
+        : []
+    );
+    return full
+      .slice(first, to)
+      .map((notes, i) => ({ ms: i * B, notes, duration: B * 0.85, velocity: 70 }))
+      .filter((e) => e.notes.length);
+  }
+  const raw = isLibrarySong(id)
+    ? getLibrarySong(id).groups
+    : isTechnique(id)
+    ? getTechnique(id).groups
+    : isSightReading(id)
+    ? sightSong.groups
+    : id === 42
+    ? imported
+    : null;
+  if (!raw || !raw.length) return [];
+  const scale = 100 / bpm;
+  const activeGroups = getGroups(id).slice(first, to);
+  if (!activeGroups.length) return [];
+  const startMs = activeGroups[0].ms;
+  const endMs = activeGroups.at(-1).ms + activeGroups.at(-1).beat * 2;
+  return raw
+    .filter((g) => g.ms >= startMs - 10 && g.ms <= endMs)
+    .map((g) => {
+      const notes = g.filter((n) => (hand === 'right' ? n < 60 : n >= 60));
+      const dur = notes.length ? Math.max(...notes.map((n) => g.details?.[n]?.duration || g.beat * 0.8)) * scale : 0;
+      return { ms: (g.ms - startMs) * scale, notes, duration: dur, velocity: 68 };
+    })
+    .filter((e) => e.notes.length);
 }
 
 function getRawClicks(id) {
@@ -581,6 +625,8 @@ function reset(again = false) {
   $('speed').textContent = isTimedSong(id) ? 'Tempo %' : 'BPM';
   const allGroups = getGroups(id);
   const pair = bounds(allGroups.length);
+  accompEvents = buildAccompEvents(id, bpm, pair[0], pair[1]);
+  accompCursor = 0;
   s = createSession({
     groups: allGroups,
     clicks: getRawClicks(id),
@@ -674,6 +720,8 @@ function begin(demo = false, again = false) {
     : 0;
   clickIndex = 0;
   while (clickIndex < s.clicks.length && s.clicks[clickIndex].ms < t) clickIndex++;
+  accompCursor = 0;
+  while (accompCursor < accompEvents.length && accompEvents[accompCursor].ms < t) accompCursor++;
   start = audio.ensureContext().currentTime - t / 1000;
   pulse = Math.ceil(t / s.B);
   last = -99;
@@ -722,6 +770,12 @@ function loop() {
       }
     }
     if (mode() === 'beat') {
+      while (accompCursor < accompEvents.length && accompEvents[accompCursor].ms <= t) {
+        const ac = accompEvents[accompCursor++];
+        if (t - ac.ms < 120) {
+          for (const n of ac.notes) audio.play('acc' + n, n, ac.duration, ac.velocity);
+        }
+      }
       if (last !== j) {
         msg(j < 0 ? 'Đếm vào · ' + -j : `Ô nhịp ${s.bars[j]} · ${target(j)}`);
         last = j;
@@ -1533,7 +1587,7 @@ setInterval(() => {
   if (tickCounter % 30 === 0) save();
 }, 1000);
 
-$('range').onchange = () => reset();
+$('range').onchange = $('autoAccomp').onchange = () => reset();
 $('hand').onchange = $('whole').onclick = () => {
   clearRange();
   reset();
