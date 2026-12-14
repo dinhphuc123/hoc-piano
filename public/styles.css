@@ -579,7 +579,7 @@ body.focus h1 { font-size: 19px; margin: var(--s-3) 0; }
   #sidebar.open { display: flex; }
   #menu { display: block; }
   main { margin: 0; padding: 0 var(--s-3) var(--s-5); }
-  header strong { display: none; }
+  main > header strong { display: none; }
   #xp { margin-left: 0; margin-right: auto; }
   #changes { max-width: 48vw; }
   #steps { display: grid; grid-template-columns: 1fr 1fr; }

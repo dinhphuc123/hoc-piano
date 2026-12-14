@@ -566,7 +566,7 @@ function save() {
   syncToServer();
   $('xp').textContent = `${data.done.length}/30 ngày · ${data.xp} XP`;
   $('storage').textContent =
-    'PianoLab Studio 2.0 · Âm tổng hợp nâng cấp hoặc mẫu tự nạp · Hỗ trợ MIDI & Micro · Lưu SQLite cục bộ.';
+    'PianoLab Studio 2.6 · Âm tổng hợp Stereo hoặc mẫu tự nạp · Hỗ trợ MIDI In/Out & Micro đa âm · Lưu SQLite / trình duyệt.';
   try {
     localStorage.setItem('plStudio1', JSON.stringify({ ...data, id: data.id === 42 ? 1 : data.id }));
   } catch {
