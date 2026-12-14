@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PianoLab Studio 2.1</title>
+  <title>PianoLab Studio 2.3</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -24,6 +24,7 @@
       <button id="menu">☰ Bài học</button>
       <strong>Phòng luyện đàn</strong>
       <span id="xp"></span>
+      <span id="dailyGoal" title="Mục tiêu luyện tập 15 phút mỗi ngày">⏱ 0/15p</span>
       <button id="micBtn" aria-pressed="false">🎙 Micro</button>
       <button id="themeBtn" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">🌙</button>
       <button id="statsBtn">Tiến độ</button>
@@ -40,8 +41,9 @@
     </div>
 
     <details id="dash">
-      <summary>Hành trình 30 ngày · Xem kết quả và chọn bài</summary>
+      <summary>Hành trình 30 ngày · Lộ trình Quốc tế & Tiến độ</summary>
       <div id="kpis" class="kpi-grid"></div>
+      <div id="grades" class="grade-grid"></div>
       <p id="status5"></p>
       <div id="days"></div>
       <p id="recent"></p>
@@ -133,6 +135,8 @@
         </select>
       </label>
       <button id="sightNew">🎲 Sinh câu mới</button>
+      <button id="sightExam">⏱ Thi thử 30s</button>
+      <b id="sightTimer"></b>
     </div>
 
     <div id="course">
@@ -276,9 +280,15 @@
     </details>
 
     <details id="ear">
-      <summary>Luyện tai · Đoán nốt</summary>
-      <p id="question">Nghe rồi chọn nốt bên dưới.</p>
-      <button id="new">Nốt mới</button>
+      <summary>Luyện tai chuẩn quốc tế (Aural Tests)</summary>
+      <p id="question">Chọn chế độ rồi bấm "Câu mới" để nghe và trả lời.</p>
+      <select id="earMode" aria-label="Chế độ luyện tai">
+        <option value="note">Đoán nốt đơn</option>
+        <option value="chord">Hợp âm Trưởng / Thứ</option>
+        <option value="interval">Quãng (2 · 3 · 5 · 8)</option>
+        <option value="meter">Nhận diện nhịp (2/4 · 3/4 · 4/4)</option>
+      </select>
+      <button id="new">Câu mới</button>
       <button id="again">Nghe lại</button>
       <button id="answer">Đáp án</button>
       <div id="choices"></div>

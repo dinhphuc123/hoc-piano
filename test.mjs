@@ -6,6 +6,7 @@ import { SONG_LIBRARY } from './public/js/songs.js';
 import { generateSightReading, TECHNIQUE_EXERCISES } from './public/js/practice.js';
 import { matchesChordChroma } from './public/js/mic.js';
 import { renderStaffSvg } from './public/js/staff.js';
+import { generateAuralQuestion, computeGradeProgress } from './public/js/aural.js';
 
 test('score: onset accuracy and timing', () => {
   const targets = [
@@ -85,4 +86,18 @@ test('staff renderer supports flat (♭) spelling, eighth-note beaming, and 2-ha
   assert.ok(svg.includes('♭'), 'should render flat symbol for Bb');
   assert.ok(svg.includes('stroke-dasharray'), 'should draw vertical sync line when both hands play together');
   assert.ok(svg.includes('stroke-width="4"'), 'should beam consecutive eighth notes');
+});
+
+test('aural tests generate valid questions for all 4 international modes', () => {
+  for (const m of ['note', 'chord', 'interval', 'meter']) {
+    const q = generateAuralQuestion(m);
+    assert.ok(q.answerId, m);
+    assert.ok(q.choices.some((c) => c.id === q.answerId), m);
+  }
+});
+
+test('grade progress computes Prep, Grade 1, and Grade 2 percentages', () => {
+  const res = computeGradeProgress({ done: [1, 2, 3, 4, 5, 6, 7], best: { '201/0/right/wait/100': 100 }, ear: 5 });
+  assert.equal(res.length, 3);
+  assert.ok(res[0].pct >= 80 && res[0].pct <= 100);
 });

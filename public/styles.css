@@ -235,6 +235,8 @@ header strong { font-size: 16px; letter-spacing: -0.3px; }
 header button { font-size: 13px !important; }
 #menu { display: none; }
 #xp { margin-left: auto; font-weight: 600; font-size: 13px; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 99px; }
+#dailyGoal { font-weight: 600; font-size: 12.5px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 99px; }
+#dailyGoal.done { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
 
 #micBtn[aria-pressed="true"] {
   background: var(--danger) !important;
@@ -281,6 +283,11 @@ header button { font-size: 13px !important; }
 .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-3); }
 .kpi strong { display: block; font-size: 20px; color: var(--accent); line-height: 1.2; }
 .kpi span { font-size: 12px; color: var(--muted); }
+.grade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s-2); margin: var(--s-3) 0; }
+.grade-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-3); }
+.grade-card header { padding: 0; border: 0; margin-bottom: var(--s-1); }
+.grade-card small { display: block; font-size: 12px; color: var(--muted); margin-bottom: var(--s-2); }
+.grade-card progress { width: 100%; height: 6px; accent-color: var(--accent); }
 #days { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: var(--s-2); margin: var(--s-3) 0; }
 #days .passed { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 #days .today { outline: 2px solid var(--focus); }

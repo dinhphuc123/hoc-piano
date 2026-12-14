@@ -25,6 +25,7 @@ import {
   isTechnique,
   getTechnique,
 } from './practice.js';
+import { generateAuralQuestion, computeGradeProgress } from './aural.js';
 
 const $ = (id) => document.getElementById(id);
 const CODES = 'awsedftgyhujkolp;';
@@ -75,6 +76,8 @@ let keyboardPedal = false;
 let midiPedal = false;
 let timerG = 0;
 let realMicIndex = 0;
+let sightExamTimer = 0;
+let auralQ = null;
 
 const buttons = [];
 const centers = [];
@@ -420,6 +423,18 @@ function updateDashboard() {
   ]
     .map(([label, val]) => `<div class="kpi"><strong>${val}</strong><span>${label}</span></div>`)
     .join('');
+
+  $('grades').innerHTML = computeGradeProgress(data)
+    .map(
+      (g) =>
+        `<div class="grade-card"><header><strong>🎓 ${g.name}</strong><b>${g.pct}%</b></header><small>${g.desc}</small><progress max="100" value="${g.pct}"></progress></div>`
+    )
+    .join('');
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const minsToday = Math.floor((data.practiceSec?.[todayKey] || 0) / 60);
+  $('dailyGoal').textContent = `⏱ ${minsToday}/15p`;
+  $('dailyGoal').classList.toggle('done', minsToday >= 15);
   $('status5').textContent = `${data.done.length}/30 bài đạt · ${streak} ngày liên tiếp · Luyện tai ${data.ear}/${data.tries} · ${data.xp} XP`;
   $('recent').textContent = log.length
     ? 'Lượt gần nhất\n' + log.slice(-5).reverse().map((x) => x.label).join('\n')
@@ -1322,12 +1337,36 @@ $('d0BeatBtn').onclick = () => {
 $('startDay1').onclick = () => choose(1);
 
 $('sightLevel').onchange = () => {
+  clearInterval(sightExamTimer);
+  $('sightTimer').textContent = '';
   sightSong = generateSightReading(+$('sightLevel').value);
   choose(200);
 };
 $('sightNew').onclick = () => {
+  clearInterval(sightExamTimer);
+  $('sightTimer').textContent = '';
   sightSong = generateSightReading(+$('sightLevel').value);
   choose(200);
+};
+$('sightExam').onclick = () => {
+  clearInterval(sightExamTimer);
+  sightSong = generateSightReading(+$('sightLevel').value);
+  choose(200);
+  let left = 30;
+  $('sightTimer').textContent = `Đọc trước: ${left}s`;
+  msg('Thi thử Thị tấu: Đọc khuông nhạc trong 30 giây, chưa chạm phím...');
+  sightExamTimer = setInterval(() => {
+    left--;
+    if (left > 0) {
+      $('sightTimer').textContent = `Đọc trước: ${left}s`;
+    } else {
+      clearInterval(sightExamTimer);
+      $('sightTimer').textContent = '▶ Bắt đầu đánh!';
+      $('mode').value = 'beat';
+      reset();
+      begin();
+    }
+  }, 1000);
 };
 $('gradeDur').onchange = () => reset();
 $('steps').onclick = (e) => {
@@ -1423,42 +1462,76 @@ document.onvisibilitychange = () => {
   if (document.hidden) pause();
 };
 
-// Ear training
+// International Aural Tests (note, chord, interval, meter)
+function playAuralQuestion(q) {
+  if (!q) return;
+  pause();
+  if (q.playStyle === 'chord') {
+    q.notes.forEach((n) => playNote('ear' + n, n, 1200));
+  } else if (q.playStyle === 'arpeggio') {
+    q.notes.forEach((n, idx) => setTimeout(() => playNote('ear' + idx, n, 700), idx * 520));
+  } else if (q.playStyle === 'meter') {
+    q.accents.forEach((p, idx) => setTimeout(() => playNote('click', p, 70), idx * 460));
+  } else {
+    playNote('ear', q.notes[0], 850);
+  }
+}
+
 function buildEarChoices() {
   $('choices').replaceChildren();
-  for (const n of PITCHES.slice(0, 7)) {
+  const list = auralQ
+    ? auralQ.choices
+    : PITCHES.slice(0, 7).map((n) => ({ id: String(n), label: noteName(n) }));
+  for (const c of list) {
     const b = document.createElement('button');
-    b.textContent = noteName(n);
-    b.onclick = () => answerEar(n);
+    b.textContent = c.label;
+    b.onclick = () => answerEar(c.id);
     $('choices').append(b);
   }
 }
 
-function answerEar(n) {
-  if (secret === null) return;
+function answerEar(choiceId) {
+  if (!auralQ) return;
   data.tries++;
-  if (n === secret) {
+  const ok = choiceId === auralQ.answerId;
+  if (ok) {
     data.ear++;
     data.xp += 2;
   }
-  $('question').textContent = `${n === secret ? 'Đúng! ' : 'Đáp án · ' + noteName(secret) + ' · '}${data.ear}/${data.tries} lượt đúng`;
-  secret = null;
+  $('question').textContent = `${ok ? '✓ Chính xác! ' : 'Đáp án: ' + auralQ.answerLabel + ' · '}${data.ear}/${data.tries} câu đúng`;
+  auralQ = null;
   save();
 }
 
+$('earMode').onchange = () => {
+  auralQ = null;
+  $('question').textContent = 'Bấm "Câu mới" để bắt đầu chế độ ' + $('earMode').selectedOptions[0].textContent + '.';
+  $('choices').replaceChildren();
+};
 $('new').onclick = () => {
-  pause();
-  secret = PITCHES[Math.floor(Math.random() * 7)];
-  $('question').textContent = 'Bạn nghe nốt nào?';
-  playNote('ear', secret, 800);
+  auralQ = generateAuralQuestion($('earMode').value, noteName);
+  $('question').textContent = 'Hãy lắng nghe và chọn đáp án bên dưới:';
+  buildEarChoices();
+  playAuralQuestion(auralQ);
 };
-$('again').onclick = () => {
-  if (secret !== null) {
-    pause();
-    playNote('ear', secret, 800);
-  }
-};
+$('again').onclick = () => playAuralQuestion(auralQ);
 $('answer').onclick = () => answerEar(null);
+
+// Daily 15-minute practice timer
+let tickCounter = 0;
+setInterval(() => {
+  if (document.hidden) return;
+  const active = state === 'run' || Boolean(timerG) || mic.active;
+  if (!active) return;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  data.practiceSec ??= {};
+  data.practiceSec[todayKey] = (data.practiceSec[todayKey] || 0) + 1;
+  tickCounter++;
+  const mins = Math.floor(data.practiceSec[todayKey] / 60);
+  $('dailyGoal').textContent = `⏱ ${mins}/15p`;
+  $('dailyGoal').classList.toggle('done', mins >= 15);
+  if (tickCounter % 30 === 0) save();
+}, 1000);
 
 $('range').onchange = () => reset();
 $('hand').onchange = $('whole').onclick = () => {
