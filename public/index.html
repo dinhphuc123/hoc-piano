@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PianoLab Studio 2.1</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside id="sidebar" aria-label="Danh sách bài học và thư viện">
+    <strong>Piano<b>Lab</b></strong>
+    <small>30 NGÀY · BÊN HIÊN NHÀ & THƯ VIỆN</small>
+    <button id="studio6">Đàn tự do</button>
+    <progress id="journey" max="30" value="0"></progress>
+    <div id="road"></div>
+    <div id="cloudWrap">
+      <span id="cloud">Lưu trên thiết bị</span>
+      <button id="reloadSync" hidden>Tải lại bản mới</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu">☰ Bài học</button>
+      <strong>Phòng luyện đàn</strong>
+      <span id="xp"></span>
+      <button id="micBtn" aria-pressed="false">🎙 Micro</button>
+      <button id="themeBtn" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">🌙</button>
+      <button id="statsBtn">Tiến độ</button>
+      <button id="focusBtn">Tập trung</button>
+    </header>
+
+    <div id="micBar" hidden>
+      <span class="mic-dot"></span>
+      <strong id="micNote">—</strong>
+      <small id="micCents">Đang lắng nghe...</small>
+      <div class="mic-meter"><div id="micFill"></div></div>
+      <label>Độ nhạy <input type="range" id="micSens" min="1" max="10" value="5"></label>
+      <button id="micStop">Tắt mic</button>
+    </div>
+
+    <details id="dash">
+      <summary>Hành trình 30 ngày · Xem kết quả và chọn bài</summary>
+      <div id="kpis" class="kpi-grid"></div>
+      <p id="status5"></p>
+      <div id="days"></div>
+      <p id="recent"></p>
+      <section class="dash-actions">
+        <button id="backupBtn">⬇ Sao lưu tiến độ (.json)</button>
+        <label>⬆ Khôi phục <input id="restoreFile" type="file" accept=".json"></label>
+      </section>
+    </details>
+
+    <small id="tag"></small>
+    <h1 id="title"></h1>
+    <p id="goal"></p>
+    <div id="summary" hidden></div>
+
+    <div id="day0" hidden>
+      <div class="day0-grid">
+        <div class="day0-card">
+          <h3>1. Tư thế & Số ngón tay (1–5)</h3>
+          <p>Ngồi thẳng lưng đối diện giữa đàn, khuỷu tay ngang mặt phím, bàn tay khum tròn như đang cầm quả bóng nhỏ.</p>
+          <p><b>Quy ước hai tay giống nhau:</b> Ngón cái = <b>1</b> · Trỏ = <b>2</b> · Giữa = <b>3</b> · Áp út = <b>4</b> · Út = <b>5</b>.</p>
+        </div>
+        <div class="day0-card">
+          <h3>2. Tìm phím Đô (C4 & C2)</h3>
+          <p>Nhìn các phím đen xếp xen kẽ thành nhóm <b>2 phím đen</b> và <b>3 phím đen</b>. Phím trắng nằm ngay bên trái nhóm 2 phím đen luôn là nốt <b>Đô (C)</b>.</p>
+          <div class="day0-btns">
+            <button data-d0-note="60">▶ Nghe Đô giữa (C4 · tay phải)</button>
+            <button data-d0-note="36">▶ Nghe Đô trầm (C2 · tay trái)</button>
+          </div>
+        </div>
+        <div class="day0-card">
+          <h3>3. Phách & Ô nhịp (1 – 2 – 3 – 4)</h3>
+          <p>Mỗi ô nhịp gồm <b>4 phách đều nhau</b> như nhịp bước chân. Phách <b>1</b> mạnh hơn (tiếng cao hơn) để bạn biết lúc đổi hợp âm tay trái.</p>
+          <div class="day0-btns">
+            <button id="d0BeatBtn">▶ Nghe thử 4 phách (1 – 2 – 3 – 4)</button>
+          </div>
+        </div>
+        <div class="day0-card">
+          <h3>4. Ký hiệu hợp âm C · G · Am · F</h3>
+          <p>Chữ cái viết hoa là tên hợp âm tay trái đệm ở phách 1. Ngày 1–14 bạn chỉ cần đánh 1 nốt gốc; từ Ngày 15 mới bấm 3 nốt cùng lúc.</p>
+          <div class="day0-btns">
+            <button data-d0-chord="C">▶ C (Đô trưởng)</button>
+            <button data-d0-chord="G">▶ G (Sol trưởng)</button>
+            <button data-d0-chord="Am">▶ Am (La thứ)</button>
+            <button data-d0-chord="F">▶ F (Fa trưởng)</button>
+          </div>
+        </div>
+        <div class="day0-card">
+          <h3>5. Phân biệt 4 loại nhịp (2/4 · 3/4 · 4/4 · 6/8)</h3>
+          <p><b>2/4</b> (Mạnh–Nhẹ: Hành khúc, Pop) · <b>3/4</b> (Mạnh–Nhẹ–Nhẹ: Waltz, Trữ tình) · <b>4/4</b> (Phổ biến nhất: Ballad, Pop) · <b>6/8</b> (2 nhóm 3: Slow Rock, Dân ca).</p>
+          <div class="day0-btns">
+            <button data-d0-meter="2/4">▶ 2/4</button>
+            <button data-d0-meter="3/4">▶ 3/4</button>
+            <button data-d0-meter="4/4">▶ 4/4</button>
+            <button data-d0-meter="6/8">▶ 6/8</button>
+          </div>
+        </div>
+        <div class="day0-card">
+          <h3>6. Tempo & Cảm xúc (Largo → Allegro)</h3>
+          <p><b>Largo</b> (40–60: Rất chậm, trang nghiêm) · <b>Andante</b> (76–108: Thong thả, Ballad) · <b>Moderato</b> (108–120: Vừa phải, Waltz) · <b>Allegro</b> (120–168: Nhanh, vui tươi).</p>
+          <div class="day0-btns">
+            <button data-d0-tempo="50">▶ Largo 50</button>
+            <button data-d0-tempo="84">▶ Andante 84</button>
+            <button data-d0-tempo="112">▶ Moderato 112</button>
+            <button data-d0-tempo="136">▶ Allegro 136</button>
+          </div>
+        </div>
+        <div class="day0-card">
+          <h3>7. Hợp âm cơ bản vs Hợp âm màu</h3>
+          <p>Thêm bậc 7 hoặc bậc 6 vào hợp âm 3 nốt giúp tiếng đệm sang và giàu cảm xúc hơn hẳn. Bấm nghe thử sự khác biệt:</p>
+          <div class="day0-btns">
+            <button data-d0-notes="48,52,55">C cơ bản</button>
+            <button data-d0-notes="48,52,55,59">✨ Cmaj7</button>
+            <button data-d0-notes="45,48,52">Am cơ bản</button>
+            <button data-d0-notes="45,48,52,55">✨ Am7</button>
+            <button data-d0-notes="41,45,48">F cơ bản</button>
+            <button data-d0-notes="41,45,48,52">✨ Fmaj7</button>
+          </div>
+        </div>
+      </div>
+      <button id="startDay1">Bắt đầu Ngày 1 · Ba nốt Đô Rê Mi →</button>
+    </div>
+
+    <div id="sightBar" hidden>
+      <label>Cấp độ Thị tấu
+        <select id="sightLevel">
+          <option value="1">Cấp 1 · Cơ bản (5 nốt C4–G4)</option>
+          <option value="2">Cấp 2 · Trung cấp (1 quãng 8 + móc đơn)</option>
+          <option value="3">Cấp 3 · Nâng cao (2 tay + dấu hóa)</option>
+        </select>
+      </label>
+      <button id="sightNew">🎲 Sinh câu mới</button>
+    </div>
+
+    <div id="course">
+      <div id="steps"></div>
+      <p id="lessonTip"></p>
+      <div id="changes"></div>
+      <details>
+        <summary>Hiểu cách đệm · Lịch tập 15 phút</summary>
+        <p id="theory6"></p>
+        <p>2 phút nghe mẫu và gõ phách · 3 phút giai điệu · 3 phút tập đệm · 4 phút ghép tay · 3 phút theo nhịp. Bấm tên hợp âm để nghe. Có thể bật 🎙 Micro để ứng dụng tự nghe cao độ từng nốt trên đàn thật.</p>
+      </details>
+    </div>
+
+    <button id="switchG"></button>
+
+    <div id="realG">
+      <small>GLORIAKEYS · ĐÀN THẬT</small>
+      <p id="placeG"></p>
+      <div class="pick">
+        <label>Đoạn tập <select id="segmentG"></select></label>
+        <label>Lặp
+          <select id="repeatG">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>5</option>
+          </select> lượt
+        </label>
+        <button id="echoG">Nghe rồi đánh lại</button>
+      </div>
+      <section>
+        <button id="listenG">▷ Nghe mẫu</button>
+        <button id="practiceG">Tập theo nhịp</button>
+        <button id="stopG">Dừng</button>
+        <label>BPM <input type="number" min="30" max="160" id="bpmG"></label>
+        <b id="beatG">Sẵn sàng</b>
+        <div id="beatLights" aria-label="Đèn đếm phách"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div id="mapG"></div>
+      </section>
+      <p>Chọn từng phách để nghe chậm và xem vị trí phím. Xanh là tay phải, tím là tay trái. Bật 🎙 Micro ở góc trên để tự nhận diện nốt đơn. Phím tắt: <b>Space</b> Tập theo nhịp / Dừng · <b>Enter</b> Nghe mẫu · <b>E</b> Nghe rồi đánh lại.</p>
+      <div id="notesG"></div>
+      <p>Khi chơi đúng hai lần liên tiếp, xác nhận để chuyển bước và nhận +10 XP.</p>
+      <button id="doneG"></button>
+    </div>
+
+    <article>
+      <section id="transport">
+        <button id="go">▶ Bắt đầu</button>
+        <button id="demo">▷ Nghe mẫu</button>
+        <button id="reset">↻ Tập lại</button>
+        <button id="next" hidden>Bài sau →</button>
+        <label><span id="speed">BPM</span> <input type="number" id="tempo" min="36" max="160" value="72"></label>
+        <button id="options">⚙ Tùy chỉnh</button>
+      </section>
+
+      <div id="tools" hidden>
+        <nav>
+          <select id="lesson" aria-label="Chọn bài"></select>
+          <select id="mode" aria-label="Chế độ">
+            <option value="wait">Chờ đúng</option>
+            <option value="beat">Theo nhịp</option>
+            <option value="free">Đàn tự do</option>
+          </select>
+          <select id="preset" aria-label="Tiếng đàn">
+            <option value="piano">🎹 Acoustic Piano</option>
+            <option value="epiano">⚡ Electric Piano</option>
+            <option value="warm">☁ Ấm / Mềm</option>
+          </select>
+        </nav>
+        <section>
+          <label>Bù trễ (ms) <input type="number" id="offset" min="-250" max="250" value="0"></label>
+          <label><input id="tick" type="checkbox" checked> Đếm nhịp</label>
+          <label><input id="gradeDur" type="checkbox"> Chấm trường độ</label>
+          <label>Âm lượng <input type="range" id="vol" value="55" aria-label="Âm lượng"></label>
+          <select id="names" aria-label="Tên nốt">
+            <option>Đô Rê Mi</option>
+            <option>C D E</option>
+          </select>
+        </section>
+        <section>
+          <label>Phím
+            <select id="range">
+              <option>25</option>
+              <option selected>36</option>
+              <option>49</option>
+              <option>61</option>
+              <option>88</option>
+            </select>
+          </label>
+          <select id="hand" aria-label="Tay tập">
+            <option value="right">Tay phải</option>
+            <option value="left">Tay trái</option>
+            <option value="both">Hai tay</option>
+          </select>
+          <button id="pedal" aria-pressed="false">Pedal · Space</button>
+          <button id="center">Về Đô giữa</button>
+          <label><input type="checkbox" id="sheet" checked> Khuông nhạc</label>
+          <label><input type="checkbox" id="staffLabels"> Tên nốt trên khuông</label>
+          <span class="violet">● Trái</span>
+          <b>● Phải</b>
+        </section>
+        <section id="ab">
+          <label><input type="checkbox" id="slice"> Lặp A–B</label>
+          <label>Từ nhóm <input id="a" type="number" value="1" min="1"></label>
+          <label>đến <input id="b" type="number" min="1"></label>
+          <label>Lượt <input type="number" min="1" max="10" id="rounds" value="3"></label>
+          <button id="whole">Cả bài</button>
+          <button id="waltz">Thử nhịp 3/4</button>
+          <b id="lap"></b>
+        </section>
+      </div>
+
+      <div id="staff"></div>
+      <aside id="tips"></aside>
+      <div id="scroll">
+        <div id="rack">
+          <div id="roll"></div>
+          <div id="keys"></div>
+        </div>
+      </div>
+      <aside>
+        <span id="msg" role="status"></span>
+        <b id="count"></b>
+      </aside>
+      <progress id="progress" value="0" max="1"></progress>
+    </article>
+
+    <div id="coach" hidden></div>
+    <p id="guide"></p>
+
+    <details id="io">
+      <summary>Đàn MIDI, nhập tệp và mẫu âm piano</summary>
+      <section>
+        <button id="connect">Kết nối MIDI</button>
+        <select id="devices" aria-label="Đàn MIDI"><option value="">Đàn ảo</option></select>
+        <label>Bài MIDI <input id="file" type="file" accept=".mid,.midi"></label>
+        <label>Mẫu âm <input id="samples" type="file" multiple accept="audio/*"></label>
+      </section>
+      <p>Nhập MIDI loại 0 hoặc 1 để luyện cao độ. Các nốt cùng thời điểm được ghép thành hợp âm, giữ thời gian nhấn, nhả và đổi tempo. Chia tay tại Đô giữa. Để dùng tiếng đàn thật, chọn các tệp âm thanh ghi một nốt, đặt tên theo số MIDI như 48.wav, 60.wav, 72.wav.</p>
+      <p id="info" role="status"></p>
+    </details>
+
+    <details id="ear">
+      <summary>Luyện tai · Đoán nốt</summary>
+      <p id="question">Nghe rồi chọn nốt bên dưới.</p>
+      <button id="new">Nốt mới</button>
+      <button id="again">Nghe lại</button>
+      <button id="answer">Đáp án</button>
+      <div id="choices"></div>
+    </details>
+
+    <footer id="storage"></footer>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

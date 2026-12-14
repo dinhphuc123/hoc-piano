@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { score } from './public/js/scoring.js';
+import { parseMidi } from './public/js/midi.js';
+import { SONG_LIBRARY } from './public/js/songs.js';
+import { generateSightReading, TECHNIQUE_EXERCISES } from './public/js/practice.js';
+import { matchesChordChroma } from './public/js/mic.js';
+import { renderStaffSvg } from './public/js/staff.js';
+
+test('score: onset accuracy and timing', () => {
+  const targets = [
+    { midi: 60, ms: 0, bar: 1, duration: 500 },
+    { midi: 64, ms: 500, bar: 1, duration: 500 },
+  ];
+  const events = [
+    { type: 'down', key: 'a', midi: 60, ms: 10, source: 'user' },
+    { type: 'up', key: 'a', midi: 60, ms: 480, source: 'user' },
+    { type: 'down', key: 'd', midi: 64, ms: 520, source: 'user' },
+    { type: 'up', key: 'd', midi: 64, ms: 990, source: 'user' },
+  ];
+  const r = score(targets, events, 0, false);
+  assert.equal(r.S, 100);
+  assert.equal(r.stars, 3);
+  assert.equal(r.E, 0);
+});
+
+test('score: duration grading detects short release and long hold', () => {
+  const targets = [
+    { midi: 60, ms: 0, bar: 1, duration: 500 },
+    { midi: 64, ms: 500, bar: 1, duration: 500 },
+  ];
+  const events = [
+    { type: 'down', key: 'a', midi: 60, ms: 0, source: 'user' },
+    { type: 'up', key: 'a', midi: 60, ms: 100, source: 'user' }, // too short
+    { type: 'down', key: 'd', midi: 64, ms: 500, source: 'user' },
+    { type: 'up', key: 'd', midi: 64, ms: 1600, source: 'user' }, // too long
+  ];
+  const r = score(targets, events, 0, true);
+  assert.equal(r.shortCount, 1);
+  assert.equal(r.longCount, 1);
+  assert.ok(r.S < 100);
+});
+
+test('parseMidi: rejects invalid header', () => {
+  const bad = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]).buffer;
+  assert.throws(() => parseMidi(bad), /MIDI/);
+});
+
+test('library songs & sight-reading & technique exercises are valid', () => {
+  assert.equal(SONG_LIBRARY.length, 8);
+  for (const s of SONG_LIBRARY) {
+    assert.ok(s.groups.length > 0, s.title);
+    assert.ok(s.groups.clicks.length > 0, s.title);
+  }
+  assert.equal(TECHNIQUE_EXERCISES.length, 10);
+  for (const lvl of [1, 2, 3]) {
+    const sr = generateSightReading(lvl);
+    assert.ok(sr.groups.length >= 4);
+  }
+});
+
+test('mic chroma matcher detects polyphonic C major chord and rejects wrong chord', () => {
+  const chroma = new Float32Array(12);
+  chroma[0] = 1.0; // C
+  chroma[4] = 0.7; // E
+  chroma[7] = 0.8; // G
+  assert.equal(matchesChordChroma(chroma, [36, 40, 43]), true);
+  assert.equal(matchesChordChroma(chroma, [36, 41, 45]), false); // F major
+});
+
+test('staff renderer supports flat (♭) spelling, eighth-note beaming, and 2-hand sync line', () => {
+  const s = {
+    G: [[48, 70], [69], [67]],
+    bars: [1, 1, 1],
+    first: 0,
+    B: 600,
+    times: [0, 600, 900],
+    detail: [
+      { 48: { quarters: 1, duration: 500 }, 70: { quarters: 1, duration: 500 } },
+      { 69: { quarters: 0.5, duration: 280 } },
+      { 67: { quarters: 0.5, duration: 280 } },
+    ],
+  };
+  const svg = renderStaffSvg({ s, at: 0, isMidi: false, targetLabel: () => 'Bb' });
+  assert.ok(svg.includes('♭'), 'should render flat symbol for Bb');
+  assert.ok(svg.includes('stroke-dasharray'), 'should draw vertical sync line when both hands play together');
+  assert.ok(svg.includes('stroke-width="4"'), 'should beam consecutive eighth notes');
+});
