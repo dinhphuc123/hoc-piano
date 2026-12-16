@@ -1544,9 +1544,20 @@ $('day0').onclick = (e) => {
   const meterBtn = e.target.closest('[data-d0-meter]');
   if (meterBtn) {
     const m = meterBtn.dataset.d0Meter;
-    const accents = { '2/4': [91, 84], '3/4': [91, 84, 84], '4/4': [91, 84, 88, 84], '6/8': [91, 84, 84, 88, 84, 84] }[m];
-    const gap = m === '6/8' ? 320 : 520;
+    const accents = {
+      '2/4': [91, 84],
+      '3/4': [91, 84, 84],
+      '4/4': [91, 84, 88, 84],
+      '6/8': [91, 84, 84, 88, 84, 84],
+      '3/2': [91, 84, 84],
+    }[m];
+    const gap = m === '6/8' ? 320 : m === '3/2' ? 780 : 520;
     accents.forEach((pitch, idx) => setTimeout(() => playNote('click', pitch, 70), idx * gap));
+    return;
+  }
+  const openBtn = e.target.closest('[data-d0-open]');
+  if (openBtn) {
+    choose(+openBtn.dataset.d0Open);
     return;
   }
   const tempoBtn = e.target.closest('[data-d0-tempo]');

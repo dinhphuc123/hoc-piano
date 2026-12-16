@@ -54,7 +54,7 @@ test('library songs & sight-reading & technique exercises are valid', () => {
     assert.ok(s.groups.length > 0, s.title);
     assert.ok(s.groups.clicks.length > 0, s.title);
   }
-  assert.equal(TECHNIQUE_EXERCISES.length, 10);
+  assert.equal(TECHNIQUE_EXERCISES.length, 14);
   for (const lvl of [1, 2, 3]) {
     const sr = generateSightReading(lvl);
     assert.ok(sr.groups.length >= 4);

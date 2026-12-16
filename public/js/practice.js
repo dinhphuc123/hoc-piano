@@ -255,8 +255,72 @@ export const TECHNIQUE_EXERCISES = [
       [[41, 48, 64, 69], 2], [[67], 1], [[64], 1],
     ],
   }),
+  buildTimedExercise({
+    id: 211,
+    title: 'Điệu Slow (4/4 · Chậm rãi, sâu lắng)',
+    category: 'Đệm hát thực chiến',
+    level: 'Cơ bản',
+    bpm: 64,
+    sig: '4/4',
+    desc: 'Âm hình đệm Slow: tay trái giữ trầm chắc ở phách 1 & 3, tay phải rải nhẹ hợp âm ở phách 2 & 4.',
+    events: [
+      [[48, 60], 1], [[64, 67], 1], [[55, 60], 1], [[64, 67], 1],
+      [[45, 60], 1], [[64, 69], 1], [[52, 60], 1], [[64, 69], 1],
+      [[41, 60], 1], [[65, 69], 1], [[48, 60], 1], [[65, 69], 1],
+      [[43, 59], 1], [[62, 67], 1], [[50, 59], 1], [[62, 67], 1],
+    ],
+  }),
+  buildTimedExercise({
+    id: 212,
+    title: 'Điệu Swing cơ bản (4/4 · Jazz lơi)',
+    category: 'Đệm hát thực chiến',
+    level: 'Trung cấp',
+    bpm: 108,
+    sig: '4/4',
+    desc: 'Walking bass tay trái kết hợp hợp âm màu (Cmaj7 – Am7 – Dm7 – G7) nhấn đảo phách kiểu Swing.',
+    events: [
+      [[48, 64, 71], 1.5], [[64, 71], 0.5], [[52], 1], [[55, 64, 71], 1],
+      [[45, 60, 67], 1.5], [[60, 67], 0.5], [[48], 1], [[52, 60, 67], 1],
+      [[50, 60, 65], 1.5], [[60, 65], 0.5], [[53], 1], [[57, 60, 65], 1],
+      [[43, 59, 65], 1.5], [[59, 65], 0.5], [[47], 1], [[50, 60, 64], 1],
+    ],
+  }),
+  buildTimedExercise({
+    id: 213,
+    title: 'Nhịp 3/2 (3 phách nốt trắng / ô)',
+    category: 'Lý thuyết & Chia nhịp',
+    level: 'Trung cấp',
+    bpm: 72,
+    sig: '3/2',
+    desc: 'Mỗi ô nhịp có 3 phách lớn (mỗi phách bằng 1 nốt trắng = 2 nốt đen), tạo cảm giác trang nghiêm, rộng mở.',
+    events: [
+      [[48, 64], 2], [[55, 67], 2], [[52, 64], 2],
+      [[41, 65], 2], [[48, 69], 2], [[45, 65], 2],
+      [[43, 62], 2], [[50, 67], 2], [[47, 62], 2],
+      [[48, 60], 4], [[64, 67], 2],
+    ],
+  }),
+  buildTimedExercise({
+    id: 214,
+    title: 'Câu dạo đầu · Chạy ngón · Dạo giữa (Intro & Fill-in)',
+    category: 'Đệm hát thực chiến',
+    level: 'Trung cấp',
+    bpm: 80,
+    sig: '4/4',
+    desc: 'Ghép 3 kỹ thuật thực chiến: Intro vòng C–G, câu chạy ngón nối (Fill-in) trên Am, và dạo giữa về F–G–C.',
+    events: [
+      // Intro (C - G)
+      [[48, 64], 1], [[67], 0.5], [[72], 0.5], [[71], 1], [[67], 1],
+      [[43, 62], 1], [[67], 0.5], [[71], 0.5], [[69], 1], [[67], 1],
+      // Fill-in chạy ngón trên Am
+      [[45, 60], 0.5], [[62], 0.5], [[64], 0.5], [[67], 0.5], [[69], 0.5], [[72], 0.5], [[71], 0.5], [[69], 0.5],
+      // Dạo giữa (F -> G -> C)
+      [[41, 65], 1], [[64], 0.5], [[62], 0.5], [[43, 62], 1], [[64], 0.5], [[67], 0.5],
+      [[48, 55, 60, 64, 72], 4],
+    ],
+  }),
 ];
 
 export const isSightReading = (id) => id === 200;
-export const isTechnique = (id) => id >= 201 && id <= 210;
+export const isTechnique = (id) => id >= 201 && id <= 214;
 export const getTechnique = (id) => TECHNIQUE_EXERCISES.find((e) => e.id === id);
