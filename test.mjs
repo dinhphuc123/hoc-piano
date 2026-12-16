@@ -9,6 +9,7 @@ import { renderStaffSvg } from './public/js/staff.js';
 import { generateAuralQuestion, computeGradeProgress } from './public/js/aural.js';
 import { generateScaleExercise } from './public/js/scales.js';
 import { COURSE_12_WEEKS } from './public/js/course12.js';
+import { buildChordVoicing } from './public/js/chords.js';
 
 test('score: onset accuracy and timing', () => {
   const targets = [
@@ -117,4 +118,13 @@ test('12-week course has 12 weeks and 48 lessons', () => {
   assert.equal(COURSE_12_WEEKS.length, 12);
   const total = COURSE_12_WEEKS.reduce((s, w) => s + w.lessons.length, 0);
   assert.equal(total, 48);
+});
+
+test('chord dictionary builds accurate root and inverted voicings', () => {
+  const cMaj = buildChordVoicing(0, 'maj', 0);
+  const cMajInv1 = buildChordVoicing(0, 'maj', 1);
+  const aMin7 = buildChordVoicing(9, 'm7', 0);
+  assert.deepEqual(cMaj.notes, [60, 64, 67]);
+  assert.deepEqual(cMajInv1.notes, [64, 67, 72]);
+  assert.deepEqual(aMin7.notes, [69, 72, 76, 79]);
 });

@@ -152,7 +152,7 @@ main button:disabled, main select:disabled, main input:disabled { opacity: 0.55;
   margin: var(--s-2) var(--s-2) var(--s-3);
 }
 
-#studio6, #openLibBtn, #openC12Btn {
+#studio6, #openLibBtn, #openC12Btn, #openChordBtn {
   background: var(--sidebar-surface);
   border: 1px solid var(--sidebar-border);
   color: var(--sidebar-ink);
@@ -162,7 +162,7 @@ main button:disabled, main select:disabled, main input:disabled { opacity: 0.55;
   margin-top: var(--s-1);
 }
 
-#studio6:hover, #openLibBtn:hover, #openC12Btn:hover { border-color: #6ce0c5; }
+#studio6:hover, #openLibBtn:hover, #openC12Btn:hover, #openChordBtn:hover { border-color: #6ce0c5; }
 
 #journey {
   width: 100%;
@@ -402,7 +402,7 @@ body.onboard #course, body.onboard #realG, body.onboard article, body.onboard #s
 .fav-btn.on { color: #e59a16 !important; border-color: #e59a16 !important; }
 
 /* 12-Week Course View */
-#course12View[hidden] { display: none; }
+#course12View[hidden], #chordView[hidden] { display: none; }
 .c12-week { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4); margin: var(--s-3) 0; box-shadow: var(--shadow-sm); }
 .c12-week h3 { margin: 0 0 var(--s-3); font-size: 16px; color: var(--accent); }
 .c12-row { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) 0; border-top: 1px solid var(--border); }

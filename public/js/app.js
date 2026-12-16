@@ -28,6 +28,7 @@ import {
 import { generateAuralQuestion, computeGradeProgress } from './aural.js';
 import { KEYS_12, SCALE_TYPES, MOTIONS, isScaleLab, generateScaleExercise } from './scales.js';
 import { COURSE_12_WEEKS } from './course12.js';
+import { ROOTS_12, CHORD_QUALITIES, buildChordVoicing } from './chords.js';
 
 const $ = (id) => document.getElementById(id);
 const CODES = 'awsedftgyhujkolp;';
@@ -567,7 +568,7 @@ function save() {
   syncToServer();
   $('xp').textContent = `${data.done.length}/30 ngày · ${data.xp} XP`;
   $('storage').textContent =
-    'PianoLab Studio 2.6 · Âm tổng hợp Stereo hoặc mẫu tự nạp · Hỗ trợ MIDI In/Out & Micro đa âm · Lưu SQLite / trình duyệt.';
+    'PianoLab Studio 3.0 · PWA Offline · Âm tổng hợp Stereo · MIDI In/Out & Micro đa âm · Lưu SQLite / trình duyệt.';
   try {
     localStorage.setItem('plStudio1', JSON.stringify({ ...data, id: data.id === 42 ? 1 : data.id }));
   } catch {
@@ -1053,12 +1054,54 @@ function renderCourse12() {
     ).join('');
 }
 
+function renderChordDict() {
+  const v = buildChordVoicing(+$('chRoot').value, $('chQual').value, +$('chInv').value);
+  const startMidi = 60;
+  const endMidi = 84;
+  const whites = [];
+  for (let m = startMidi; m <= endMidi; m++) if (isWhiteKey(m)) whites.push(m);
+  const wUnit = 100 / whites.length;
+  let whiteHtml = '';
+  let blackHtml = '';
+  let wIdx = 0;
+  for (let m = startMidi; m <= endMidi; m++) {
+    const active = v.notes.includes(m);
+    if (isWhiteKey(m)) {
+      whiteHtml += `<i class="${active ? 'right' : ''}">${noteName(m)}</i>`;
+      wIdx++;
+    } else {
+      const leftPct = (wIdx - 0.32) * wUnit;
+      blackHtml += `<u class="${active ? 'right' : ''}" style="left:${leftPct}%;width:${wUnit * 0.64}%"></u>`;
+    }
+  }
+  $('chCard').innerHTML =
+    `<h3>${v.title}</h3>` +
+    `<p><b>Công thức bậc:</b> ${v.formula} · <b>Các nốt:</b> ${v.notes.map(noteName).join(' – ')}</p>` +
+    `<div class="octG"><div>${whiteHtml}${blackHtml}</div></div>`;
+  return v;
+}
+
+function openChordDict() {
+  pause();
+  stopPreview();
+  document.body.classList.add('onboard');
+  $('day0').hidden = true;
+  $('libraryView').hidden = true;
+  $('course12View').hidden = true;
+  $('chordView').hidden = false;
+  $('tag').textContent = 'TRA CỨU HỢP ÂM · 12 GIỌNG × 10 LOẠI × THẾ ĐẢO';
+  $('title').textContent = 'Từ điển Hợp âm tương tác';
+  $('goal').textContent = 'Chọn nốt gốc, loại hợp âm và thế đảo để xem chính xác vị trí phím và nghe thử.';
+  renderChordDict();
+}
+
 function openCourse12() {
   pause();
   stopPreview();
   document.body.classList.add('onboard');
   $('day0').hidden = true;
   $('libraryView').hidden = true;
+  $('chordView').hidden = true;
   $('course12View').hidden = false;
   $('tag').textContent = 'LỘ TRÌNH 12 TUẦN · 48 BÀI THỰC HÀNH';
   $('title').textContent = 'Khóa học Piano Đệm hát & Trữ tình 12 Tuần';
@@ -1072,6 +1115,7 @@ function openLibraryHub() {
   document.body.classList.add('onboard');
   $('day0').hidden = true;
   $('course12View').hidden = true;
+  $('chordView').hidden = true;
   $('libraryView').hidden = false;
   $('tag').textContent = 'THƯ VIỆN BÀI NHẠC & KỸ THUẬT';
   $('title').textContent = 'Khám phá Thư viện';
@@ -1085,6 +1129,7 @@ function openDay0() {
   document.body.classList.add('onboard');
   $('libraryView').hidden = true;
   $('course12View').hidden = true;
+  $('chordView').hidden = true;
   $('day0').hidden = false;
   $('tag').textContent = 'NHẬP MÔN · DÀNH CHO NGƯỜI MỚI HOÀN TOÀN';
   $('title').textContent = 'Ngày 0 · Bắt đầu từ số 0';
@@ -1099,6 +1144,7 @@ function choose(i, resume = false) {
   $('day0').hidden = true;
   $('libraryView').hidden = true;
   $('course12View').hidden = true;
+  $('chordView').hidden = true;
   clearRange();
   $('next').textContent = 'Bài sau →';
   if (isCourse(i)) {
@@ -1665,6 +1711,26 @@ $('openLibBtn').onclick = () => {
 $('openC12Btn').onclick = () => {
   openCourse12();
   $('sidebar').classList.remove('open');
+};
+$('openChordBtn').onclick = () => {
+  openChordDict();
+  $('sidebar').classList.remove('open');
+};
+ROOTS_12.forEach((r, idx) => $('chRoot').add(new Option(r.name, String(idx))));
+CHORD_QUALITIES.forEach((q) => $('chQual').add(new Option(q.name, q.id)));
+for (const elId of ['chRoot', 'chQual', 'chInv']) {
+  $(elId).onchange = () => {
+    const v = renderChordDict();
+    v.notes.forEach((n) => playNote('chd' + n, n, 1200));
+  };
+}
+$('chPlay').onclick = () => {
+  const v = renderChordDict();
+  v.notes.forEach((n) => playNote('chd' + n, n, 1300));
+};
+$('chArp').onclick = () => {
+  const v = renderChordDict();
+  v.notes.forEach((n, idx) => setTimeout(() => playNote('cha' + n, n, 900), idx * 240));
 };
 $('course12View').onclick = (e) => {
   const tog = e.target.closest('[data-c12-toggle]');
@@ -2297,6 +2363,9 @@ async function boot() {
       : 1;
   choose(validId, true);
   $('road .sel')?.scrollIntoView({ block: 'nearest' });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
 }
 
 boot();

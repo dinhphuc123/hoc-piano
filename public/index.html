@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PianoLab Studio 2.8</title>
+  <title>PianoLab Studio 3.0</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#086e62">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -13,6 +16,7 @@
     <button id="studio6">Đàn tự do</button>
     <button id="openLibBtn">📚 Khám phá Thư viện</button>
     <button id="openC12Btn">🗓 Khóa 12 Tuần (48 bài)</button>
+    <button id="openChordBtn">📖 Từ điển Hợp âm</button>
     <progress id="journey" max="30" value="0"></progress>
     <div id="road"></div>
     <div id="cloudWrap">
@@ -80,6 +84,23 @@
     </div>
 
     <div id="course12View" hidden></div>
+
+    <div id="chordView" hidden>
+      <div class="lib-filters">
+        <label>Nốt gốc <select id="chRoot"></select></label>
+        <label>Loại hợp âm <select id="chQual"></select></label>
+        <label>Thế bấm
+          <select id="chInv">
+            <option value="0">Thế gốc (Root)</option>
+            <option value="1">Đảo 1 (1st Inv)</option>
+            <option value="2">Đảo 2 (2nd Inv)</option>
+          </select>
+        </label>
+        <button id="chPlay" class="lib-play">▶ Nghe hợp âm</button>
+        <button id="chArp">▶ Rải hợp âm</button>
+      </div>
+      <div id="chCard" class="c12-week"></div>
+    </div>
 
     <div id="day0" hidden>
       <div class="day0-grid">
