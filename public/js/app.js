@@ -27,6 +27,7 @@ import {
 } from './practice.js';
 import { generateAuralQuestion, computeGradeProgress } from './aural.js';
 import { KEYS_12, SCALE_TYPES, MOTIONS, isScaleLab, generateScaleExercise } from './scales.js';
+import { COURSE_12_WEEKS } from './course12.js';
 
 const $ = (id) => document.getElementById(id);
 const CODES = 'awsedftgyhujkolp;';
@@ -1034,11 +1035,43 @@ function renderLibraryHub() {
     .join('');
 }
 
+function renderCourse12() {
+  const doneSet = new Set(data.c12Done || []);
+  const pct = Math.round((100 * doneSet.size) / 48);
+  $('course12View').innerHTML =
+    `<p><b>Tiến độ khóa 12 tuần: ${doneSet.size} / 48 bài (${pct}%)</b></p>` +
+    COURSE_12_WEEKS.map(
+      (w) =>
+        `<div class="c12-week"><h3>${w.title}</h3>` +
+        w.lessons
+          .map((l) => {
+            const ok = doneSet.has(l.n);
+            return `<div class="c12-row"><button class="c12-check ${ok ? 'done' : ''}" data-c12-toggle="${l.n}" aria-label="Đánh dấu hoàn thành">${ok ? '✓' : ''}</button><span><b>Lesson ${l.n}</b> · ${l.title}</span><button data-c12-go="${l.target}">▶ Tập</button></div>`;
+          })
+          .join('') +
+        '</div>'
+    ).join('');
+}
+
+function openCourse12() {
+  pause();
+  stopPreview();
+  document.body.classList.add('onboard');
+  $('day0').hidden = true;
+  $('libraryView').hidden = true;
+  $('course12View').hidden = false;
+  $('tag').textContent = 'LỘ TRÌNH 12 TUẦN · 48 BÀI THỰC HÀNH';
+  $('title').textContent = 'Khóa học Piano Đệm hát & Trữ tình 12 Tuần';
+  $('goal').textContent = '4 bài/tuần: Lý thuyết → Kỹ thuật → Hợp âm → Jazz, Bolero, 3/4, Jazz Ballad, Slow, Rumba & Bossa Nova.';
+  renderCourse12();
+}
+
 function openLibraryHub() {
   pause();
   stopPreview();
   document.body.classList.add('onboard');
   $('day0').hidden = true;
+  $('course12View').hidden = true;
   $('libraryView').hidden = false;
   $('tag').textContent = 'THƯ VIỆN BÀI NHẠC & KỸ THUẬT';
   $('title').textContent = 'Khám phá Thư viện';
@@ -1051,6 +1084,7 @@ function openDay0() {
   stopPreview();
   document.body.classList.add('onboard');
   $('libraryView').hidden = true;
+  $('course12View').hidden = true;
   $('day0').hidden = false;
   $('tag').textContent = 'NHẬP MÔN · DÀNH CHO NGƯỜI MỚI HOÀN TOÀN';
   $('title').textContent = 'Ngày 0 · Bắt đầu từ số 0';
@@ -1064,6 +1098,7 @@ function choose(i, resume = false) {
   document.body.classList.remove('onboard');
   $('day0').hidden = true;
   $('libraryView').hidden = true;
+  $('course12View').hidden = true;
   clearRange();
   $('next').textContent = 'Bài sau →';
   if (isCourse(i)) {
@@ -1626,6 +1661,28 @@ $('studio6').onclick = () => {
 $('openLibBtn').onclick = () => {
   openLibraryHub();
   $('sidebar').classList.remove('open');
+};
+$('openC12Btn').onclick = () => {
+  openCourse12();
+  $('sidebar').classList.remove('open');
+};
+$('course12View').onclick = (e) => {
+  const tog = e.target.closest('[data-c12-toggle]');
+  if (tog) {
+    const n = +tog.dataset.c12Toggle;
+    data.c12Done ??= [];
+    const idx = data.c12Done.indexOf(n);
+    if (idx >= 0) data.c12Done.splice(idx, 1);
+    else data.c12Done.push(n);
+    save();
+    renderCourse12();
+    return;
+  }
+  const go = e.target.closest('[data-c12-go]');
+  if (go) {
+    if (go.dataset.c12Go === 'day0') openDay0();
+    else choose(+go.dataset.c12Go);
+  }
 };
 for (const id of ['libSearch', 'libCat', 'libLvl']) {
   $(id).oninput = $(id).onchange = renderLibraryHub;

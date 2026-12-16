@@ -319,8 +319,68 @@ export const TECHNIQUE_EXERCISES = [
       [[48, 55, 60, 64, 72], 4],
     ],
   }),
+  buildTimedExercise({
+    id: 215,
+    title: 'Điệu Bolero (4/4 · Trữ tình Việt Nam)',
+    category: 'Đệm hát thực chiến',
+    level: 'Cơ bản',
+    bpm: 72,
+    sig: '4/4',
+    desc: 'Âm hình Bolero kinh điển (Bùm – Chát – Bùm – Bùm – Chát) trên vòng Am – Dm – E7 – Am.',
+    events: [
+      [[45, 64], 1], [[52, 57, 60], 0.5], [[45], 0.5], [[52], 1], [[57, 60], 1],
+      [[50, 65], 1], [[57, 62, 65], 0.5], [[50], 0.5], [[57], 1], [[60, 62], 1],
+      [[40, 64], 1], [[47, 52, 56], 0.5], [[40], 0.5], [[47], 1], [[52, 56], 1],
+      [[45, 60], 2], [[52, 57, 60], 2],
+    ],
+  }),
+  buildTimedExercise({
+    id: 216,
+    title: 'Điệu Rumba (4/4 · Lả lướt, êm dịu)',
+    category: 'Đệm hát thực chiến',
+    level: 'Trung cấp',
+    bpm: 84,
+    sig: '4/4',
+    desc: 'Rumba nhấn đảo phách nhẹ nhàng ở phách 2.5 và 4, rất hợp nhạc trữ tình Việt Nam.',
+    events: [
+      [[45, 64], 1.5], [[52, 60], 1], [[57, 64], 1.5],
+      [[50, 65], 1.5], [[57, 62], 1], [[60, 65], 1.5],
+      [[43, 62], 1.5], [[50, 59], 1], [[55, 62], 1.5],
+      [[48, 64], 1.5], [[55, 60], 1], [[60, 64], 1.5],
+    ],
+  }),
+  buildTimedExercise({
+    id: 217,
+    title: 'Điệu Bossa Nova (4/4 · Latin sang trọng)',
+    category: 'Đệm hát thực chiến',
+    level: 'Trung cấp',
+    bpm: 96,
+    sig: '4/4',
+    desc: 'Bass Bossa Nova (1 – 2.5 – 3) kết hợp hợp âm màu Cmaj7 – Am7 – Dm7 – G7 đảo phách mềm mại.',
+    events: [
+      [[48, 64, 71], 1.5], [[55], 0.5], [[48, 64, 71], 1], [[55, 67], 1],
+      [[45, 60, 67], 1.5], [[52], 0.5], [[45, 60, 67], 1], [[52, 64], 1],
+      [[50, 60, 65], 1.5], [[57], 0.5], [[50, 60, 65], 1], [[57, 64], 1],
+      [[43, 59, 65], 1.5], [[50], 0.5], [[43, 59, 65], 1], [[50, 64], 1],
+    ],
+  }),
+  buildTimedExercise({
+    id: 218,
+    title: 'Điệu Jazz Ballad (4/4 · Voicing 7/9)',
+    category: 'Đệm hát thực chiến',
+    level: 'Trung cấp',
+    bpm: 66,
+    sig: '4/4',
+    desc: 'Rải mềm tay trái kết hợp thế bấm Jazz Ballad (Cmaj9 – Am9 – Fmaj7 – G13) giàu chiều sâu.',
+    events: [
+      [[48, 55, 62, 64, 71], 2], [[67], 1], [[64], 1],
+      [[45, 52, 59, 60, 67], 2], [[64], 1], [[60], 1],
+      [[41, 48, 57, 60, 64], 2], [[67], 1], [[64], 1],
+      [[43, 53, 59, 64, 67], 2], [[62], 1], [[60], 1],
+    ],
+  }),
 ];
 
 export const isSightReading = (id) => id === 200;
-export const isTechnique = (id) => id >= 201 && id <= 214;
+export const isTechnique = (id) => id >= 201 && id <= 218;
 export const getTechnique = (id) => TECHNIQUE_EXERCISES.find((e) => e.id === id);

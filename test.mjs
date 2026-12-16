@@ -8,6 +8,7 @@ import { matchesChordChroma } from './public/js/mic.js';
 import { renderStaffSvg } from './public/js/staff.js';
 import { generateAuralQuestion, computeGradeProgress } from './public/js/aural.js';
 import { generateScaleExercise } from './public/js/scales.js';
+import { COURSE_12_WEEKS } from './public/js/course12.js';
 
 test('score: onset accuracy and timing', () => {
   const targets = [
@@ -54,7 +55,7 @@ test('library songs & sight-reading & technique exercises are valid', () => {
     assert.ok(s.groups.length > 0, s.title);
     assert.ok(s.groups.clicks.length > 0, s.title);
   }
-  assert.equal(TECHNIQUE_EXERCISES.length, 14);
+  assert.equal(TECHNIQUE_EXERCISES.length, 18);
   for (const lvl of [1, 2, 3]) {
     const sr = generateSightReading(lvl);
     assert.ok(sr.groups.length >= 4);
@@ -110,4 +111,10 @@ test('scale lab generates valid 1-hand, parallel, and contrary exercises across 
   assert.equal(r1.groups[0].length, 1);
   assert.equal(r2.groups[0].length, 2);
   assert.ok(r3.groups.length >= 13);
+});
+
+test('12-week course has 12 weeks and 48 lessons', () => {
+  assert.equal(COURSE_12_WEEKS.length, 12);
+  const total = COURSE_12_WEEKS.reduce((s, w) => s + w.lessons.length, 0);
+  assert.equal(total, 48);
 });
