@@ -10,6 +10,7 @@ export function Navbar() {
   const auth = useAuth();
 
   const links = [
+    { href: '/pianolab', label: 'PianoLab 12 Tuần', icon: Music },
     { href: '/roadmap', label: 'Lộ trình 4 bước', icon: GraduationCap },
     { href: '/canon', label: 'Vòng Canon', icon: BookOpen },
     { href: '/studio', label: 'Phòng tập Pro', icon: Music },

@@ -26,15 +26,18 @@ export default function HomePage() {
             <p className="mx-auto mt-5 max-w-2xl text-base text-amber-100/90 sm:text-lg">
               Kết hợp trọn bộ Lộ trình 4 trụ cột, Đàn Piano ảo 44 phím, Nốt rơi Synthesia, Khuông nhạc sống song song, Chế độ Chờ (Wait Mode) và hỗ trợ cắm đàn MIDI thật.
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/studio" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3.5 text-base font-extrabold text-amber-950 shadow-lg hover:bg-amber-300">
-                <Music className="h-5 w-5" /> Mở Phòng Tập Pro (6 Tác phẩm)
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/pianolab" className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3.5 text-base font-extrabold text-emerald-950 shadow-lg hover:bg-emerald-300">
+                <Music className="h-5 w-5" /> PianoLab 12 Tuần (48 bài)
               </Link>
-              <Link href="/roadmap" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-base font-bold text-white hover:bg-white/20">
-                <GraduationCap className="h-5 w-5 text-amber-300" /> Xem Lộ Trình 4 Bước
+              <Link href="/studio" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3.5 text-base font-extrabold text-amber-950 shadow-lg hover:bg-amber-300">
+                <Music className="h-5 w-5" /> Phòng Tập Pro (6 Tác phẩm)
+              </Link>
+              <Link href="/roadmap" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-base font-bold text-white hover:bg-white/20">
+                <GraduationCap className="h-5 w-5 text-amber-300" /> Lộ Trình 4 Bước
               </Link>
               <Link href="/canon" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-base font-bold text-white hover:bg-white/20">
-                <BookOpen className="h-5 w-5 text-amber-300" /> Học Vòng Canon
+                <BookOpen className="h-5 w-5 text-amber-300" /> Vòng Canon
               </Link>
             </div>
           </div>
