@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dark Stage Mode (Warm Concert Hall at night) */
+html.dark-stage body {
+  background-color: #16100d;
+  color: #f3e8dc;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.dark-stage .dark-nav {
+  background-color: rgba(28, 20, 16, 0.95) !important;
+  border-color: #3d2c23 !important;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark-stage .dark-title { color: #fde68a !important; }
+html.dark-stage .dark-muted { color: #c4b1a0 !important; }
+html.dark-stage .dark-link { color: #f3e8dc !important; }
+html.dark-stage .dark-link:hover { background-color: #2c1f18 !important; }
+html.dark-stage .dark-btn {
+  background-color: #261b15 !important;
+  border-color: #463329 !important;
+  color: #fde68a !important;
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html.dark-stage .dark-card {
+  background-color: #211813 !important;
+  border-color: #3d2c23 !important;
+  color: #f3e8dc !important;
 }
