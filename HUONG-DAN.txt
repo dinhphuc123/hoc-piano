@@ -1,0 +1,15 @@
+PIANOLAB STUDIO 2.1 | BÊN HIÊN NHÀ & THƯ VIỆN
+
+Cách chạy (zero-dependency, không cần npm install)
+1. Cài Node.js 24 trở lên từ https://nodejs.org/ nếu máy chưa có.
+2. Mở Start.cmd trên Windows (hoặc chạy: node server.cjs trong Terminal).
+3. Mở trình duyệt Chrome/Edge tại http://127.0.0.1:3791 để nghe đầy đủ âm thanh, dùng Micro và MIDI.
+
+Tính năng chính
+- Lộ trình 30 ngày (Bên hiên nhà): 4 bước/ngày, hỗ trợ cả Chế độ Đàn thật (GloriaKeys) và Đàn ảo/MIDI.
+- Thư viện 8 bài hát 2 tay + Nhóm Luyện kỹ thuật & Thị tấu (Sight-Reading 3 cấp độ, Gam, Hợp âm rải, Hanon #1).
+- 3 tiếng đàn tổng hợp (Acoustic Piano, Electric Piano, Ấm/Mềm) + hỗ trợ nạp sample .wav và nhận diện cao độ qua Micro (YIN).
+- Lưu tiến độ & bài MIDI cá nhân lâu dài trong progress.sqlite. Có nút Sao lưu / Khôi phục (.json) trong mục Tiến độ.
+
+Kiểm thử tự động
+- Chạy: node --test test.mjs

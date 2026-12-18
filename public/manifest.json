@@ -1,0 +1,17 @@
+{
+  "name": "PianoLab Studio 3.0",
+  "short_name": "PianoLab",
+  "description": "Ứng dụng tự học Piano tại nhà theo lộ trình 30 ngày, 12 tuần và chuẩn quốc tế.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d151d",
+  "theme_color": "#086e62",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
