@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ Trình Học Piano Bài Bản (4 Nội Dung Quan Trọng) — PianoLab Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfaf6;
+      --card: #ffffff;
+      --tint: #f1e3d3;
+      --tint-soft: #f8f0e6;
+      --accent: #543a2b;
+      --accent-mid: #7d5b47;
+      --border: #d9c7b5;
+      --text: #3a271d;
+      --muted: #765f52;
+      --teal: #0f766e;
+      --amber: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px 16px 48px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* Header */
+    .hero-bar {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(84, 58, 43, 0.18);
+    }
+    .hero-bar h1 {
+      font-size: clamp(1.15rem, 2.3vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex: 1;
+      text-align: center;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      color: #f6e7d7;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 12px 0 20px;
+    }
+
+    /* 4 Pillars Overview Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .pillar-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .pillar-card:nth-child(odd) { background: var(--tint-soft); }
+    .pillar-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(84, 58, 43, 0.12); }
+    .pillar-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .pillar-card h2 { font-size: 0.96rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .pillar-card p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Section Panels */
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(84, 58, 43, 0.05);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .panel-head h3 { font-size: 1.12rem; font-weight: 800; color: var(--accent); }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--tint);
+      color: var(--accent);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sub-box {
+      background: var(--tint-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .sub-box h4 { font-size: 0.9rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+
+    /* Interactive Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--accent);
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: var(--tint); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #6b4b38; }
+
+    /* Theory: 7 Notes & Durations */
+    .note-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .note-btn {
+      flex: 1;
+      min-width: 68px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+    .note-btn:hover, .note-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+    .note-btn b { display: block; font-size: 1rem; }
+    .note-btn span { font-size: 0.72rem; opacity: 0.8; }
+
+    .dur-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .dur-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .dur-card:hover { border-color: var(--accent); background: var(--tint); }
+    .dur-sym { font-size: 1.5rem; line-height: 1.1; color: var(--accent); }
+    .dur-name { font-size: 0.8rem; font-weight: 800; margin-top: 3px; }
+    .dur-val { font-size: 0.72rem; color: var(--muted); }
+
+    /* Technique: Mini 8-Key Piano & Dynamics */
+    .mini-piano {
+      display: flex;
+      height: 86px;
+      background: #2b1e17;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 2px;
+      margin: 10px 0;
+    }
+    .mp-key {
+      flex: 1;
+      background: #fff;
+      border-radius: 0 0 5px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .mp-key.on { background: #5eead4; color: #0f172a; }
+    .dyn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+    /* Repertoire Cards */
+    .rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .rep-card {
+      background: var(--tint-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.14s;
+    }
+    .rep-card:hover { border-color: var(--accent); background: var(--tint); transform: translateY(-2px); }
+    .rep-lvl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .rep-title { font-size: 0.94rem; font-weight: 800; color: var(--accent); }
+    .rep-meta { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    /* Self-learning Checklist */
+    .check-list { display: grid; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--tint-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .check-item input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .check-item.done { opacity: 0.72; text-decoration: line-through; }
+
+    @media (max-width: 860px) {
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .dur-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      .nav-links, .btn { display: none !important; }
+      body { background: #fff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-bar">
+      <div class="nav-links">
+        <a class="nav-pill" href="./index.html">← PianoLab</a>
+        <a class="nav-pill" href="./canon.html">Vòng Canon</a>
+        <a class="nav-pill" href="./christmas-piano.html">6 Tác phẩm Pro</a>
+      </div>
+      <h1>🎹 HỌC PIANO BÀI BẢN — 4 NỘI DUNG QUAN TRỌNG</h1>
+      <div class="nav-links">
+        <button class="nav-pill" onclick="window.print()">🖨️ In / PDF A4</button>
+      </div>
+    </header>
+    <p class="subtitle">Nền tảng vững chắc từ Lý thuyết → Kỹ thuật ngón → Thực hành tác phẩm → Tự học trọn đời</p>
+
+    <!-- 4 Pillar Summary Cards -->
+    <div class="pillars-grid">
+      <a class="pillar-card" href="#sec-theory">
+        <div class="pillar-icon">📖</div>
+        <h2>1. Lý thuyết âm nhạc</h2>
+        <p>Hiểu nốt nhạc, trường độ, nhịp và cách đọc bản nhạc.</p>
+      </a>
+      <a class="pillar-card" href="#sec-tech">
+        <div class="pillar-icon">🎹</div>
+        <h2>2. Kỹ thuật ngón</h2>
+        <p>Luyện ngón đúng cách, phối hợp hai tay và kiểm soát tiếng đàn.</p>
+      </a>
+      <a class="pillar-card" href="#sec-songs">
+        <div class="pillar-icon">🎵</div>
+        <h2>3. Thực hành tác phẩm</h2>
+        <p>Vận dụng kiến thức và kỹ thuật vào 7 bản nhạc tương tác.</p>
+      </a>
+      <a class="pillar-card" href="#sec-self">
+        <div class="pillar-icon">🌟</div>
+        <h2>4. Khả năng tự học</h2>
+        <p>Từng bước biết cách đọc, phân tích và tự tập bản nhạc mới.</p>
+      </a>
+    </div>
+
+    <!-- 1. LÝ THUYẾT ÂM NHẠC -->
+    <section id="sec-theory" class="panel">
+      <div class="panel-head">
+        <h3>📖 1. LÝ THUYẾT ÂM NHẠC — Nốt nhạc · Trường độ · Nhịp</h3>
+        <span class="badge">Bấm trực tiếp để nghe mẫu</span>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>7 Nốt nhạc cơ bản (Đô – Rê – Mi – Fa – Sol – La – Si)</h4>
+          <div id="noteRow" class="note-row"></div>
+          <p style="font-size:0.8rem;color:var(--muted)">Mẹo nhớ vị trí: <b>Đô (C)</b> luôn nằm ngay bên trái cụm 2 phím đen; <b>Fa (F)</b> nằm ngay bên trái cụm 3 phím đen.</p>
+        </div>
+        <div class="sub-box">
+          <h4>Trường độ (Độ dài mỗi nốt trong nhịp 4/4)</h4>
+          <div class="dur-grid">
+            <div class="dur-card" onclick="playDur(4,'Nốt Tròn (4 phách)')"><div class="dur-sym">𝅝</div><div class="dur-name">Tròn</div><div class="dur-val">4 phách</div></div>
+            <div class="dur-card" onclick="playDur(2,'Nốt Trắng (2 phách)')"><div class="dur-sym">𝅗𝅥</div><div class="dur-name">Trắng</div><div class="dur-val">2 phách</div></div>
+            <div class="dur-card" onclick="playDur(1,'Nốt Đen (1 phách)')"><div class="dur-sym">♩</div><div class="dur-name">Đen</div><div class="dur-val">1 phách</div></div>
+            <div class="dur-card" onclick="playDur(0.5,'Móc đơn (½ phách)')"><div class="dur-sym">♪</div><div class="dur-name">Móc đơn</div><div class="dur-val">½ phách</div></div>
+          </div>
+          <div id="durStatus" style="font-size:0.78rem;color:var(--teal);font-weight:700;margin-top:8px">Bấm vào từng hình nốt để nghe độ ngân chuẩn theo nhịp ♩ = 80.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KỸ THUẬT NGÓN -->
+    <section id="sec-tech" class="panel">
+      <div class="panel-head">
+        <h3>🎹 2. KỸ THUẬT NGÓN — Luyện 5 ngón · Phối hợp hai tay · Kiểm soát lực</h3>
+        <span class="badge">Ngón 1 (Cái) → Ngón 5 (Út)</span>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>Bài tập 5 ngón tay chuẩn (C4 – D4 – E4 – F4 – G4 – F4 – E4 – D4 – C4)</h4>
+          <div id="miniPiano" class="mini-piano"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="runFiveFinger()">▶ Chạy mẫu 5 ngón</button>
+            <button class="btn" onclick="runArp()">▶ Chạy mẫu rải 1–5–8–5</button>
+          </div>
+        </div>
+        <div class="sub-box">
+          <h4>Kiểm soát tiếng đàn (Dynamics — Độ mạnh / nhẹ)</h4>
+          <p style="font-size:0.82rem;color:var(--muted)">Cong tròn các ngón tay như đang cầm quả bóng nhỏ, thả lỏng cổ tay và điều chỉnh lực nhấn từ nhẹ đến mạnh:</p>
+          <div class="dyn-row">
+            <button class="btn" onclick="playDyn(0.06,'pp — Rất nhẹ (Pianissimo)')">pp · Rất nhẹ</button>
+            <button class="btn" onclick="playDyn(0.13,'mp — Hơi nhẹ (Mezzo-piano)')">mp · Hơi nhẹ</button>
+            <button class="btn" onclick="playDyn(0.22,'mf — Hơi mạnh (Mezzo-forte)')">mf · Vừa mạnh</button>
+            <button class="btn" onclick="playDyn(0.35,'f — Mạnh (Forte)')">f · Mạnh</button>
+          </div>
+          <div id="dynStatus" style="font-size:0.78rem;color:var(--accent);font-weight:700;margin-top:8px">Bấm từng mức lực để nghe sự khác biệt âm lượng.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THỰC HÀNH TRÊN TÁC PHẨM -->
+    <section id="sec-songs" class="panel">
+      <div class="panel-head">
+        <h3>🎵 3. THỰC HÀNH TRÊN TÁC PHẨM — Vận dụng ngay vào 7 bản nhạc</h3>
+        <span class="badge">Tích hợp Nốt rơi · Tách tay · MIDI</span>
+      </div>
+      <div class="rep-grid">
+        <a class="rep-card" href="./canon.html">
+          <div><div class="rep-lvl">Cấp độ 1 · Nhập môn</div><div class="rep-title">🎼 Vòng Hợp Âm Canon (Giọng C)</div><div class="rep-meta">5 hợp âm C–G–Am–Em–F · Mẫu 1 &amp; Rải 1–5–8–5</div></div>
+        </a>
+        <a class="rep-card" href="./christmas-piano.html">
+          <div><div class="rep-lvl">Cấp độ 1 · 100% Phím trắng</div><div class="rep-title">🌕 Ánh Trăng Nói Hộ Lòng Tôi</div><div class="rep-meta">Giọng C · 4/4 · Rải Ballad 5–2–1–2–1</div></div>
+        </a>
+        <a class="rep-card" href="./christmas-piano.html">
+          <div><div class="rep-lvl">Cấp độ 1 · 100% Phím trắng</div><div class="rep-title">❄️ Merry Christmas Mr. Lawrence</div><div class="rep-meta">Ryuichi Sakamoto · Mô-típ ngũ cung + 8va</div></div>
+        </a>
+        <a class="rep-card" href="./christmas-piano.html">
+          <div><div class="rep-lvl">Cấp độ 2 · Nhịp 6/8</div><div class="rep-title">✨ O Holy Night</div><div class="rep-meta">Giọng C · Rải 6/8 Slow &amp; Flowing</div></div>
+        </a>
+        <a class="rep-card" href="./christmas-piano.html">
+          <div><div class="rep-lvl">Cấp độ 2 · Giọng G (1#)</div><div class="rep-title">💗 Chạm Khẽ Tim Anh Một Chút Thôi</div><div class="rep-meta">Ballad C–Bm–Am–D–G · Hợp âm Adim/C</div></div>
+        </a>
+        <a class="rep-card" href="./christmas-piano.html">
+          <div><div class="rep-lvl">Cấp độ 2 · Swing</div><div class="rep-title">🎸 Jingle Bell Rock</div><div class="rep-meta">Giọng G · 4/4 Up Swing · Bass nửa cung</div></div>
+        </a>
+        <a class="rep-card" href="./christmas-piano.html">
+          <div><div class="rep-lvl">Cấp độ 3 · Chuyển giọng</div><div class="rep-title">💔 Rồi Em Sẽ Gặp Một Chàng Trai Khác</div><div class="rep-meta">Chuyển giọng Ab (4♭) → F (1♭) · Outro rit.</div></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. PHÁT TRIỂN KHẢ NĂNG TỰ HỌC -->
+    <section id="sec-self" class="panel">
+      <div class="panel-head">
+        <h3>🌟 4. PHÁT TRIỂN KHẢ NĂNG TỰ HỌC — Quy trình 5 bước tự tập bản nhạc mới</h3>
+        <span class="badge" id="progBadge">Tiến độ: 0/5 bước</span>
+      </div>
+      <div id="checkList" class="check-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const NOTE_SEMI = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playNote(note, dur = 0.8, vol = 0.22) {
+      const ctx = getCtx(), now = ctx.currentTime;
+      const m = note.match(/^([A-G])(\d)$/);
+      const midi = (parseInt(m[2], 10) + 1) * 12 + NOTE_SEMI[m[1]];
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      const o = ctx.createOscillator();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, now);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + dur + 0.05);
+    }
+
+    // 1. 7 Notes Row
+    const NOTES = [
+      { n:'C4', vi:'Đô', en:'C' }, { n:'D4', vi:'Rê', en:'D' }, { n:'E4', vi:'Mi', en:'E' },
+      { n:'F4', vi:'Fa', en:'F' }, { n:'G4', vi:'Sol', en:'G' }, { n:'A4', vi:'La', en:'A' }, { n:'B4', vi:'Si', en:'B' }
+    ];
+    const noteRow = document.getElementById('noteRow');
+    NOTES.forEach(item => {
+      const b = document.createElement('button');
+      b.className = 'note-btn';
+      b.innerHTML = `<b>${item.vi}</b><span>${item.en}</span>`;
+      b.onclick = () => {
+        playNote(item.n, 1.0, 0.24);
+        b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 280);
+      };
+      noteRow.appendChild(b);
+    });
+
+    function playDur(beats, label) {
+      const sec = beats * (60 / 80);
+      playNote('C4', sec, 0.24);
+      document.getElementById('durStatus').textContent = `▶ Đang phát: ${label} (${sec.toFixed(2)} giây ở 80 BPM)`;
+    }
+
+    // 2. Mini Piano for 5-Finger & Arpeggio
+    const MINI_NOTES = [
+      { n:'C4', l:'Đô (1)' }, { n:'D4', l:'Rê (2)' }, { n:'E4', l:'Mi (3)' },
+      { n:'F4', l:'Fa (4)' }, { n:'G4', l:'Sol (5)' }, { n:'A4', l:'La' }, { n:'B4', l:'Si' }, { n:'C5', l:'Đô cao' }
+    ];
+    const miniPiano = document.getElementById('miniPiano');
+    const mpEls = {};
+    MINI_NOTES.forEach(k => {
+      const d = document.createElement('div');
+      d.className = 'mp-key';
+      d.textContent = k.l;
+      d.onclick = () => { playNote(k.n, 0.8, 0.22); d.classList.add('on'); setTimeout(() => d.classList.remove('on'), 240); };
+      miniPiano.appendChild(d);
+      mpEls[k.n] = d;
+    });
+
+    function runSeq(seq, stepMs = 340) {
+      seq.forEach((n, i) => {
+        setTimeout(() => {
+          playNote(n, 0.45, 0.22);
+          Object.values(mpEls).forEach(el => el.classList.remove('on'));
+          if (mpEls[n]) mpEls[n].classList.add('on');
+          if (i === seq.length - 1) setTimeout(() => Object.values(mpEls).forEach(el => el.classList.remove('on')), 350);
+        }, i * stepMs);
+      });
+    }
+    function runFiveFinger() { runSeq(['C4','D4','E4','F4','G4','F4','E4','D4','C4'], 320); }
+    function runArp() { runSeq(['C4','G4','C5','G4','C4','G4','C5','G4'], 380); }
+    function playDyn(vol, label) {
+      playNote('C4', 0.9, vol); playNote('E4', 0.9, vol * 0.85); playNote('G4', 0.9, vol * 0.85);
+      document.getElementById('dynStatus').textContent = `🔊 ${label}`;
+    }
+
+    // 4. Self-learning 5-Step Checklist (saved in localStorage)
+    const STEPS = [
+      'Bước 1 — Đọc Hóa biểu & Số chỉ nhịp: Kiểm tra có bao nhiêu dấu thăng (#) / giáng (♭) và nhịp 4/4 hay 6/8 trước khi đặt tay lên đàn.',
+      'Bước 2 — Chia nhỏ cấu trúc (Intro – A – B – Điệp khúc): Đánh dấu các đoạn giống nhau để giảm 50% thời gian học thuộc.',
+      'Bước 3 — Tập riêng Tay phải (Giai điệu): Đọc đúng trường độ và cố định số ngón tay (1–5) cho từng câu nhạc.',
+      'Bước 4 — Tập riêng Tay trái (Hợp âm & Rải bass): Ghi tên hợp âm lên đầu ô nhịp (C, G, Am, F...) và tập chuyển hợp âm mượt mà.',
+      'Bước 5 — Ghép hai tay ở 65–70% BPM: Dùng chế độ Lặp A–B cho 4 ô nhịp khó nhất, khi đánh đều 3 lần liên tiếp không vấp mới tăng tốc!'
+    ];
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('pianolab_self_steps') || '[]'); } catch (e) {}
+
+    const checkList = document.getElementById('checkList');
+    function renderChecks() {
+      checkList.innerHTML = STEPS.map((t, i) => {
+        const done = saved.includes(i);
+        return `<label class="check-item ${done ? 'done' : ''}"><input type="checkbox" ${done ? 'checked' : ''} data-i="${i}"><span>${t}</span></label>`;
+      }).join('');
+      document.getElementById('progBadge').textContent = `Tiến độ: ${saved.length}/${STEPS.length} bước`;
+      checkList.querySelectorAll('input').forEach(inp => {
+        inp.onchange = () => {
+          const i = +inp.dataset.i;
+          if (inp.checked && !saved.includes(i)) saved.push(i);
+          else saved = saved.filter(x => x !== i);
+          localStorage.setItem('pianolab_self_steps', JSON.stringify(saved));
+          renderChecks();
+        };
+      });
+    }
+    renderChecks();
+  </script>
+</body>
+</html>

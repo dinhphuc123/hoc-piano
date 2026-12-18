@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Vòng Hợp Âm Canon — PianoLab Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfaf6;
+      --card: #ffffff;
+      --tint: #f1e3d3;
+      --tint-soft: #f7eee4;
+      --brown-dark: #543a2b;
+      --brown-mid: #7d5b47;
+      --brown-light: #c8b099;
+      --border: #d9c7b5;
+      --text: #3a271d;
+      --muted: #765f52;
+      --lh-color: #d97706;
+      --lh-bg: #fef3c7;
+      --rh-color: #0f766e;
+      --rh-bg: #ccfbf1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 40px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero-bar {
+      background: var(--brown-dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(84, 58, 43, 0.16);
+      position: relative;
+    }
+    .hero-bar h1 {
+      font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .back-link {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f3e3d3;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.15s;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.22); }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 12px 0 22px;
+    }
+
+    /* Section Titles */
+    .sec-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+      letter-spacing: 0.02em;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(84, 58, 43, 0.05);
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--brown-dark);
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--tint-soft); border-color: var(--brown-mid); }
+    .btn-primary {
+      background: var(--brown-dark);
+      color: #fff;
+      border-color: var(--brown-dark);
+    }
+    .btn-primary:hover { background: #6b4b38; border-color: #6b4b38; }
+    .btn.active {
+      background: var(--tint);
+      border-color: var(--brown-dark);
+      color: var(--brown-dark);
+    }
+    .bpm-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      background: var(--tint-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+    .bpm-wrap input[type="range"] {
+      accent-color: var(--brown-dark);
+      width: 110px;
+      cursor: pointer;
+    }
+
+    /* 1. 8-Bar Grid */
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+    }
+    .bar-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s, background 0.14s;
+      user-select: none;
+    }
+    .bar-card:nth-child(odd) { background: var(--tint); }
+    .bar-card:hover { transform: translateY(-2px); border-color: var(--brown-mid); }
+    .bar-card.playing {
+      background: var(--brown-dark) !important;
+      color: #fff;
+      border-color: var(--brown-dark);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(84, 58, 43, 0.28);
+    }
+    .bar-card.playing .bar-num { color: #f1dec9; }
+    .bar-chord { font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
+    .bar-num { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .bar-note {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Virtual Piano */
+    .piano-section {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 18px;
+      box-shadow: 0 4px 14px rgba(84, 58, 43, 0.06);
+    }
+    .piano-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    .piano-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .piano {
+      position: relative;
+      display: flex;
+      height: 152px;
+      min-width: 720px;
+      user-select: none;
+      background: #2b1e17;
+      padding: 6px 6px 8px;
+      border-radius: 10px;
+    }
+    .key-white {
+      flex: 1;
+      background: linear-gradient(180deg, #fff 0%, #f7f3ee 100%);
+      border: 1px solid #cbb9a8;
+      border-radius: 0 0 6px 6px;
+      margin: 0 1px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 8px;
+      transition: background 0.08s;
+    }
+    .key-white:active, .key-white.pressed { background: #e8d5c2; }
+    .key-white.active-lh {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%) !important;
+      border-color: #b45309;
+    }
+    .key-white.active-rh {
+      background: linear-gradient(180deg, #99f6e4 0%, #14b8a6 100%) !important;
+      border-color: #0f766e;
+    }
+    .key-label-vi { font-size: 0.72rem; font-weight: 800; color: var(--brown-dark); }
+    .key-label-en { font-size: 0.65rem; font-weight: 600; color: var(--muted); }
+    .key-white.active-lh .key-label-vi,
+    .key-white.active-lh .key-label-en,
+    .key-white.active-rh .key-label-vi,
+    .key-white.active-rh .key-label-en { color: #1c120d; }
+
+    .key-black {
+      position: absolute;
+      top: 6px;
+      width: 3.1%;
+      height: 90px;
+      background: linear-gradient(180deg, #3b2a21 0%, #1a110d 100%);
+      border: 1px solid #120b08;
+      border-radius: 0 0 5px 5px;
+      z-index: 3;
+      cursor: pointer;
+      transform: translateX(-50%);
+    }
+    .key-black:active, .key-black.pressed { background: #5a4032; }
+
+    /* 2. 5 Chords Grid */
+    .chords-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .chord-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chord-card:hover { border-color: var(--brown-dark); background: var(--tint-soft); transform: translateY(-2px); }
+    .chord-card.active {
+      border-color: var(--brown-dark);
+      background: var(--tint);
+      box-shadow: 0 4px 12px rgba(84, 58, 43, 0.12);
+    }
+    .chord-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--brown-dark); margin-bottom: 4px; }
+    .chord-card .vi { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .chord-card .en { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* 3. Two-column Practice Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .guide-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .guide-box.tinted { background: var(--tint); }
+    .guide-box h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-bottom: 10px;
+    }
+    .guide-row {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 7px;
+    }
+    .guide-row b { color: var(--brown-dark); }
+    .guide-foot {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* 4. Beat Counter + Daily Routine */
+    .beat-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .beats {
+      display: flex;
+      gap: 14px;
+    }
+    .beat-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brown-mid);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      transition: transform 0.1s, background 0.1s, box-shadow 0.1s;
+    }
+    .beat-dot.on {
+      background: var(--brown-dark);
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(84, 58, 43, 0.18);
+    }
+    .routine-bar {
+      background: var(--tint);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .routine-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .routine-text strong { color: var(--brown-dark); }
+    .footer-tip {
+      text-align: center;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .bars-grid { grid-template-columns: repeat(4, 1fr); }
+      .chords-grid { grid-template-columns: repeat(2, 1fr); }
+      .guide-grid { grid-template-columns: 1fr; }
+      .back-link { position: static; transform: none; display: inline-block; margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-bar">
+      <a class="back-link" href="./index.html">← PianoLab</a>
+      <h1>HỌC VÒNG HỢP ÂM CANON</h1>
+    </header>
+    <p class="subtitle">Ví dụ ở giọng Đô trưởng (C) • Dễ hiểu – dễ thực hành cho người mới</p>
+
+    <!-- Playback & Pattern Controls -->
+    <div class="controls">
+      <div class="ctrl-group">
+        <button id="playBtn" class="btn btn-primary">▶ Phát vòng Canon</button>
+        <button id="stopBtn" class="btn">⏹ Dừng</button>
+        <div class="bpm-wrap">
+          <span>Nhịp độ:</span>
+          <input id="bpmSlider" type="range" min="50" max="120" value="72" />
+          <span id="bpmVal">72 BPM</span>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <button id="pat1Btn" class="btn active" data-pat="1">Mẫu 1 · Cơ bản</button>
+        <button id="pat2Btn" class="btn" data-pat="2">Mẫu 2 · Rải bass (1-5-8-5)</button>
+        <button id="metroBtn" class="btn active">🔔 Đếm phách: BẬT</button>
+      </div>
+    </div>
+
+    <!-- 1. Công thức 8 ô nhịp -->
+    <div class="sec-title">
+      <span>1. CÔNG THỨC 8 Ô NHỊP</span>
+      <span style="font-size:0.82rem;font-weight:600;color:var(--muted)">Bấm vào từng ô nhịp để nghe &amp; xem phím đàn</span>
+    </div>
+    <div id="barsGrid" class="bars-grid"></div>
+    <p class="bar-note">Mỗi hợp âm giữ 1 ô nhịp 4/4 (đếm: 1 – 2 – 3 – 4), rồi chuyển sang hợp âm kế tiếp.</p>
+
+    <!-- Interactive Piano -->
+    <section class="piano-section">
+      <div class="piano-header">
+        <div style="font-weight:800;color:var(--brown-dark);font-size:0.95rem">
+          🎹 Đàn Piano mô phỏng (<span id="nowPlayingText">Chọn một hợp âm hoặc bấm Phát</span>)
+        </div>
+        <div class="legend">
+          <span><i class="legend-dot" style="background:var(--lh-color)"></i>Tay trái (Bass)</span>
+          <span><i class="legend-dot" style="background:var(--rh-color)"></i>Tay phải (Hợp âm)</span>
+        </div>
+      </div>
+      <div class="piano-scroll">
+        <div id="piano" class="piano"></div>
+      </div>
+    </section>
+
+    <!-- 2. 5 hợp âm cần nhớ -->
+    <div class="sec-title">
+      <span>2. 5 HỢP ÂM CẦN NHỚ</span>
+    </div>
+    <div id="chordsGrid" class="chords-grid"></div>
+
+    <!-- 3. Cách tập từng bước -->
+    <div class="sec-title">
+      <span>3. CÁCH TẬP TỪNG BƯỚC</span>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-box">
+        <h3>TẬP RIÊNG TỪNG TAY</h3>
+        <div class="guide-row"><b>Tay phải:</b><span>Bấm 3 nốt hợp âm cùng lúc.</span></div>
+        <div class="guide-row"><b>Tay trái:</b><span>Đánh nốt gốc của từng hợp âm.</span></div>
+        <div class="guide-row"><b>Ví dụ ô C:</b><span>Tay trái: Đô | Tay phải: Đô – Mi – Sol</span></div>
+        <div class="guide-foot">Tập chậm, đổi hợp âm đúng thứ tự C → G → Am → Em → F → C → F → G.</div>
+      </div>
+      <div class="guide-box tinted">
+        <h3>MẪU ĐỆM 4/4 DỄ TẬP</h3>
+        <div class="guide-row"><b>Mẫu 1 – Cơ bản:</b><span>Tay trái giữ nốt gốc; tay phải giữ hợp âm đủ 4 phách.</span></div>
+        <div class="guide-row"><b>Mẫu 2 – Rải bass:</b><span>Tay trái đánh 1 – 5 – 8 – 5 (4 nốt đều nhau).</span></div>
+        <div class="guide-row"><b>Ví dụ hợp âm C:</b><span>Đô – Sol – Đô cao – Sol.</span></div>
+        <div class="guide-foot">Tay phải vẫn giữ hợp âm C trong suốt ô nhịp.</div>
+      </div>
+    </div>
+
+    <!-- 4. Đếm nhịp khi luyện -->
+    <div class="sec-title">
+      <span>4. ĐẾM NHỊP KHI LUYỆN</span>
+    </div>
+    <div class="beat-row">
+      <div class="beats">
+        <div class="beat-dot" data-beat="0">1</div>
+        <div class="beat-dot" data-beat="1">2</div>
+        <div class="beat-dot" data-beat="2">3</div>
+        <div class="beat-dot" data-beat="3">4</div>
+      </div>
+      <span style="font-size:0.9rem;color:var(--muted)">Mỗi ô nhịp chơi 4 phách. Hết phách 4 mới chuyển sang hợp âm tiếp theo.</span>
+    </div>
+
+    <!-- Daily Routine + Practice Timer -->
+    <div class="routine-bar">
+      <div class="routine-text">
+        <strong>LUYỆN 10–15 PHÚT MỖI NGÀY</strong>
+        <span>3 phút nhớ hợp âm • 4 phút tập từng tay • 5 phút ghép hai tay, giữ nhịp chậm</span>
+      </div>
+      <button id="timerBtn" class="btn">⏱ Bắt đầu 12:00</button>
+    </div>
+
+    <p class="footer-tip">Khi chơi đúng và đều, hãy tăng tốc từ từ. Không cần vội đánh nhanh!</p>
+  </div>
+
+  <script>
+    // ====== Music Data (C Major Canon Progression) ======
+    const PROGRESSION = ['C', 'G', 'Am', 'Em', 'F', 'C', 'F', 'G'];
+
+    const CHORDS = {
+      C:  { name: 'C',  vi: 'Đô – Mi – Sol', en: 'C – E – G', bass: ['C3', 'G3', 'C4', 'G3'], rh: ['C4', 'E4', 'G4'] },
+      G:  { name: 'G',  vi: 'Sol – Si – Rê', en: 'G – B – D', bass: ['G2', 'D3', 'G3', 'D3'], rh: ['G4', 'B4', 'D5'] },
+      Am: { name: 'Am', vi: 'La – Đô – Mi',  en: 'A – C – E', bass: ['A2', 'E3', 'A3', 'E3'], rh: ['A4', 'C5', 'E5'] },
+      Em: { name: 'Em', vi: 'Mi – Sol – Si', en: 'E – G – B', bass: ['E3', 'B3', 'E4', 'B3'], rh: ['E4', 'G4', 'B4'] },
+      F:  { name: 'F',  vi: 'Fa – La – Đô',  en: 'F – A – C', bass: ['F2', 'C3', 'F3', 'C3'], rh: ['F4', 'A4', 'C5'] },
+    };
+
+    const NOTE_VI = { C: 'Đô', D: 'Rê', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
+    const NOTE_SEMI = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
+
+    function noteToFreq(note) {
+      const m = note.match(/^([A-G]#?)(\d)$/);
+      if (!m) return 440;
+      const midi = (parseInt(m[2], 10) + 1) * 12 + NOTE_SEMI[m[1]];
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    // ====== Warm Piano Web Audio Synthesizer ======
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playPianoNote(note, duration = 1.4, volume = 0.22) {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const freq = noteToFreq(note);
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, now);
+      master.gain.linearRampToValueAtTime(volume, now + 0.015);
+      master.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      // Warm lowpass filter to mimic acoustic piano hammer decay
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(freq * 6, 4200), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.5, 450), now + duration * 0.8);
+
+      const osc1 = ctx.createOscillator();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.25, now);
+
+      osc1.connect(filter);
+      osc2.connect(g2);
+      g2.connect(filter);
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
+    }
+
+    function playClick(accent = false) {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(accent ? 1050 : 760, now);
+      g.gain.setValueAtTime(accent ? 0.14 : 0.07, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+
+    // ====== Build Virtual Piano (F2 to E5) ======
+    const WHITE_ORDER = ['F2','G2','A2','B2','C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5','D5','E5'];
+    const BLACK_AFTER = new Set(['C','D','F','G','A']);
+    const pianoEl = document.getElementById('piano');
+    const keyEls = {};
+
+    WHITE_ORDER.forEach((n, idx) => {
+      const letter = n[0];
+      const wk = document.createElement('div');
+      wk.className = 'key-white';
+      wk.dataset.note = n;
+      wk.innerHTML = `<span class="key-label-vi">${NOTE_VI[letter]}</span><span class="key-label-en">${n}</span>`;
+      wk.onpointerdown = () => {
+        playPianoNote(n, 1.2, 0.24);
+        wk.classList.add('pressed');
+        setTimeout(() => wk.classList.remove('pressed'), 180);
+      };
+      pianoEl.appendChild(wk);
+      keyEls[n] = wk;
+
+      if (BLACK_AFTER.has(letter) && idx < WHITE_ORDER.length - 1) {
+        const bn = letter + '#' + n.slice(1);
+        const bk = document.createElement('div');
+        bk.className = 'key-black';
+        bk.dataset.note = bn;
+        bk.style.left = `calc(${((idx + 1) / WHITE_ORDER.length) * 100}%)`;
+        bk.onpointerdown = (e) => {
+          e.stopPropagation();
+          playPianoNote(bn, 1.0, 0.2);
+          bk.classList.add('pressed');
+          setTimeout(() => bk.classList.remove('pressed'), 180);
+        };
+        pianoEl.appendChild(bk);
+        keyEls[bn] = bk;
+      }
+    });
+
+    function highlightKeys(lhNotes = [], rhNotes = []) {
+      Object.values(keyEls).forEach(el => el.classList.remove('active-lh', 'active-rh'));
+      lhNotes.forEach(n => keyEls[n] && keyEls[n].classList.add('active-lh'));
+      rhNotes.forEach(n => keyEls[n] && keyEls[n].classList.add('active-rh'));
+    }
+
+    // ====== Render 8 Bars & 5 Chord Cards ======
+    const barsGrid = document.getElementById('barsGrid');
+    const chordsGrid = document.getElementById('chordsGrid');
+    const nowText = document.getElementById('nowPlayingText');
+
+    PROGRESSION.forEach((ch, idx) => {
+      const card = document.createElement('div');
+      card.className = 'bar-card';
+      card.dataset.bar = idx;
+      card.innerHTML = `<div class="bar-chord">${ch}</div><div class="bar-num">Ô ${idx + 1}</div>`;
+      card.onclick = () => previewChord(ch, idx);
+      barsGrid.appendChild(card);
+    });
+
+    ['C', 'G', 'Am', 'Em', 'F'].forEach(ch => {
+      const info = CHORDS[ch];
+      const card = document.createElement('div');
+      card.className = 'chord-card';
+      card.dataset.chord = ch;
+      card.innerHTML = `<h3>${info.name}</h3><div class="vi">${info.vi}</div><div class="en">${info.en}</div>`;
+      card.onclick = () => previewChord(ch, null);
+      chordsGrid.appendChild(card);
+    });
+
+    function previewChord(chName, barIdx) {
+      const c = CHORDS[chName];
+      if (!c) return;
+      playPianoNote(c.bass[0], 1.6, 0.24);
+      c.rh.forEach((n, i) => setTimeout(() => playPianoNote(n, 1.5, 0.17), i * 25));
+      highlightKeys([c.bass[0]], c.rh);
+      nowText.textContent = `Hợp âm ${c.name} (${c.vi})`;
+      document.querySelectorAll('.chord-card').forEach(el => el.classList.toggle('active', el.dataset.chord === chName));
+      if (barIdx !== null) {
+        document.querySelectorAll('.bar-card').forEach((el, i) => el.classList.toggle('playing', i === barIdx));
+      }
+    }
+
+    // ====== Sequencer Engine ======
+    let isPlaying = false;
+    let bpm = 72;
+    let pattern = 1; // 1 = Basic, 2 = 1-5-8-5 Bass Arpeggio
+    let metroOn = true;
+    let curBar = 0;
+    let curBeat = 0;
+    let timerId = null;
+
+    const playBtn = document.getElementById('playBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const bpmSlider = document.getElementById('bpmSlider');
+    const bpmVal = document.getElementById('bpmVal');
+    const pat1Btn = document.getElementById('pat1Btn');
+    const pat2Btn = document.getElementById('pat2Btn');
+    const metroBtn = document.getElementById('metroBtn');
+
+    function tick() {
+      const chName = PROGRESSION[curBar];
+      const c = CHORDS[chName];
+      const beatSec = 60 / bpm;
+
+      // UI highlights
+      document.querySelectorAll('.bar-card').forEach((el, i) => el.classList.toggle('playing', i === curBar));
+      document.querySelectorAll('.chord-card').forEach(el => el.classList.toggle('active', el.dataset.chord === chName));
+      document.querySelectorAll('.beat-dot').forEach((el, i) => el.classList.toggle('on', i === curBeat));
+      nowText.textContent = `Ô ${curBar + 1}/8 · Hợp âm ${c.name} (${c.vi}) · Phách ${curBeat + 1}`;
+
+      if (metroOn) playClick(curBeat === 0);
+
+      if (pattern === 1) {
+        if (curBeat === 0) {
+          playPianoNote(c.bass[0], beatSec * 3.8, 0.24);
+          c.rh.forEach(n => playPianoNote(n, beatSec * 3.8, 0.16));
+          highlightKeys([c.bass[0]], c.rh);
+        }
+      } else {
+        // Pattern 2: Left hand 1-5-8-5 on beats 0,1,2,3; Right hand holds chord from beat 0
+        const bassNote = c.bass[curBeat];
+        playPianoNote(bassNote, beatSec * 1.15, 0.23);
+        if (curBeat === 0) {
+          c.rh.forEach(n => playPianoNote(n, beatSec * 3.8, 0.15));
+        }
+        highlightKeys([bassNote], c.rh);
+      }
+
+      curBeat++;
+      if (curBeat >= 4) {
+        curBeat = 0;
+        curBar = (curBar + 1) % PROGRESSION.length;
+      }
+
+      if (isPlaying) {
+        timerId = setTimeout(tick, beatSec * 1000);
+      }
+    }
+
+    function startPlay() {
+      if (isPlaying) return;
+      getCtx();
+      isPlaying = true;
+      playBtn.textContent = '⏸ Tạm dừng';
+      tick();
+    }
+
+    function pausePlay() {
+      isPlaying = false;
+      clearTimeout(timerId);
+      playBtn.textContent = '▶ Phát vòng Canon';
+    }
+
+    function stopPlay() {
+      pausePlay();
+      curBar = 0;
+      curBeat = 0;
+      document.querySelectorAll('.bar-card').forEach(el => el.classList.remove('playing'));
+      document.querySelectorAll('.beat-dot').forEach(el => el.classList.remove('on'));
+      highlightKeys([], []);
+      nowText.textContent = 'Chọn một hợp âm hoặc bấm Phát';
+    }
+
+    playBtn.onclick = () => (isPlaying ? pausePlay() : startPlay());
+    stopBtn.onclick = stopPlay;
+    bpmSlider.oninput = (e) => {
+      bpm = +e.target.value;
+      bpmVal.textContent = `${bpm} BPM`;
+    };
+    pat1Btn.onclick = () => {
+      pattern = 1;
+      pat1Btn.classList.add('active');
+      pat2Btn.classList.remove('active');
+    };
+    pat2Btn.onclick = () => {
+      pattern = 2;
+      pat2Btn.classList.add('active');
+      pat1Btn.classList.remove('active');
+    };
+    metroBtn.onclick = () => {
+      metroOn = !metroOn;
+      metroBtn.classList.toggle('active', metroOn);
+      metroBtn.textContent = metroOn ? '🔔 Đếm phách: BẬT' : '🔕 Đếm phách: TẮT';
+    };
+
+    // ====== 12-Minute Daily Practice Timer ======
+    const timerBtn = document.getElementById('timerBtn');
+    let pracLeft = 12 * 60;
+    let pracInt = null;
+    timerBtn.onclick = () => {
+      if (pracInt) {
+        clearInterval(pracInt);
+        pracInt = null;
+        timerBtn.textContent = `⏱ Tiếp tục (${Math.floor(pracLeft/60)}:${String(pracLeft%60).padStart(2,'0')})`;
+        return;
+      }
+      pracInt = setInterval(() => {
+        pracLeft--;
+        if (pracLeft <= 0) {
+          clearInterval(pracInt);
+          pracInt = null;
+          pracLeft = 12 * 60;
+          timerBtn.textContent = '🎉 Hoàn thành 12 phút!';
+          return;
+        }
+        timerBtn.textContent = `⏱ Đang luyện: ${Math.floor(pracLeft/60)}:${String(pracLeft%60).padStart(2,'0')}`;
+      }, 1000);
+    };
+  </script>
+</body>
+</html>

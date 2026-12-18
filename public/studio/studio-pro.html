@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Piano Studio Pro — Falling Notes · MIDI · Transpose · A4 Print</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfaf6;
+      --card: #ffffff;
+      --tint: #f1e3d3;
+      --tint-soft: #f8f0e6;
+      --accent: #543a2b;
+      --accent-mid: #7d5b47;
+      --border: #d9c7b5;
+      --text: #3a271d;
+      --muted: #765f52;
+      --lh-color: #d97706;
+      --rh-color: #0f766e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px 16px 44px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    /* Top Header */
+    .hero-bar {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 16px;
+      padding: 15px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(84, 58, 43, 0.18);
+    }
+    .hero-bar h1 {
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex: 1;
+      text-align: center;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      color: #f6e7d7;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.26); }
+
+    /* Song Tabs */
+    .song-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 14px 0 10px;
+    }
+    .song-tab {
+      font-family: inherit;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .song-tab:hover { border-color: var(--accent-mid); background: var(--tint-soft); }
+    .song-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(84, 58, 43, 0.2);
+    }
+    .song-tab .st-title { font-weight: 800; font-size: 0.94rem; }
+    .song-tab .st-meta { font-size: 0.75rem; opacity: 0.84; margin-top: 2px; }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 6px 0 14px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(84, 58, 43, 0.05);
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--accent);
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: var(--tint-soft); border-color: var(--accent-mid); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #6b4b38; }
+    .btn.active { background: var(--tint); border-color: var(--accent); }
+    .pill-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--tint-soft);
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .pill-box input[type="range"] { accent-color: var(--accent); width: 95px; cursor: pointer; }
+    .pill-box select {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      background: #fff;
+      color: var(--accent);
+    }
+    .midi-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .midi-badge.connected { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Falling Notes + Piano Stage */
+    .piano-section {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(84, 58, 43, 0.08);
+    }
+    .piano-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .legend { display: flex; align-items: center; gap: 12px; font-size: 0.78rem; font-weight: 600; flex-wrap: wrap; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+
+    .stage-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .stage-inner { min-width: 860px; position: relative; }
+
+    .falling-wrap {
+      position: relative;
+      height: 190px;
+      background: linear-gradient(180deg, #160f0c 0%, #241812 100%);
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      border: 1px solid #3a271d;
+      border-bottom: 0;
+    }
+    .falling-wrap.hidden { display: none; }
+    #fallingCanvas { width: 100%; height: 100%; display: block; }
+    .countin-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(22, 15, 12, 0.58);
+      color: #fde68a;
+      font-size: 3.4rem;
+      font-weight: 800;
+      pointer-events: none;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+    .countin-overlay.show { display: grid; }
+
+    .piano {
+      position: relative;
+      display: flex;
+      height: 144px;
+      user-select: none;
+      background: #2b1e17;
+      padding: 4px 6px 8px;
+      border-radius: 0 0 10px 10px;
+    }
+    .falling-wrap.hidden + .piano { border-radius: 10px; padding-top: 6px; }
+
+    .key-white {
+      flex: 1;
+      background: linear-gradient(180deg, #fff 0%, #f7f3ee 100%);
+      border: 1px solid #cbb9a8;
+      border-radius: 0 0 6px 6px;
+      margin: 0 1px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      transition: background 0.06s;
+    }
+    .key-white:active, .key-white.pressed { background: #e8d5c2; }
+    .key-white.active-lh { background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%) !important; border-color: #b45309; }
+    .key-white.active-rh { background: linear-gradient(180deg, #99f6e4 0%, #14b8a6 100%) !important; border-color: #0f766e; }
+    .key-label-vi { font-size: 0.65rem; font-weight: 800; color: var(--accent); }
+    .key-label-en { font-size: 0.58rem; font-weight: 600; color: var(--muted); }
+    .key-white.active-lh .key-label-vi, .key-white.active-lh .key-label-en,
+    .key-white.active-rh .key-label-vi, .key-white.active-rh .key-label-en { color: #1c120d; }
+
+    .key-black {
+      position: absolute;
+      top: 4px;
+      width: 2.5%;
+      height: 84px;
+      background: linear-gradient(180deg, #3b2a21 0%, #1a110d 100%);
+      border: 1px solid #120b08;
+      border-radius: 0 0 5px 5px;
+      z-index: 3;
+      cursor: pointer;
+      transform: translateX(-50%);
+    }
+    .key-black.active-lh { background: linear-gradient(180deg, #fbbf24 0%, #b45309 100%) !important; }
+    .key-black.active-rh { background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 100%) !important; }
+
+    /* Sections & Bars */
+    .sec-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .sec-pill {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .sec-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .bars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .bar-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px 9px;
+      cursor: pointer;
+      transition: all 0.14s;
+      user-select: none;
+    }
+    .bar-card:nth-child(odd) { background: var(--tint-soft); }
+    .bar-card:hover { transform: translateY(-2px); border-color: var(--accent-mid); }
+    .bar-card.in-loop { border-color: #d97706; box-shadow: inset 0 0 0 1px #f59e0b; }
+    .bar-card.playing {
+      background: var(--accent) !important;
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(84, 58, 43, 0.25);
+    }
+    .bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .bar-chord { font-size: 1.1rem; font-weight: 800; }
+    .bar-num { font-size: 0.72rem; opacity: 0.75; font-weight: 700; }
+    .bar-lyric { font-size: 0.8rem; margin-top: 3px; opacity: 0.92; min-height: 1.2em; }
+
+    /* Chords & Guide */
+    .chords-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+    .chord-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chord-card:hover { border-color: var(--accent); background: var(--tint-soft); transform: translateY(-2px); }
+    .chord-card.active { border-color: var(--accent); background: var(--tint); }
+    .chord-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--accent); }
+    .chord-card .vi { font-size: 0.83rem; font-weight: 600; }
+    .chord-card .en { font-size: 0.72rem; color: var(--muted); }
+
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guide-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .guide-box.tinted { background: var(--tint); }
+    .guide-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .guide-list { list-style: none; display: grid; gap: 6px; font-size: 0.85rem; }
+    .guide-list b { color: var(--accent); }
+
+    /* Beats & Routine */
+    .beat-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+    .beats { display: flex; gap: 10px; }
+    .beat-dot {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--accent-mid); color: #fff;
+      font-weight: 800; font-size: 0.95rem;
+      display: grid; place-items: center;
+      transition: transform 0.1s, background 0.1s;
+    }
+    .beat-dot.on { background: var(--accent); transform: scale(1.16); box-shadow: 0 0 0 6px rgba(84, 58, 43, 0.18); }
+    .routine-bar {
+      background: var(--tint);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 820px) {
+      .song-tabs { grid-template-columns: 1fr; }
+      .bars-grid { grid-template-columns: repeat(2, 1fr); }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Live Grand Staff SVG & Score HUD */
+    .staff-wrap {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .staff-wrap.hidden { display: none; }
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--tint-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .key-white.wait-target { box-shadow: inset 0 0 0 3px #ef4444; background: #fee2e2 !important; }
+    .key-black.wait-target { box-shadow: inset 0 0 0 2px #fca5a5; background: #dc2626 !important; }
+
+    /* Print A4 Clean Infographic Mode */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .nav-links, .song-tabs, .controls, .piano-section, .sec-pills, #timerBtn, .no-print { display: none !important; }
+      .hero-bar { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar-card, .chord-card, .guide-box, .routine-bar { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-bar">
+      <div class="nav-links">
+        <a class="nav-pill" href="./index.html">← PianoLab</a>
+        <a class="nav-pill" href="./lo-trinh.html">Lộ trình 4 bước</a>
+        <a class="nav-pill" href="./canon.html">Vòng Canon</a>
+      </div>
+      <h1 id="heroTitle">🎄 CHRISTMAS PIANO STUDIO PRO</h1>
+      <div class="nav-links">
+        <button id="printBtn" class="nav-pill">🖨️ In / PDF A4</button>
+      </div>
+    </header>
+
+    <!-- 3 Song Selector Tabs -->
+    <div class="song-tabs">
+      <button class="song-tab active" data-song="jingle">
+        <div class="st-title">🎸 Jingle Bell Rock</div>
+        <div class="st-meta">Giọng G (1 dấu #) · 4/4 Up Swing · ♩ = 138</div>
+      </button>
+      <button class="song-tab" data-song="holy">
+        <div class="st-title">✨ O Holy Night</div>
+        <div class="st-meta">Giọng C · 6/8 Slow &amp; Flowing · Rải 6/8</div>
+      </button>
+      <button class="song-tab" data-song="lawrence">
+        <div class="st-title">❄️ Merry Christmas Mr. Lawrence</div>
+        <div class="st-meta">Ryuichi Sakamoto · 4/4 · ♩ = 82 · 8va</div>
+      </button>
+      <button class="song-tab" data-song="changtrai">
+        <div class="st-title">💔 Rồi Em Sẽ Gặp Một Chàng Trai Khác</div>
+        <div class="st-meta">Hứa Kim Tuyền · 4/4 · ♩ = 64 · Ab → F</div>
+      </button>
+      <button class="song-tab" data-song="chamkhe">
+        <div class="st-title">💗 Chạm Khẽ Tim Anh Một Chút Thôi</div>
+        <div class="st-meta">Tăng Nhật Tuệ · Giọng G/Em · ♩ = 68</div>
+      </button>
+      <button class="song-tab" data-song="anhtrang">
+        <div class="st-title">🌕 Ánh Trăng Nói Hộ Lòng Tôi</div>
+        <div class="st-meta">Ông Thanh Khê · Giọng C (100% phím trắng) · 4/4</div>
+      </button>
+    </div>
+
+    <p id="songSubtitle" class="subtitle"></p>
+
+    <!-- Pro Controls Panel -->
+    <div class="controls">
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <button id="playBtn" class="btn btn-primary">▶ Phát bản nhạc</button>
+          <button id="stopBtn" class="btn">⏹ Dừng</button>
+          <div class="pill-box">
+            <span>BPM:</span>
+            <input id="bpmSlider" type="range" min="45" max="150" value="104" />
+            <span id="bpmVal">104</span>
+          </div>
+          <div class="pill-box">
+            <span>Dịch giọng:</span>
+            <button id="trDown" class="btn" style="padding:2px 7px">−</button>
+            <span id="trVal">0</span>
+            <button id="trUp" class="btn" style="padding:2px 7px">+</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <button class="btn hand-btn active" data-hand="both">👐 Hai tay</button>
+          <button class="btn hand-btn" data-hand="rh">✋ Tay phải</button>
+          <button class="btn hand-btn" data-hand="lh">🤚 Tay trái</button>
+        </div>
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <button id="fallBtn" class="btn active">🌠 Nốt rơi: BẬT</button>
+          <button id="staffBtn" class="btn active">🎼 Khuông nhạc: BẬT</button>
+          <button id="waitBtn" class="btn">⏳ Chờ bấm: TẮT</button>
+          <button id="rampBtn" class="btn">📈 Tăng tốc: TẮT</button>
+          <button id="reverbBtn" class="btn active">🎹 Vang Pedal: BẬT</button>
+          <button id="swingBtn" class="btn active">🎷 Swing: BẬT</button>
+          <button id="countInBtn" class="btn active">⏱ Đếm vào: BẬT</button>
+          <button id="metroBtn" class="btn active">🔔 Phách: BẬT</button>
+        </div>
+        <div class="ctrl-group">
+          <div class="pill-box">
+            <span>🔁 Lặp A–B:</span>
+            <select id="loopStart"></select>
+            <span>→</span>
+            <select id="loopEnd"></select>
+            <button id="loopToggle" class="btn" style="padding:3px 8px">TẮT</button>
+          </div>
+          <label class="btn" style="cursor:pointer">
+            📂 Nhập .mid
+            <input id="midiFileIn" type="file" accept=".mid,.midi" style="display:none" />
+          </label>
+          <span id="midiBadge" class="midi-badge">🎹 MIDI: Chưa cắm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Falling Notes + Virtual Piano -->
+    <section class="piano-section">
+      <div class="piano-header">
+        <div style="font-weight:800;color:var(--accent);font-size:0.9rem">
+          🎹 <span id="nowPlayingText">Chọn ô nhịp hoặc bấm ▶ Phát bản nhạc (Bàn phím: Z–M / Q–I)</span>
+        </div>
+        <div class="score-hud" id="scoreHud">🏆 Điểm: 100% · 🔥 Combo: 0 · ☆☆☆</div>
+        <div class="legend">
+          <span><i class="legend-dot" style="background:var(--lh-color)"></i>Tay trái (Bass)</span>
+          <span><i class="legend-dot" style="background:var(--rh-color)"></i>Tay phải (Giai điệu · ngón 1–5)</span>
+        </div>
+      </div>
+      <!-- Live Grand Staff SVG -->
+      <div id="staffWrap" class="staff-wrap">
+        <svg id="staffSvg" width="460" height="116" viewBox="0 0 460 116" aria-label="Khuông nhạc sống"></svg>
+        <div style="font-size:0.78rem;color:var(--muted);max-width:420px">
+          <b>🎼 Khuông nhạc sống (Khóa Sol &amp; Khóa Fa):</b> Tự động hiển thị vị trí nốt đang phát (hoặc nốt đang chờ bạn bấm trong <b>Chế độ Chờ</b>). Kéo thả file <code>.mid</code> vào đây để học bất kỳ bản nhạc nào!
+        </div>
+      </div>
+      <div class="stage-scroll">
+        <div class="stage-inner">
+          <div id="fallingWrap" class="falling-wrap">
+            <canvas id="fallingCanvas"></canvas>
+            <div id="countInOverlay" class="countin-overlay">1</div>
+          </div>
+          <div id="piano" class="piano"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Progression & Lyrics -->
+    <div class="sec-title">
+      <span>1. CẤU TRÚC Ô NHỊP, HỢP ÂM &amp; GIAI ĐIỆU</span>
+      <span class="no-print" style="font-size:0.78rem;font-weight:600;color:var(--muted)">Bấm ô nhịp để nghe mẫu · Chọn đoạn hoặc bật Lặp A–B ở trên</span>
+    </div>
+    <div id="sectionPills" class="sec-pills"></div>
+    <div id="barsGrid" class="bars-grid"></div>
+
+    <!-- 2. Chords to Remember -->
+    <div class="sec-title"><span>2. HỢP ÂM CẦN NHỚ TRONG BÀI</span></div>
+    <div id="chordsGrid" class="chords-grid"></div>
+
+    <!-- 3. Step-by-Step Guide -->
+    <div class="sec-title"><span>3. HƯỚNG DẪN TẬP TỪNG BƯỚC &amp; SỐ NGÓN TAY (1–5)</span></div>
+    <div id="guideGrid" class="guide-grid"></div>
+
+    <!-- 4. Beat Counter -->
+    <div class="sec-title"><span>4. ĐẾM NHỊP KHI LUYỆN</span></div>
+    <div class="beat-row">
+      <div id="beatsWrap" class="beats"></div>
+      <span id="beatHint" style="font-size:0.86rem;color:var(--muted)"></span>
+    </div>
+
+    <div class="routine-bar">
+      <div>
+        <strong style="color:var(--accent)">LUYỆN 15 PHÚT MỖI NGÀY:</strong>
+        <span>5 phút tập tay phải giai điệu • 5 phút tập tay trái giữ nhịp • 5 phút ghép hai tay với Lặp A–B ở 75% BPM</span>
+      </div>
+      <button id="timerBtn" class="btn">⏱ Bắt đầu 15:00</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== Music Theory & Pitch Utilities ======
+    const NOTE_VI = { C:'Đô', D:'Rê', E:'Mi', F:'Fa', G:'Sol', A:'La', B:'Si' };
+    const SEMI_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    const NOTE_SEMI = { C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11 };
+
+    function noteToMidi(note) {
+      const m = note.match(/^([A-G][#b]?)(\d)$/);
+      return m ? (parseInt(m[2], 10) + 1) * 12 + NOTE_SEMI[m[1]] : 60;
+    }
+    function midiToNote(midi) {
+      const oct = Math.floor(midi / 12) - 1;
+      return SEMI_NAMES[((midi % 12) + 12) % 12] + oct;
+    }
+    function midiToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+
+    // ====== Grand Piano Web Audio Engine + Procedural Hall Reverb ======
+    let audioCtx = null, reverbNode = null, reverbGain = null, dryGain = null;
+    let reverbOn = true;
+
+    function getCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        dryGain = audioCtx.createGain();
+        dryGain.gain.value = 0.85;
+        dryGain.connect(audioCtx.destination);
+
+        // Build warm impulse response for Hall Reverb
+        const sr = audioCtx.sampleRate, len = sr * 1.8;
+        const ir = audioCtx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ir.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+          }
+        }
+        reverbNode = audioCtx.createConvolver();
+        reverbNode.buffer = ir;
+        reverbGain = audioCtx.createGain();
+        reverbGain.gain.value = reverbOn ? 0.32 : 0;
+        reverbNode.connect(reverbGain);
+        reverbGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playMidiNote(midi, dur = 1.0, vol = 0.22) {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const freq = midiToFreq(midi);
+      const decay = reverbOn ? Math.max(dur * 1.35, 0.7) : Math.max(dur, 0.22);
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, now);
+      master.gain.linearRampToValueAtTime(vol, now + 0.01);
+      master.gain.exponentialRampToValueAtTime(0.0008, now + decay);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(freq * 7, 5200), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 380), now + decay * 0.85);
+
+      // Layered harmonics for Grand Piano warmth
+      [
+        { type: 'triangle', mult: 1, g: 0.72 },
+        { type: 'sine', mult: 2, g: 0.22 },
+        { type: 'sine', mult: 3, g: 0.08 }
+      ].forEach(h => {
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = h.type;
+        osc.frequency.setValueAtTime(freq * h.mult, now);
+        og.gain.value = h.g;
+        osc.connect(og); og.connect(filter);
+        osc.start(now); osc.stop(now + decay + 0.05);
+      });
+
+      filter.connect(master);
+      master.connect(dryGain);
+      if (reverbNode) master.connect(reverbNode);
+    }
+
+    function playClick(accent = false) {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(accent ? 1050 : 740, now);
+      g.gain.setValueAtTime(accent ? 0.13 : 0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + 0.05);
+    }
+
+    // ====== Build 44-Key Piano (F2 to C6) & Key Geometry Map ======
+    const WHITE_KEYS = [
+      'F2','G2','A2','B2','C3','D3','E3','F3','G3','A3','B3',
+      'C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5','C6'
+    ];
+    const BLACK_AFTER = new Set(['C','D','F','G','A']);
+    const pianoEl = document.getElementById('piano');
+    const keyEls = {}; // midi -> element
+    const keyGeom = {}; // midi -> { xFrac, wFrac, isBlack }
+
+    WHITE_KEYS.forEach((n, idx) => {
+      const midi = noteToMidi(n);
+      const letter = n[0];
+      const wk = document.createElement('div');
+      wk.className = 'key-white';
+      wk.innerHTML = `<span class="key-label-vi">${NOTE_VI[letter]}</span><span class="key-label-en">${n}</span>`;
+      wk.onpointerdown = () => triggerUserKey(midi);
+      pianoEl.appendChild(wk);
+      keyEls[midi] = wk;
+      keyGeom[midi] = { xFrac: idx / WHITE_KEYS.length, wFrac: 1 / WHITE_KEYS.length, isBlack: false };
+
+      if (BLACK_AFTER.has(letter) && idx < WHITE_KEYS.length - 1) {
+        const bMidi = midi + 1;
+        const bk = document.createElement('div');
+        bk.className = 'key-black';
+        const centerFrac = (idx + 1) / WHITE_KEYS.length;
+        bk.style.left = `calc(${centerFrac * 100}%)`;
+        bk.onpointerdown = (e) => { e.stopPropagation(); triggerUserKey(bMidi); };
+        pianoEl.appendChild(bk);
+        keyEls[bMidi] = bk;
+        keyGeom[bMidi] = { xFrac: centerFrac - 0.0125, wFrac: 0.025, isBlack: true };
+      }
+    });
+
+    function triggerUserKey(midi) {
+      playMidiNote(midi, 1.1, 0.24);
+      const el = keyEls[midi];
+      if (el) {
+        el.classList.add('pressed');
+        setTimeout(() => el.classList.remove('pressed'), 180);
+      }
+      if (typeof handleUserNoteInput === 'function') handleUserNoteInput(midi);
+    }
+
+    function highlightMidi(lhMidis = [], rhMidis = []) {
+      Object.values(keyEls).forEach(el => el.classList.remove('active-lh', 'active-rh', 'wait-target'));
+      lhMidis.forEach(m => keyEls[m] && keyEls[m].classList.add('active-lh'));
+      rhMidis.forEach(m => keyEls[m] && keyEls[m].classList.add('active-rh'));
+      if (typeof waitTargets !== 'undefined' && waitTargets.size) {
+        waitTargets.forEach(m => keyEls[m] && keyEls[m].classList.add('wait-target'));
+      }
+      if (typeof renderGrandStaff === 'function') renderGrandStaff(lhMidis, rhMidis);
+    }
+
+    // Computer Keyboard Mapping (Z-M = C3..B3, Q-I = C4..C5)
+    const KB_MAP = {
+      z:'C3', s:'C#3', x:'D3', d:'D#3', c:'E3', v:'F3', g:'F#3', b:'G3', h:'G#3', n:'A3', j:'A#3', m:'B3',
+      q:'C4', '2':'C#4', w:'D4', '3':'D#4', e:'E4', r:'F4', '5':'F#4', t:'G4', '6':'G#4', y:'A4', '7':'A#4', u:'B4', i:'C5'
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      const note = KB_MAP[e.key.toLowerCase()];
+      if (note) triggerUserKey(noteToMidi(note));
+    });
+
+    // Web MIDI API Support
+    const midiBadge = document.getElementById('midiBadge');
+    if (navigator.requestMIDIAccess) {
+      navigator.requestMIDIAccess().then((access) => {
+        const bindInputs = () => {
+          let count = 0;
+          for (const input of access.inputs.values()) {
+            count++;
+            input.onmidimessage = (msg) => {
+              const [cmd, note, vel] = msg.data;
+              if ((cmd & 0xf0) === 0x90 && vel > 0) {
+                playMidiNote(note, 1.2, Math.min(0.32, (vel / 127) * 0.3));
+                if (keyEls[note]) keyEls[note].classList.add('active-rh');
+                if (typeof handleUserNoteInput === 'function') handleUserNoteInput(note);
+              } else if ((cmd & 0xf0) === 0x80 || ((cmd & 0xf0) === 0x90 && vel === 0)) {
+                if (keyEls[note]) keyEls[note].classList.remove('active-rh');
+              }
+            };
+          }
+          midiBadge.textContent = count ? `🎹 MIDI: Đã kết nối (${count})` : '🎹 MIDI: Sẵn sàng';
+          midiBadge.classList.toggle('connected', count > 0);
+        };
+        bindInputs();
+        access.onstatechange = bindInputs;
+      }).catch(() => { midiBadge.textContent = '🎹 MIDI: Không khả dụng'; });
+    }
+
+    // ====== 3 Complete Christmas Songs (with Finger Hints f: 1..5) ======
+    const SONGS = {
+      jingle: {
+        title: 'Jingle Bell Rock',
+        subtitle: 'Giọng Sol trưởng (G — 1 dấu F#) • Nhịp 4/4 Up Swing • Mẹo: Bấm Dịch giọng −7 để tập dễ ở giọng Đô trưởng (C)!',
+        defaultBpm: 104,
+        beatsPerBar: 4,
+        hasSwing: true,
+        beatHint: 'Nhịp 4/4 Swing: đếm 1 – 2 – 3 – 4 đều, nốt móc đơn lướt tỉ lệ 62:38 tạo chất Rock n Roll vui tươi.',
+        sections: ['A (Ô 5–12)', 'A2 (Ô 13–20)', 'B (Ô 21–28)', 'A3 (Ô 29–36)'],
+        chords: [
+          { name: 'G', vi: 'Sol – Si – Rê', en: 'G – B – D', notes: ['G3','B3','D4'], bass: 'G2' },
+          { name: 'G#dim7', vi: 'Sol# – Si – Rê – Fa', en: 'G# – B – D – F', notes: ['G#3','B3','D4','F4'], bass: 'G#2' },
+          { name: 'Am7', vi: 'La – Đô – Mi – Sol', en: 'A – C – E – G', notes: ['A3','C4','E4','G4'], bass: 'A2' },
+          { name: 'D7', vi: 'Rê – Fa# – La – Đô', en: 'D – F# – A – C', notes: ['D4','F#4','A4','C5'], bass: 'D3' },
+          { name: 'E7', vi: 'Mi – Sol# – Si – Rê', en: 'E – G# – B – D', notes: ['E4','G#4','B4','D5'], bass: 'E3' },
+          { name: 'C', vi: 'Đô – Mi – Sol', en: 'C – E – G', notes: ['C4','E4','G4'], bass: 'C3' },
+          { name: 'Cm', vi: 'Đô – Mi♭ – Sol', en: 'C – Eb – G', notes: ['C4','D#4','G4'], bass: 'C3' },
+          { name: 'A7', vi: 'La – Đô# – Mi – Sol', en: 'A – C# – E – G', notes: ['A3','C#4','E4','G4'], bass: 'A2' },
+        ],
+        guideLeft: [
+          '<b>Số ngón Tay phải (Ô 5–6):</b> D5 (ngón <b>5</b>), C#5 (ngón <b>4</b>), B4 (ngón <b>3</b>), F#4 (ngón <b>1</b>).',
+          '<b>Đoạn B (Ô 21–24):</b> Đặt ngón <b>5</b> ở E5, tay trái đi bass nửa cung <b>C3 → C#3 → D3</b>.',
+          '<b>Đoạn A3 (Ô 33–35):</b> Chuyển màu <b>C → Cm</b> (D#5 ngón 4) tạo điểm nhấn đặc trưng.'
+        ],
+        guideRight: [
+          '<b>Chế độ Swing:</b> Bật nút 🎷 <b>Swing: BẬT</b> để máy tự lướt nhịp móc đơn đúng chuẩn 62:38.',
+          '<b>Lặp đoạn A–B:</b> Chọn Ô 21 → Ô 25 và bật 🔁 <b>Lặp A–B</b> để tập thuần thục đoạn điệp khúc.',
+          '<b>Dịch giọng dễ tập:</b> Bấm <b>Dịch giọng −7</b> nếu muốn tập không có dấu thăng (giọng C).'
+        ],
+        bars: [
+          { sec:0, num:5, chord:'G', lyric:'Jin-gle bell, jing-le bell,',
+            rh:[{b:0,n:['D5'],d:0.5,f:5},{b:0.5,n:['D5'],d:0.5,f:5},{b:1,n:['D5'],d:1,f:5},{b:2,n:['C#5'],d:0.5,f:4},{b:2.5,n:['C#5'],d:0.5,f:4},{b:3,n:['C#5'],d:1,f:4}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['B3','D4'],d:1},{b:2,n:['D3'],d:1},{b:3,n:['B3','D4'],d:1}] },
+          { sec:0, num:6, chord:'G', lyric:'jin-gle bell rock.',
+            rh:[{b:0,n:['B4'],d:0.5,f:3},{b:0.5,n:['C#5'],d:0.5,f:4},{b:1,n:['B4'],d:0.5,f:3},{b:1.5,n:['F#4'],d:2.5,f:1}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['B3','D4'],d:1},{b:2,n:['D3'],d:1},{b:3,n:['G3'],d:1}] },
+          { sec:0, num:7, chord:'G → G#dim7', lyric:'Jin-gle bell swing and',
+            rh:[{b:0,n:['B4'],d:0.5,f:3},{b:0.5,n:['C#5'],d:0.5,f:4},{b:1,n:['B4'],d:1,f:3},{b:2,n:['F#4'],d:1,f:1},{b:3,n:['B4'],d:1,f:3}],
+            lh:[{b:0,n:['G2'],d:2},{b:2,n:['G#2'],d:2}] },
+          { sec:0, num:8, chord:'Am7 → D7', lyric:'jin-gle bells ring.',
+            rh:[{b:0,n:['A4'],d:0.5,f:2},{b:0.5,n:['B4'],d:0.5,f:3},{b:1,n:['A4'],d:0.5,f:2},{b:1.5,n:['E4'],d:2.5,f:1}],
+            lh:[{b:0,n:['A2'],d:2},{b:2,n:['D3'],d:2}] },
+          { sec:0, num:9, chord:'Am7 → D7', lyric:'Snow-in\' and blow-in\' up',
+            rh:[{b:0,n:['E4'],d:1,f:1},{b:1,n:['F#4'],d:0.5,f:2},{b:1.5,n:['G4'],d:0.5,f:3},{b:2,n:['A4'],d:1,f:4},{b:3,n:['B4'],d:1,f:5}],
+            lh:[{b:0,n:['A2'],d:2},{b:2,n:['D3'],d:2}] },
+          { sec:0, num:10, chord:'Am7 → D7', lyric:'bush-els of fun;',
+            rh:[{b:0,n:['C5'],d:0.5,f:5},{b:0.5,n:['B4'],d:0.5,f:4},{b:1,n:['A4'],d:0.5,f:3},{b:1.5,n:['G4'],d:2.5,f:2}],
+            lh:[{b:0,n:['A2'],d:2},{b:2,n:['D3'],d:2}] },
+          { sec:0, num:11, chord:'Am7 → D7', lyric:'now the jin-gle hop',
+            rh:[{b:1,n:['A4'],d:0.5,f:2},{b:1.5,n:['A#4'],d:0.5,f:3},{b:2,n:['B4'],d:1,f:4},{b:3,n:['A4'],d:1,f:3}],
+            lh:[{b:0,n:['A2'],d:2},{b:2,n:['D3'],d:2}] },
+          { sec:0, num:12, chord:'Am7 → D7(#5)', lyric:'has be-gun.',
+            rh:[{b:0,n:['G4'],d:1,f:2},{b:1,n:['F#4'],d:0.5,f:1},{b:1.5,n:['A4'],d:2.5,f:3}],
+            lh:[{b:0,n:['A2'],d:2},{b:2,n:['D3','F#3','A#3'],d:2}] },
+          { sec:1, num:13, chord:'G', lyric:'Jin-gle bell, jin-gle bell,',
+            rh:[{b:0,n:['D5'],d:0.5,f:5},{b:0.5,n:['D5'],d:0.5,f:5},{b:1,n:['D5'],d:1,f:5},{b:2,n:['C#5'],d:0.5,f:4},{b:2.5,n:['C#5'],d:0.5,f:4},{b:3,n:['C#5'],d:1,f:4}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['B3','D4'],d:1},{b:2,n:['D3'],d:1},{b:3,n:['B3','D4'],d:1}] },
+          { sec:1, num:14, chord:'G', lyric:'jin-gle bell rock.',
+            rh:[{b:0,n:['B4'],d:0.5,f:3},{b:0.5,n:['C#5'],d:0.5,f:4},{b:1,n:['B4'],d:0.5,f:3},{b:1.5,n:['F#4'],d:2.5,f:1}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['B3','D4'],d:1},{b:2,n:['D3'],d:1},{b:3,n:['G3'],d:1}] },
+          { sec:1, num:15, chord:'G → E7', lyric:'jin-gle bells chime in',
+            rh:[{b:0,n:['B4'],d:0.5,f:3},{b:0.5,n:['C#5'],d:0.5,f:4},{b:1,n:['B4'],d:1,f:3},{b:2,n:['G#4'],d:1,f:2},{b:3,n:['B4'],d:1,f:4}],
+            lh:[{b:0,n:['G2'],d:2},{b:2,n:['E2','G#3','D4'],d:2}] },
+          { sec:1, num:16, chord:'Am7 → D7', lyric:'jin-gle bell time,',
+            rh:[{b:0,n:['A4'],d:0.5,f:2},{b:0.5,n:['B4'],d:0.5,f:3},{b:1,n:['A4'],d:0.5,f:2},{b:1.5,n:['E4'],d:2.5,f:1}],
+            lh:[{b:0,n:['A2'],d:2},{b:2,n:['D3'],d:2}] },
+          { sec:2, num:21, chord:'C', lyric:'bright time, it\'s the',
+            rh:[{b:0,n:['E5'],d:1.5,f:5},{b:1.5,n:['E5'],d:0.5,f:5},{b:2,n:['E5'],d:1,f:5},{b:3,n:['C5'],d:0.5,f:3},{b:3.5,n:['D5'],d:0.5,f:4}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['A3'],d:1},{b:3,n:['G3'],d:1}] },
+          { sec:2, num:22, chord:'C#dim7', lyric:'right time to',
+            rh:[{b:0,n:['E5'],d:1.5,f:5},{b:1.5,n:['E5'],d:0.5,f:5},{b:2,n:['E5'],d:1,f:5},{b:3,n:['D5'],d:1,f:4}],
+            lh:[{b:0,n:['C#3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['A#3'],d:1},{b:3,n:['G3'],d:1}] },
+          { sec:2, num:23, chord:'G/D', lyric:'rock the night a-way.',
+            rh:[{b:0,n:['D5'],d:1,f:5},{b:1,n:['B4'],d:1,f:3},{b:2,n:['G4'],d:1,f:1},{b:3,n:['B4'],d:1,f:3}],
+            lh:[{b:0,n:['D3'],d:2},{b:2,n:['G2'],d:2}] },
+          { sec:2, num:25, chord:'Em7 → A7', lyric:'bell time is a swell time',
+            rh:[{b:0,n:['E5'],d:1,f:5},{b:1,n:['D5'],d:1,f:4},{b:2,n:['C#5'],d:1,f:3},{b:3,n:['A4'],d:1,f:1}],
+            lh:[{b:0,n:['E3'],d:2},{b:2,n:['A2','C#3','G3'],d:2}] },
+          { sec:3, num:29, chord:'G', lyric:'Gid-dy up, jin-gle horse,',
+            rh:[{b:0,n:['D5'],d:0.5,f:5},{b:0.5,n:['D5'],d:0.5,f:5},{b:1,n:['D5'],d:1,f:5},{b:2,n:['C#5'],d:0.5,f:4},{b:2.5,n:['C#5'],d:0.5,f:4},{b:3,n:['C#5'],d:1,f:4}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['B3','D4'],d:1},{b:2,n:['D3'],d:1},{b:3,n:['B3','D4'],d:1}] },
+          { sec:3, num:33, chord:'C', lyric:'Mix and min-gle in a',
+            rh:[{b:0,n:['E5'],d:1,f:5},{b:1,n:['E5'],d:0.5,f:5},{b:1.5,n:['D5'],d:0.5,f:4},{b:2,n:['C5'],d:1,f:3},{b:3,n:['G4'],d:1,f:1}],
+            lh:[{b:0,n:['C3'],d:2},{b:2,n:['G3'],d:2}] },
+          { sec:3, num:34, chord:'Cm', lyric:'jin-glin\' beat,',
+            rh:[{b:0,n:['D#5'],d:0.5,f:4},{b:0.5,n:['D5'],d:0.5,f:3},{b:1,n:['C5'],d:1,f:2},{b:2,n:['D#5'],d:2,f:4}],
+            lh:[{b:0,n:['C3'],d:2},{b:2,n:['G3','D#3'],d:2}] },
+          { sec:3, num:35, chord:'Am7 → D7 → G', lyric:'that\'s the jin-gle bell rock!',
+            rh:[{b:0,n:['A4'],d:0.5,f:2},{b:0.5,n:['B4'],d:0.5,f:3},{b:1,n:['C5'],d:0.5,f:4},{b:1.5,n:['A4'],d:0.5,f:2},{b:2,n:['G4'],d:2,f:1}],
+            lh:[{b:0,n:['A2'],d:1},{b:1,n:['D3'],d:1},{b:2,n:['G2','B3','D4'],d:2}] },
+        ]
+      },
+
+      holy: {
+        title: 'O Holy Night',
+        subtitle: 'Adolphe Adam · Giọng Đô trưởng (C) • Nhịp 6/8 Slow & Flowing • Bật Vang Pedal để nghe như Grand Piano thật',
+        defaultBpm: 92,
+        beatsPerBar: 6,
+        hasSwing: false,
+        beatHint: 'Nhịp 6/8: đếm 1 – 2 – 3 – 4 – 5 – 6 (nhấn nhẹ phách 1 và phách 4) như sóng vỗ êm dịu.',
+        sections: ['Đoạn 1: O Holy Night', 'Đoạn 2: Fall on your knees', 'Điệp khúc: O night divine!'],
+        chords: [
+          { name:'C', vi:'Đô – Mi – Sol', en:'C – E – G', notes:['C4','E4','G4'], bass:'C3' },
+          { name:'F', vi:'Fa – La – Đô', en:'F – A – C', notes:['F4','A4','C5'], bass:'F2' },
+          { name:'G/B', vi:'Si – Rê – Sol', en:'B – D – G', notes:['B3','D4','G4'], bass:'B2' },
+          { name:'Em', vi:'Mi – Sol – Si', en:'E – G – B', notes:['E4','G4','B4'], bass:'E3' },
+          { name:'B7/D#', vi:'Rê# – Fa# – La – Si', en:'D# – F# – A – B', notes:['D#4','F#4','A4','B4'], bass:'D#3' },
+          { name:'G7', vi:'Sol – Si – Rê – Fa', en:'G – B – D – F', notes:['G4','B4','D5','F5'], bass:'G2' },
+          { name:'Am', vi:'La – Đô – Mi', en:'A – C – E', notes:['A4','C5','E5'], bass:'A2' },
+          { name:'Dm', vi:'Rê – Fa – La', en:'D – F – A', notes:['D4','F4','A4'], bass:'D3' },
+        ],
+        guideLeft: [
+          '<b>Số ngón Tay phải (Ô 3–6):</b> E4 (<b>1</b>), G4 (<b>3</b>), A4 (<b>4</b>), C5 (<b>5</b>).',
+          '<b>Tay trái 6/8:</b> Rải đều <b>5 – 2 – 1 – 5 – 2 – 1</b> (C3–G3–C4) mềm mại.',
+          '<b>Đoạn cao trào:</b> "Fall on your knees" chập hợp âm trầm ấm <b>Am → Em → Dm → Am</b>.'
+        ],
+        guideRight: [
+          '<b>Pedal Sustain:</b> Luôn giữ 🎼 <b>Vang Pedal: BẬT</b> khi tập bài này.',
+          '<b>Tách tay:</b> Tập tay trái rải 6/8 tự động trước ở 80 BPM rồi mới ghép tay phải.'
+        ],
+        bars: [
+          { sec:0, num:3, chord:'C', lyric:'O ho-ly',
+            rh:[{b:0,n:['E4'],d:3,f:1},{b:3,n:['E4'],d:2,f:1},{b:5,n:['E4'],d:1,f:1}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['C3'],d:1},{b:4,n:['G3'],d:1},{b:5,n:['C4'],d:1}] },
+          { sec:0, num:4, chord:'C', lyric:'night, the',
+            rh:[{b:0,n:['G4'],d:4,f:3},{b:4,n:['G4'],d:2,f:3}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['C3'],d:1},{b:4,n:['G3'],d:1},{b:5,n:['C4'],d:1}] },
+          { sec:0, num:5, chord:'F', lyric:'stars are bright-ly',
+            rh:[{b:0,n:['A4'],d:2,f:4},{b:2,n:['A4'],d:1,f:4},{b:3,n:['F4'],d:2,f:2},{b:5,n:['A4'],d:1,f:4}],
+            lh:[{b:0,n:['F2'],d:1},{b:1,n:['C3'],d:1},{b:2,n:['F3'],d:1},{b:3,n:['F2'],d:1},{b:4,n:['C3'],d:1},{b:5,n:['F3'],d:1}] },
+          { sec:0, num:6, chord:'C', lyric:'shin-ing,',
+            rh:[{b:0,n:['C5'],d:6,f:5}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['C3'],d:1},{b:4,n:['G3'],d:1},{b:5,n:['C4'],d:1}] },
+          { sec:0, num:7, chord:'C', lyric:'it is the night of the',
+            rh:[{b:0,n:['G4'],d:2,f:3},{b:2,n:['G4'],d:1,f:3},{b:3,n:['E4'],d:2,f:2},{b:5,n:['D4'],d:1,f:1}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['C3'],d:1},{b:4,n:['G3'],d:1},{b:5,n:['C4'],d:1}] },
+          { sec:0, num:9, chord:'G/B → C', lyric:'dear Sa-vior\'s birth.',
+            rh:[{b:0,n:['D4'],d:2,f:2},{b:2,n:['E4'],d:1,f:3},{b:3,n:['C4'],d:3,f:1}],
+            lh:[{b:0,n:['B2'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['D4'],d:1},{b:3,n:['C3'],d:1},{b:4,n:['G3'],d:1},{b:5,n:['C4'],d:1}] },
+          { sec:1, num:29, chord:'Am', lyric:'Fall on your',
+            rh:[{b:0,n:['A4','C5'],d:4,f:3},{b:4,n:['B4'],d:1,f:2},{b:5,n:['C5'],d:1,f:3}],
+            lh:[{b:0,n:['A2'],d:3},{b:3,n:['E3','A3'],d:3}] },
+          { sec:1, num:31, chord:'Em', lyric:'knees, oh,',
+            rh:[{b:0,n:['G4','B4'],d:4,f:3},{b:4,n:['G4'],d:2,f:1}],
+            lh:[{b:0,n:['E2'],d:3},{b:3,n:['B2','E3'],d:3}] },
+          { sec:1, num:33, chord:'Dm', lyric:'hear the an-gel',
+            rh:[{b:0,n:['F4','A4'],d:3,f:3},{b:3,n:['F4'],d:1,f:1},{b:4,n:['G4'],d:1,f:2},{b:5,n:['A4'],d:1,f:3}],
+            lh:[{b:0,n:['D3'],d:3},{b:3,n:['A3','D4'],d:3}] },
+          { sec:1, num:35, chord:'Am', lyric:'voi-ces! O',
+            rh:[{b:0,n:['E4','A4'],d:5,f:4},{b:5,n:['G4'],d:1,f:3}],
+            lh:[{b:0,n:['A2'],d:3},{b:3,n:['E3','A3'],d:3}] },
+          { sec:2, num:37, chord:'C → G7', lyric:'night di-vine,',
+            rh:[{b:0,n:['C5'],d:3,f:5},{b:3,n:['B4'],d:2,f:4},{b:5,n:['A4'],d:1,f:3}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['G2'],d:1},{b:4,n:['D3'],d:1},{b:5,n:['G3'],d:1}] },
+          { sec:2, num:47, chord:'C → F', lyric:'O ho-ly',
+            rh:[{b:0,n:['C5'],d:3,f:4},{b:3,n:['D5'],d:2,f:5},{b:5,n:['C5'],d:1,f:4}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['F2'],d:1},{b:4,n:['C3'],d:1},{b:5,n:['F3'],d:1}] },
+          { sec:2, num:49, chord:'C → G7', lyric:'night, O night di-',
+            rh:[{b:0,n:['G4'],d:3,f:2},{b:3,n:['B4'],d:2,f:4},{b:5,n:['D5'],d:1,f:5}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:1},{b:3,n:['G2'],d:1},{b:4,n:['D3'],d:1},{b:5,n:['G3'],d:1}] },
+          { sec:2, num:51, chord:'C', lyric:'vine!',
+            rh:[{b:0,n:['C5','E5','G5'],d:6,f:5}],
+            lh:[{b:0,n:['C3','G3','C4'],d:6}] },
+        ]
+      },
+
+      lawrence: {
+        title: 'Merry Christmas Mr. Lawrence',
+        subtitle: 'Ryuichi Sakamoto · Giọng La thứ / Đô trưởng (100% phím trắng) • Nhịp 4/4 · ♩ = 82 • Giai điệu ngũ cung bất hủ',
+        defaultBpm: 82,
+        beatsPerBar: 4,
+        hasSwing: false,
+        beatHint: 'Nhịp 4/4 chậm rãi (♩ = 82): giữ các nốt móc đơn đều như tiếng chuông pha lê.',
+        sections: ['Đoạn 1: Quãng giữa (Ô 1–8)', 'Đoạn 2: Lên quãng 8 — 8va (Ô 9–16)'],
+        chords: [
+          { name:'Fmaj7', vi:'Fa – Đô – Mi', en:'F – C – E', notes:['F3','C4','E4'], bass:'F2' },
+          { name:'G6', vi:'Sol – Rê – Mi', en:'G – D – E', notes:['G3','D4','E4'], bass:'G2' },
+          { name:'Am9', vi:'La – Mi – Si', en:'A – E – B', notes:['A3','E4','B4'], bass:'A2' },
+          { name:'Em7', vi:'Mi – Si – Rê', en:'E – B – D', notes:['E3','B3','D4'], bass:'E2' },
+        ],
+        guideLeft: [
+          '<b>Thế tay phải chuẩn:</b> Ngón <b>1</b> ở A, ngón <b>2</b> ở C, ngón <b>3</b> ở D, ngón <b>4</b> ở E, ngón <b>5</b> ở G.',
+          '<b>Đoạn 1 (Ô 1–8):</b> Tay trái chỉ giữ quãng 5 trầm ấm, rất dễ ghép cho người mới.',
+          '<b>Đoạn 2 (Ô 9–16, 8va):</b> Dịch tay phải lên 1 quãng tám, tay trái rải 3 nốt đi lên.'
+        ],
+        guideRight: [
+          '<b>Luyện bằng Nốt rơi:</b> Bật 🌠 <b>Nốt rơi</b> ở tốc độ 65 BPM để nhìn rõ mô-típ D–E–D–A–D.',
+          '<b>Chơi bằng bàn phím máy tính:</b> Bấm trực tiếp các phím <b>W–E–W–Y–W</b> trên bàn phím!'
+        ],
+        bars: [
+          { sec:0, num:1, chord:'F5', lyric:'D–E–D–A–D',
+            rh:[{b:0,n:['D4'],d:0.5,f:3},{b:0.5,n:['E4'],d:0.5,f:4},{b:1,n:['D4'],d:0.5,f:3},{b:1.5,n:['A3'],d:0.5,f:1},{b:2,n:['D4'],d:2,f:3}],
+            lh:[{b:0,n:['F2','C3'],d:4}] },
+          { sec:0, num:2, chord:'G5', lyric:'D–E–D–E–G–E',
+            rh:[{b:1,n:['D4'],d:0.5,f:3},{b:1.5,n:['E4'],d:0.5,f:4},{b:2,n:['D4'],d:0.5,f:3},{b:2.5,n:['E4'],d:0.5,f:4},{b:3,n:['G4'],d:0.5,f:5},{b:3.5,n:['E4'],d:0.5,f:4}],
+            lh:[{b:0,n:['G2','D3'],d:4}] },
+          { sec:0, num:3, chord:'A5', lyric:'D–E–D–A–C',
+            rh:[{b:0,n:['D4'],d:0.5,f:3},{b:0.5,n:['E4'],d:0.5,f:4},{b:1,n:['D4'],d:0.5,f:3},{b:1.5,n:['A3'],d:0.5,f:1},{b:2,n:['C4'],d:2,f:2}],
+            lh:[{b:0,n:['A2','E3'],d:4}] },
+          { sec:0, num:4, chord:'Am → G', lyric:'G–G–E–D',
+            rh:[{b:1,n:['G4'],d:1,f:5},{b:2,n:['G4'],d:0.5,f:5},{b:2.5,n:['E4'],d:0.5,f:4},{b:3,n:['D4'],d:1,f:3}],
+            lh:[{b:0,n:['A2','E3'],d:2},{b:2,n:['G2','D3'],d:2}] },
+          { sec:0, num:5, chord:'F5', lyric:'D–E–D–A–D',
+            rh:[{b:0,n:['D4'],d:0.5,f:3},{b:0.5,n:['E4'],d:0.5,f:4},{b:1,n:['D4'],d:0.5,f:3},{b:1.5,n:['A3'],d:0.5,f:1},{b:2,n:['D4'],d:2,f:3}],
+            lh:[{b:0,n:['F2','C3'],d:4}] },
+          { sec:0, num:6, chord:'G5', lyric:'D–E–D–E–G–E',
+            rh:[{b:1,n:['D4'],d:0.5,f:3},{b:1.5,n:['E4'],d:0.5,f:4},{b:2,n:['D4'],d:0.5,f:3},{b:2.5,n:['E4'],d:0.5,f:4},{b:3,n:['G4'],d:0.5,f:5},{b:3.5,n:['E4'],d:0.5,f:4}],
+            lh:[{b:0,n:['G2','D3'],d:4}] },
+          { sec:0, num:7, chord:'A5', lyric:'D–E–D–C–A',
+            rh:[{b:0,n:['D4'],d:0.5,f:3},{b:0.5,n:['E4'],d:0.5,f:4},{b:1,n:['D4'],d:0.5,f:3},{b:1.5,n:['C4'],d:0.5,f:2},{b:2,n:['A3'],d:2,f:1}],
+            lh:[{b:0,n:['A2','E3'],d:4}] },
+          { sec:0, num:8, chord:'A5', lyric:'(ngân lắng đọng)',
+            rh:[{b:0,n:['A3'],d:4,f:1}],
+            lh:[{b:0,n:['A2','E3'],d:4}] },
+          { sec:1, num:9, chord:'Fmaj7 (8va)', lyric:'D5–E5–D5–A4–D5',
+            rh:[{b:0,n:['D5'],d:0.5,f:3},{b:0.5,n:['E5'],d:0.5,f:4},{b:1,n:['D5'],d:0.5,f:3},{b:1.5,n:['A4'],d:0.5,f:1},{b:2,n:['D5'],d:2,f:3}],
+            lh:[{b:0,n:['F2'],d:1},{b:1,n:['C3'],d:1},{b:2,n:['G3'],d:2}] },
+          { sec:1, num:10, chord:'G6 (8va)', lyric:'D5–E5–D5–E5–G5–E5',
+            rh:[{b:1,n:['D5'],d:0.5,f:3},{b:1.5,n:['E5'],d:0.5,f:4},{b:2,n:['D5'],d:0.5,f:3},{b:2.5,n:['E5'],d:0.5,f:4},{b:3,n:['G5'],d:0.5,f:5},{b:3.5,n:['E5'],d:0.5,f:4}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['D3'],d:1},{b:2,n:['A3'],d:2}] },
+          { sec:1, num:11, chord:'Am9 (8va)', lyric:'D5–E5–D5–A4–C5',
+            rh:[{b:0,n:['D5'],d:0.5,f:3},{b:0.5,n:['E5'],d:0.5,f:4},{b:1,n:['D5'],d:0.5,f:3},{b:1.5,n:['A4'],d:0.5,f:1},{b:2,n:['C5'],d:2,f:2}],
+            lh:[{b:0,n:['A2'],d:1},{b:1,n:['E3'],d:1},{b:2,n:['B3'],d:2}] },
+          { sec:1, num:12, chord:'Am → G (8va)', lyric:'C6–B5–G5–E5',
+            rh:[{b:1,n:['C6'],d:1,f:5},{b:2,n:['B5'],d:0.5,f:4},{b:2.5,n:['G5'],d:0.5,f:3},{b:3,n:['E5'],d:1,f:2}],
+            lh:[{b:0,n:['E3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['D3'],d:2}] },
+          { sec:1, num:13, chord:'Fmaj7 (8va)', lyric:'D5–E5–D5–A4–D5',
+            rh:[{b:0,n:['D5'],d:0.5,f:3},{b:0.5,n:['E5'],d:0.5,f:4},{b:1,n:['D5'],d:0.5,f:3},{b:1.5,n:['A4'],d:0.5,f:1},{b:2,n:['D5'],d:2,f:3}],
+            lh:[{b:0,n:['F2'],d:1},{b:1,n:['C3'],d:1},{b:2,n:['G3'],d:2}] },
+          { sec:1, num:14, chord:'G6 (8va)', lyric:'D5–E5–D5–E5–G5–E5',
+            rh:[{b:1,n:['D5'],d:0.5,f:3},{b:1.5,n:['E5'],d:0.5,f:4},{b:2,n:['D5'],d:0.5,f:3},{b:2.5,n:['E5'],d:0.5,f:4},{b:3,n:['G5'],d:0.5,f:5},{b:3.5,n:['E5'],d:0.5,f:4}],
+            lh:[{b:0,n:['G2'],d:1},{b:1,n:['D3'],d:1},{b:2,n:['A3'],d:2}] },
+          { sec:1, num:15, chord:'Am9 (8va)', lyric:'D5–E5–D5–C5–A5',
+            rh:[{b:0,n:['D5'],d:0.5,f:3},{b:0.5,n:['E5'],d:0.5,f:4},{b:1,n:['D5'],d:0.5,f:3},{b:1.5,n:['C5'],d:0.5,f:2},{b:2,n:['A5'],d:2,f:5}],
+            lh:[{b:0,n:['A2'],d:1},{b:1,n:['E3'],d:1},{b:2,n:['B3'],d:2}] },
+          { sec:1, num:16, chord:'Am (Kết)', lyric:'A5 (ngân kết bài)',
+            rh:[{b:0,n:['A5'],d:4,f:5}],
+            lh:[{b:0,n:['A2','E3','C4'],d:4}] },
+        ]
+      },
+
+      changtrai: {
+        title: 'Rồi Em Sẽ Gặp Một Chàng Trai Khác',
+        subtitle: 'HippoHappy & Hứa Kim Tuyền · Nhịp 4/4 · ♩ = 64 • Đoạn 1 giọng Ab trưởng (4 dấu ♭) → Điệp khúc chuyển sang giọng F trưởng (1 dấu ♭)',
+        defaultBpm: 64,
+        beatsPerBar: 4,
+        hasSwing: false,
+        beatHint: 'Nhịp 4/4 Ballad chậm (♩ = 64): giữ Pedal vang ấm và chơi liền tiếng (Legato) ở các nốt móc kép.',
+        sections: ['Intro (Ô 1–8 · Ab)', 'Đoạn A (Ô 9–16 · Ab)', 'Điệp khúc (Ô 25–32 · F)', 'Outro (Ô 39–42 · F)'],
+        chords: [
+          { name:'Ab', vi:'La♭ – Đô – Mi♭', en:'Ab – C – Eb', notes:['G#3','C4','D#4'], bass:'G#2' },
+          { name:'Eb/G', vi:'Sol – Si♭ – Mi♭', en:'G – Bb – Eb', notes:['G3','A#3','D#4'], bass:'G2' },
+          { name:'Fm7', vi:'Fa – La♭ – Đô – Mi♭', en:'F – Ab – C – Eb', notes:['F3','G#3','C4','D#4'], bass:'F2' },
+          { name:'Dbmaj7', vi:'Rê♭ – Fa – La♭ – Đô', en:'Db – F – Ab – C', notes:['C#4','F4','G#4','C5'], bass:'C#3' },
+          { name:'F (ĐK)', vi:'Fa – La – Đô', en:'F – A – C', notes:['F4','A4','C5'], bass:'F2' },
+          { name:'C/E (ĐK)', vi:'Mi – Sol – Đô', en:'E – G – C', notes:['E4','G4','C5'], bass:'E3' },
+          { name:'Dm7 (ĐK)', vi:'Rê – Fa – La – Đô', en:'D – F – A – C', notes:['D4','F4','A4','C5'], bass:'D3' },
+          { name:'Bb (ĐK)', vi:'Si♭ – Rê – Fa', en:'Bb – D – F', notes:['A#3','D4','F4'], bass:'A#2' },
+        ],
+        guideLeft: [
+          '<b>Chuyển giọng ở Ô 24:</b> Từ 4 dấu giáng (Ab trưởng: Bb, Eb, Ab, Db) chuyển mượt sang 1 dấu giáng (F trưởng: chỉ còn Bb).',
+          '<b>Intro (Ô 1–4):</b> Giai điệu cao sáng <b>Eb5 – Eb5 – D5 – C5 – Bb4</b> trên nền bass đi xuống <b>Ab → G → F → Eb</b>.',
+          '<b>Điệp khúc (Ô 25–32):</b> Vòng hòa thanh Ballad kinh điển giọng F: <b>Bb → C → Am → Dm</b>.'
+        ],
+        guideRight: [
+          '<b>Mẹo Dịch giọng:</b> Nếu 4 dấu giáng (Ab) hơi khó bấm, bấm <b>Dịch giọng +4</b> để tập ở giọng C trưởng!',
+          '<b>Đoạn Outro (Ô 41–42):</b> Giảm dần tốc độ (ritardando: <b>60 → 50 → 40 BPM</b>) và kết nhẹ <i>pp</i>.'
+        ],
+        bars: [
+          { sec:0, num:1, chord:'Ab → Eb/G', lyric:'Intro mở đầu (mp)',
+            rh:[{b:0,n:['D#5'],d:1.5,f:5},{b:1.5,n:['D#5'],d:0.5,f:5},{b:2,n:['C5'],d:1,f:3},{b:3,n:['G#4'],d:0.5,f:2},{b:3.5,n:['A#4'],d:0.5,f:3}],
+            lh:[{b:0,n:['G#2','D#3'],d:2},{b:2,n:['G2','D#3'],d:2}] },
+          { sec:0, num:2, chord:'Fm → Eb', lyric:'Giai điệu xuống nhẹ',
+            rh:[{b:0,n:['C5'],d:1,f:4},{b:1,n:['G#4'],d:1,f:2},{b:2,n:['G4'],d:2,f:1}],
+            lh:[{b:0,n:['F2','C3'],d:2},{b:2,n:['D#2','A#2'],d:2}] },
+          { sec:0, num:3, chord:'Dbmaj7', lyric:'Rải hợp âm trầm ấm',
+            rh:[{b:0,n:['C5','F4'],d:1,f:5},{b:1,n:['C5'],d:1,f:5},{b:2,n:['A#4'],d:1.5,f:4},{b:3.5,n:['G#4'],d:0.5,f:3}],
+            lh:[{b:0,n:['C#3','G#3'],d:2},{b:2,n:['F3','C4'],d:2}] },
+          { sec:0, num:4, chord:'Bbm7 → Eb7', lyric:'Dẫn vào Verse',
+            rh:[{b:0,n:['G#4'],d:1,f:3},{b:1,n:['G4'],d:1,f:2},{b:2,n:['A#4'],d:2,f:4}],
+            lh:[{b:0,n:['A#2','F3'],d:2},{b:2,n:['D#3','A#3'],d:2}] },
+          { sec:1, num:9, chord:'Ab → Eb/G', lyric:'Vào lời 1 (mp)',
+            rh:[{b:0,n:['C5'],d:1,f:3},{b:1,n:['D#5'],d:1,f:5},{b:2,n:['D#5'],d:1,f:5},{b:3,n:['C5'],d:1,f:3}],
+            lh:[{b:0,n:['G#2','D#3','G#3'],d:2},{b:2,n:['G2','D#3','G3'],d:2}] },
+          { sec:1, num:10, chord:'Fm7 → Eb', lyric:'Câu hát nối tiếp',
+            rh:[{b:0,n:['A#4'],d:1,f:2},{b:1,n:['C5'],d:1,f:3},{b:2,n:['G#4'],d:2,f:1}],
+            lh:[{b:0,n:['F2','C3','G#3'],d:2},{b:2,n:['D#2','A#2','G3'],d:2}] },
+          { sec:1, num:11, chord:'Db → Eb', lyric:'Đẩy cảm xúc',
+            rh:[{b:0,n:['C5'],d:1,f:4},{b:1,n:['A#4'],d:1,f:3},{b:2,n:['G#4'],d:1,f:2},{b:3,n:['A#4'],d:1,f:3}],
+            lh:[{b:0,n:['C#3','G#3'],d:2},{b:2,n:['D#3','A#3'],d:2}] },
+          { sec:1, num:12, chord:'Ab', lyric:'Nghỉ lấy hơi',
+            rh:[{b:0,n:['C5'],d:3,f:4},{b:3,n:['A#4'],d:1,f:3}],
+            lh:[{b:0,n:['G#2','D#3','C4'],d:4}] },
+          { sec:2, num:25, chord:'Bb (ĐK · F)', lyric:'Điệp khúc giọng F (mf)',
+            rh:[{b:0,n:['D5'],d:1,f:4},{b:1,n:['C5'],d:0.5,f:3},{b:1.5,n:['D5'],d:0.5,f:4},{b:2,n:['F5'],d:1,f:5},{b:3,n:['D5'],d:1,f:4}],
+            lh:[{b:0,n:['A#2'],d:1},{b:1,n:['F3'],d:1},{b:2,n:['A#3'],d:2}] },
+          { sec:2, num:26, chord:'C/E → Am7', lyric:'Cao trào da diết',
+            rh:[{b:0,n:['C5'],d:1.5,f:3},{b:1.5,n:['D5'],d:0.5,f:4},{b:2,n:['E5'],d:1,f:5},{b:3,n:['C5'],d:1,f:3}],
+            lh:[{b:0,n:['E3','C4'],d:2},{b:2,n:['A2','E3'],d:2}] },
+          { sec:2, num:27, chord:'Dm7', lyric:'Chuyển trầm ấm',
+            rh:[{b:0,n:['D5'],d:1,f:4},{b:1,n:['C5'],d:1,f:3},{b:2,n:['A4'],d:1,f:1},{b:3,n:['C5'],d:1,f:3}],
+            lh:[{b:0,n:['D3'],d:1},{b:1,n:['A3'],d:1},{b:2,n:['F3','C4'],d:2}] },
+          { sec:2, num:28, chord:'Gm7 → C7', lyric:'Dẫn về F',
+            rh:[{b:0,n:['A#4'],d:1,f:2},{b:1,n:['A4'],d:1,f:1},{b:2,n:['G4'],d:1,f:2},{b:3,n:['A4'],d:1,f:3}],
+            lh:[{b:0,n:['G2','D3'],d:2},{b:2,n:['C3','G3'],d:2}] },
+          { sec:3, num:41, chord:'Bb → C (rit.)', lyric:'Chậm dần 60 → 50 BPM',
+            rh:[{b:0,n:['A5'],d:1,f:5},{b:1,n:['G5'],d:1,f:4},{b:2,n:['F5'],d:1,f:3},{b:3,n:['C5'],d:1,f:1}],
+            lh:[{b:0,n:['A#2','F3'],d:2},{b:2,n:['C3','G3'],d:2}] },
+          { sec:3, num:42, chord:'F (Kết · pp)', lyric:'Kết bài êm ái (40 BPM)',
+            rh:[{b:0,n:['A4','C5','F5'],d:4,f:5}],
+            lh:[{b:0,n:['F2','C3','A3'],d:4}] },
+        ]
+      },
+
+      chamkhe: {
+        title: 'Chạm Khẽ Tim Anh Một Chút Thôi',
+        subtitle: 'Tăng Nhật Tuệ · Giọng Sol trưởng / Mi thứ (1 dấu F#) • Nhịp 4/4 · ♩ = 68 • Vòng Ballad C – Bm – Am – D – G cực mượt',
+        defaultBpm: 68,
+        beatsPerBar: 4,
+        hasSwing: false,
+        beatHint: 'Nhịp 4/4 Ballad (♩ = 68): tay trái rải 1 – 5 – 8 êm ái, giữ nhịp chậm để các nốt luyến được tròn tiếng.',
+        sections: ['Intro (Ô 1–4)', 'Đoạn A (Ô 5–12)', 'Đoạn B (Ô 13–20)', 'Điệp khúc C & Kết (Ô 21–38)'],
+        chords: [
+          { name:'C', vi:'Đô – Mi – Sol', en:'C – E – G', notes:['C4','E4','G4'], bass:'C3' },
+          { name:'Adim/C', vi:'Đô – Mi♭ – Fa# – La', en:'C – Eb – F# – A', notes:['C4','D#4','F#4','A4'], bass:'C3' },
+          { name:'Bm', vi:'Si – Rê – Fa#', en:'B – D – F#', notes:['B3','D4','F#4'], bass:'B2' },
+          { name:'Em', vi:'Mi – Sol – Si', en:'E – G – B', notes:['E4','G4','B4'], bass:'E3' },
+          { name:'Am', vi:'La – Đô – Mi', en:'A – C – E', notes:['A3','C4','E4'], bass:'A2' },
+          { name:'D', vi:'Rê – Fa# – La', en:'D – F# – A', notes:['D4','F#4','A4'], bass:'D3' },
+          { name:'G(add9)', vi:'Sol – La – Si – Rê', en:'G – A – B – D', notes:['G3','A3','B3','D4'], bass:'G2' },
+          { name:'Em(add9)', vi:'Mi – Fa# – Sol – Si', en:'E – F# – G – B', notes:['E4','F#4','G4','B4'], bass:'E2' },
+        ],
+        guideLeft: [
+          '<b>Vòng hợp âm vàng xuyên suốt:</b> <b>C → Bm → Am → D → G</b> (Đoạn A) và <b>C → Bm → Am → D → Bm → Em</b> (Điệp khúc C).',
+          '<b>Điểm nhấn Intro (Ô 2):</b> Hợp âm <b>Adim/C</b> (có Eb và F#) tạo màu buồn đặc trưng ngay từ giây đầu tiên.',
+          '<b>Kết bài (Ô 37–38):</b> <b>Am → Bm → Em(add9)</b> ngân nhẹ với nốt Fa# tạo dư âm sâu lắng.'
+        ],
+        guideRight: [
+          '<b>Tay trái rải Ballad:</b> Rải <b>1 – 5 – 8</b> ở nửa đầu ô nhịp (VD hợp âm C: C3–G3–C4), ngân pedal sang phách 3–4.',
+          '<b>Mẹo tập Điệp khúc C:</b> Bật 🔁 <b>Lặp A–B</b> từ Ô 21 → Ô 24 để luyện thuộc câu điệp khúc trước.'
+        ],
+        bars: [
+          { sec:0, num:1, chord:'C', lyric:'Intro (♩ = 68)',
+            rh:[{b:0,n:['E5'],d:1.5,f:4},{b:1.5,n:['G5'],d:1.5,f:5},{b:3,n:['F#5'],d:1,f:4}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:1},{b:2,n:['E4'],d:2}] },
+          { sec:0, num:2, chord:'Adim/C', lyric:'Màu hợp âm giảm da diết',
+            rh:[{b:0,n:['D#5'],d:1.5,f:3},{b:1.5,n:['F#5'],d:1.5,f:5},{b:3,n:['E5'],d:1,f:4}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['D#4'],d:1},{b:2,n:['C4'],d:2}] },
+          { sec:0, num:3, chord:'Am → D', lyric:'Chuyển về D trưởng',
+            rh:[{b:0,n:['E5'],d:1,f:4},{b:1,n:['C5'],d:0.5,f:2},{b:1.5,n:['D5'],d:0.5,f:3},{b:2,n:['E5'],d:1,f:4},{b:3,n:['F#5'],d:1,f:5}],
+            lh:[{b:0,n:['A2','E3'],d:2},{b:2,n:['D3','A3'],d:2}] },
+          { sec:0, num:4, chord:'G', lyric:'Giải quyết về G',
+            rh:[{b:0,n:['D5'],d:1,f:4},{b:1,n:['B4'],d:1,f:2},{b:2,n:['G4','B4','D5'],d:2,f:5}],
+            lh:[{b:0,n:['G2','D3'],d:2},{b:2,n:['G3'],d:2}] },
+          { sec:1, num:5, chord:'C', lyric:'Đoạn A: Chạm khẽ tim anh...',
+            rh:[{b:0,n:['G4'],d:0.5,f:1},{b:0.5,n:['A4'],d:0.5,f:2},{b:1,n:['B4'],d:1,f:3},{b:2,n:['C5'],d:1,f:4},{b:3,n:['B4'],d:1,f:3}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:3}] },
+          { sec:1, num:6, chord:'Bm', lyric:'...một chút thôi',
+            rh:[{b:0,n:['F#4'],d:0.5,f:1},{b:0.5,n:['G4'],d:0.5,f:2},{b:1,n:['A4'],d:1,f:3},{b:2,n:['B4'],d:2,f:4}],
+            lh:[{b:0,n:['B2'],d:0.5},{b:0.5,n:['F#3'],d:0.5},{b:1,n:['B3'],d:3}] },
+          { sec:1, num:7, chord:'Am → D', lyric:'...để anh mơ...',
+            rh:[{b:0,n:['E4'],d:0.5,f:1},{b:0.5,n:['F#4'],d:0.5,f:2},{b:1,n:['G4'],d:1,f:3},{b:2,n:['A4'],d:1,f:4},{b:3,n:['G4'],d:1,f:3}],
+            lh:[{b:0,n:['A2','E3'],d:2},{b:2,n:['D3','A3'],d:2}] },
+          { sec:1, num:8, chord:'G(add9)', lyric:'...mãi bên em',
+            rh:[{b:0,n:['A4'],d:1,f:3},{b:1,n:['G4'],d:3,f:2}],
+            lh:[{b:0,n:['G2'],d:0.5},{b:0.5,n:['D3'],d:0.5},{b:1,n:['A3','B3'],d:3}] },
+          { sec:2, num:13, chord:'C(add9)', lyric:'Đoạn B: Dâng cao cảm xúc',
+            rh:[{b:0,n:['E5'],d:1,f:4},{b:1,n:['D5'],d:1,f:3},{b:2,n:['E5'],d:1,f:4},{b:3,n:['C5'],d:1,f:2}],
+            lh:[{b:0,n:['C3','G3'],d:2},{b:2,n:['D4'],d:2}] },
+          { sec:2, num:14, chord:'Bm → Em', lyric:'Chuyển mềm sang Mi thứ',
+            rh:[{b:0,n:['B4'],d:1.5,f:2},{b:1.5,n:['A4'],d:0.5,f:1},{b:2,n:['B4'],d:2,f:2}],
+            lh:[{b:0,n:['B2','F#3'],d:2},{b:2,n:['E3','B3'],d:2}] },
+          { sec:2, num:15, chord:'Am → D', lyric:'Chuẩn bị vào Điệp khúc',
+            rh:[{b:0,n:['C5'],d:1,f:3},{b:1,n:['D5'],d:1,f:4},{b:2,n:['E5'],d:1,f:5},{b:3,n:['D5'],d:1,f:4}],
+            lh:[{b:0,n:['A2','E3'],d:2},{b:2,n:['D3','A3'],d:2}] },
+          { sec:2, num:20, chord:'G → G11', lyric:'Dẫn vào Điệp khúc C',
+            rh:[{b:0,n:['G5'],d:1,f:5},{b:1,n:['F#5'],d:1,f:4},{b:2,n:['E5'],d:1,f:3},{b:3,n:['D5'],d:1,f:2}],
+            lh:[{b:0,n:['G2','D3'],d:2},{b:2,n:['G2','C3','D3'],d:2}] },
+          { sec:3, num:21, chord:'C', lyric:'Điệp khúc C (cao trào)',
+            rh:[{b:0,n:['G5'],d:1,f:5},{b:1,n:['G5'],d:0.5,f:5},{b:1.5,n:['F#5'],d:0.5,f:4},{b:2,n:['E5'],d:1,f:3},{b:3,n:['D5'],d:1,f:2}],
+            lh:[{b:0,n:['C3'],d:1},{b:1,n:['G3'],d:1},{b:2,n:['C4'],d:2}] },
+          { sec:3, num:22, chord:'Bm', lyric:'Nối mượt qua Si thứ',
+            rh:[{b:0,n:['D5'],d:1,f:3},{b:1,n:['E5'],d:1,f:4},{b:2,n:['F#5'],d:1.5,f:5},{b:3.5,n:['D5'],d:0.5,f:3}],
+            lh:[{b:0,n:['B2'],d:1},{b:1,n:['F#3'],d:1},{b:2,n:['B3'],d:2}] },
+          { sec:3, num:23, chord:'Am → D', lyric:'Đi lên nốt Sol cao',
+            rh:[{b:0,n:['E5'],d:1,f:3},{b:1,n:['E5'],d:1,f:3},{b:2,n:['F#5'],d:1,f:4},{b:3,n:['G5'],d:1,f:5}],
+            lh:[{b:0,n:['A2','E3'],d:2},{b:2,n:['D3','A3'],d:2}] },
+          { sec:3, num:37, chord:'Am → Bm → Em(add9)', lyric:'Ending lắng đọng',
+            rh:[{b:0,n:['A4'],d:1,f:2},{b:1,n:['B4'],d:1,f:3},{b:2,n:['F#4','G4','B4'],d:2,f:5}],
+            lh:[{b:0,n:['A2','E3'],d:1},{b:1,n:['B2','F#3'],d:1},{b:2,n:['E2','B2','F#3'],d:2}] },
+        ]
+      },
+
+      anhtrang: {
+        title: 'Ánh Trăng Nói Hộ Lòng Tôi',
+        subtitle: 'Ông Thanh Khê · Giọng Đô trưởng (C — 100% phím trắng, cực dễ tập) • Nhịp 4/4 · ♩ = 74 • Rải tay trái 5–2–1–2–1 mượt mà',
+        defaultBpm: 74,
+        beatsPerBar: 4,
+        hasSwing: false,
+        beatHint: 'Nhịp 4/4 Ballad dịu êm (♩ = 74): giữ Pedal vang nhẹ ở mỗi ô nhịp và rải tay trái thật đều.',
+        sections: ['Intro (Ô 1–4)', 'Đoạn A (Ô 5–12)', 'Điệp khúc (Ô 20–28)', 'Kết bài (Ô 37–41)'],
+        chords: [
+          { name:'C', vi:'Đô – Mi – Sol', en:'C – E – G', notes:['C4','E4','G4'], bass:'C3' },
+          { name:'Am', vi:'La – Đô – Mi', en:'A – C – E', notes:['A3','C4','E4'], bass:'A2' },
+          { name:'Em', vi:'Mi – Sol – Si', en:'E – G – B', notes:['E4','G4','B4'], bass:'E2' },
+          { name:'F', vi:'Fa – La – Đô', en:'F – A – C', notes:['F4','A4','C5'], bass:'F2' },
+          { name:'Dm', vi:'Rê – Fa – La', en:'D – F – A', notes:['D4','F4','A4'], bass:'D3' },
+          { name:'G', vi:'Sol – Si – Rê', en:'G – B – D', notes:['G3','B3','D4'], bass:'G2' },
+        ],
+        guideLeft: [
+          '<b>100% phím trắng (Giọng C):</b> Không có dấu thăng/giáng nào — bài nhập môn Ballad hoàn hảo cho người mới!',
+          '<b>Tay trái Intro & Đoạn A (Ô 1–12):</b> Công thức rải 5 nốt <b>5–2–1–2–1</b> (VD hợp âm C: <b>C3–G3–C4–D4–E4</b>).',
+          '<b>Điệp khúc (Ô 20–28):</b> Tay trái rải 8 móc đơn đều đặn (<i>1–5–8–5–10–5–8–5</i>) tạo sóng âm đầy đặn.'
+        ],
+        guideRight: [
+          '<b>Số ngón tay phải:</b> Mở đầu Ô 5: C5 (<b>1</b>) → E5 (<b>3</b>) → G5 (<b>5</b>) → B4 (<b>1</b>), lên cao Ô 7: A5 (<b>3</b>) → B5 (<b>4</b>) → C6 (<b>5</b>).',
+          '<b>Mẹo tập nhanh:</b> Tập rải 5 nốt tay trái ở 60 BPM đến khi quen tay, sau đó bật 🌠 <b>Nốt rơi</b> để ghép hai tay!'
+        ],
+        bars: [
+          { sec:0, num:1, chord:'C', lyric:'Intro: G5 ngân dịu dàng',
+            rh:[{b:0,n:['G5'],d:2.5,f:5},{b:2.5,n:['E5'],d:0.5,f:3},{b:3,n:['D5'],d:0.5,f:2},{b:3.5,n:['C5'],d:0.5,f:1}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:0.5},{b:1.5,n:['D4'],d:0.5},{b:2,n:['E4'],d:2}] },
+          { sec:0, num:2, chord:'Am', lyric:'E5 ngân tròn 4 phách',
+            rh:[{b:0,n:['E5'],d:4,f:3}],
+            lh:[{b:0,n:['A2'],d:0.5},{b:0.5,n:['E3'],d:0.5},{b:1,n:['A3'],d:0.5},{b:1.5,n:['B3'],d:0.5},{b:2,n:['C4'],d:2}] },
+          { sec:0, num:3, chord:'F', lyric:'A5 → F5–E5–D5',
+            rh:[{b:0,n:['A5'],d:2.5,f:5},{b:2.5,n:['F5'],d:0.5,f:3},{b:3,n:['E5'],d:0.5,f:2},{b:3.5,n:['D5'],d:0.5,f:1}],
+            lh:[{b:0,n:['F2'],d:0.5},{b:0.5,n:['C3'],d:0.5},{b:1,n:['F3'],d:0.5},{b:1.5,n:['G3'],d:0.5},{b:2,n:['A3'],d:2}] },
+          { sec:0, num:4, chord:'G', lyric:'B4 ngân, lấy đà G4 vào lời',
+            rh:[{b:0,n:['B4'],d:3.5,f:2},{b:3.5,n:['G4'],d:0.5,f:1}],
+            lh:[{b:0,n:['G2'],d:0.5},{b:0.5,n:['D3'],d:0.5},{b:1,n:['G3'],d:0.5},{b:1.5,n:['A3'],d:0.5},{b:2,n:['B3'],d:2}] },
+          { sec:1, num:5, chord:'C', lyric:'Bạn hỏi tôi yêu bạn...',
+            rh:[{b:0,n:['C5'],d:1.5,f:1},{b:1.5,n:['E5'],d:0.5,f:3},{b:2,n:['G5'],d:1.5,f:5},{b:3.5,n:['B4'],d:0.5,f:1}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:0.5},{b:1.5,n:['D4'],d:0.5},{b:2,n:['E4'],d:2}] },
+          { sec:1, num:6, chord:'Em', lyric:'...sâu đậm nhường nào',
+            rh:[{b:0,n:['A4'],d:1.5,f:1},{b:1.5,n:['E5'],d:0.5,f:3},{b:2,n:['G5'],d:1.5,f:5},{b:3.5,n:['G5'],d:0.5,f:5}],
+            lh:[{b:0,n:['E2'],d:0.5},{b:0.5,n:['B2'],d:0.5},{b:1,n:['E3'],d:0.5},{b:1.5,n:['F3'],d:0.5},{b:2,n:['G3'],d:2}] },
+          { sec:1, num:7, chord:'F', lyric:'Tôi yêu bạn thật nhiều...',
+            rh:[{b:0,n:['A5'],d:1.5,f:3},{b:1.5,n:['B5'],d:0.5,f:4},{b:2,n:['C6'],d:1.5,f:5},{b:3.5,n:['A5'],d:0.5,f:3}],
+            lh:[{b:0,n:['F2'],d:0.5},{b:0.5,n:['C3'],d:0.5},{b:1,n:['F3'],d:0.5},{b:1.5,n:['G3'],d:0.5},{b:2,n:['A3'],d:2}] },
+          { sec:1, num:8, chord:'C', lyric:'...biết mấy',
+            rh:[{b:0,n:['G5'],d:3,f:5},{b:3,n:['E5'],d:0.5,f:3},{b:3.5,n:['D5'],d:0.5,f:2}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:0.5},{b:1.5,n:['D4'],d:0.5},{b:2,n:['E4'],d:2}] },
+          { sec:1, num:9, chord:'Dm', lyric:'Tình cảm của tôi...',
+            rh:[{b:0,n:['D5'],d:1.5,f:2},{b:1.5,n:['D5'],d:0.5,f:2},{b:2,n:['D5'],d:1,f:2},{b:3,n:['E5'],d:0.5,f:3},{b:3.5,n:['D5'],d:0.5,f:2}],
+            lh:[{b:0,n:['D3'],d:0.5},{b:0.5,n:['A3'],d:0.5},{b:1,n:['D4'],d:0.5},{b:1.5,n:['E4'],d:0.5},{b:2,n:['F4'],d:2}] },
+          { sec:1, num:10, chord:'F', lyric:'...cũng là chân thật',
+            rh:[{b:0,n:['C5'],d:1.5,f:1},{b:1.5,n:['C5'],d:0.5,f:1},{b:2,n:['C5'],d:1,f:1},{b:3,n:['D5'],d:0.5,f:2},{b:3.5,n:['E5'],d:0.5,f:3}],
+            lh:[{b:0,n:['F2'],d:0.5},{b:0.5,n:['C3'],d:0.5},{b:1,n:['F3'],d:0.5},{b:1.5,n:['G3'],d:0.5},{b:2,n:['A3'],d:2}] },
+          { sec:1, num:11, chord:'G', lyric:'Ánh trăng nói hộ...',
+            rh:[{b:0,n:['D5'],d:1.5,f:3},{b:1.5,n:['C5'],d:0.5,f:2},{b:2,n:['A4'],d:1,f:1},{b:3,n:['E5'],d:1,f:4}],
+            lh:[{b:0,n:['G2'],d:0.5},{b:0.5,n:['D3'],d:0.5},{b:1,n:['G3'],d:0.5},{b:1.5,n:['A3'],d:0.5},{b:2,n:['B3'],d:2}] },
+          { sec:1, num:12, chord:'C', lyric:'...lòng tôi',
+            rh:[{b:0,n:['C5'],d:3.5,f:1},{b:3.5,n:['G4'],d:0.5,f:1}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:0.5},{b:1.5,n:['D4'],d:0.5},{b:2,n:['E4'],d:2}] },
+          { sec:2, num:20, chord:'C', lyric:'Điệp khúc: Nhẹ nhàng một nụ hôn...',
+            rh:[{b:0,n:['C5'],d:3,f:1},{b:3,n:['E5'],d:0.5,f:3},{b:3.5,n:['G5'],d:0.5,f:5}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:0.5},{b:1.5,n:['G3'],d:0.5},{b:2,n:['E4'],d:0.5},{b:2.5,n:['G3'],d:0.5},{b:3,n:['C4'],d:0.5},{b:3.5,n:['G3'],d:0.5}] },
+          { sec:2, num:21, chord:'Em', lyric:'...đã làm tim tôi rung động',
+            rh:[{b:0,n:['E5'],d:1.5,f:3},{b:1.5,n:['D5'],d:0.5,f:2},{b:2,n:['C5'],d:1,f:1},{b:3,n:['G5'],d:1,f:5}],
+            lh:[{b:0,n:['E2'],d:0.5},{b:0.5,n:['B2'],d:0.5},{b:1,n:['E3'],d:0.5},{b:1.5,n:['B2'],d:0.5},{b:2,n:['G3'],d:0.5},{b:2.5,n:['B2'],d:0.5},{b:3,n:['E3'],d:0.5},{b:3.5,n:['B2'],d:0.5}] },
+          { sec:2, num:22, chord:'Am', lyric:'Đoạn tình cảm sâu sắc...',
+            rh:[{b:0,n:['C5'],d:3,f:2},{b:3,n:['A4'],d:0.5,f:1},{b:3.5,n:['B4'],d:0.5,f:2}],
+            lh:[{b:0,n:['A2'],d:0.5},{b:0.5,n:['E3'],d:0.5},{b:1,n:['A3'],d:0.5},{b:1.5,n:['E3'],d:0.5},{b:2,n:['C4'],d:0.5},{b:2.5,n:['E3'],d:0.5},{b:3,n:['A3'],d:0.5},{b:3.5,n:['E3'],d:0.5}] },
+          { sec:2, num:23, chord:'F → G', lyric:'...khiến tôi nhớ mãi không quên',
+            rh:[{b:0,n:['A4'],d:1.5,f:2},{b:1.5,n:['B4'],d:0.5,f:3},{b:2,n:['A4'],d:1,f:2},{b:3,n:['G4'],d:1,f:1}],
+            lh:[{b:0,n:['F2'],d:0.5},{b:0.5,n:['C3'],d:0.5},{b:1,n:['F3'],d:0.5},{b:1.5,n:['C3'],d:0.5},{b:2,n:['G2'],d:0.5},{b:2.5,n:['D3'],d:0.5},{b:3,n:['G3'],d:0.5},{b:3.5,n:['D3'],d:0.5}] },
+          { sec:3, num:39, chord:'G', lyric:'Ánh trăng nói hộ lòng tôi...',
+            rh:[{b:0,n:['D5'],d:1.5,f:3},{b:1.5,n:['B4'],d:0.5,f:1},{b:2,n:['C5'],d:1,f:2},{b:3,n:['D5'],d:1,f:3}],
+            lh:[{b:0,n:['G2'],d:0.5},{b:0.5,n:['D3'],d:0.5},{b:1,n:['G3'],d:0.5},{b:1.5,n:['A3'],d:0.5},{b:2,n:['B3'],d:2}] },
+          { sec:3, num:40, chord:'C (Kết)', lyric:'C5 ngân kết bài trọn vẹn',
+            rh:[{b:0,n:['C5'],d:4,f:1}],
+            lh:[{b:0,n:['C3'],d:0.5},{b:0.5,n:['G3'],d:0.5},{b:1,n:['C4'],d:0.5},{b:1.5,n:['D4'],d:0.5},{b:2,n:['E4'],d:1},{b:3,n:['G4'],d:1}] },
+        ]
+      }
+    };
+
+    // ====== App State ======
+    let curSongKey = 'jingle', curSecFilter = -1, handMode = 'both';
+    let bpm = 104, transpose = 0, metroOn = true, swingOn = true, countInOn = true, fallingOn = true;
+    let staffOn = true, waitModeOn = false, rampOn = false;
+    let loopOn = false, loopA = 0, loopB = 3;
+    let isPlaying = false, rafId = null, playStartTime = 0, timeline = [], totalBeats = 0, triggeredSet = new Set();
+    let waitTargets = new Set(), waitPausedAt = null;
+    let scoreHits = 0, scoreTotal = 0, scoreCombo = 0;
+
+    function updateScoreHud() {
+      const pct = scoreTotal ? Math.round((scoreHits / scoreTotal) * 100) : 100;
+      const stars = scoreTotal < 3 ? '☆☆☆' : (pct >= 90 ? '★★★' : pct >= 70 ? '★★☆' : '★☆☆');
+      const el = document.getElementById('scoreHud');
+      if (el) el.textContent = `🏆 Điểm: ${pct}% · 🔥 Combo: ${scoreCombo} · ${stars}`;
+    }
+
+    function handleUserNoteInput(midi) {
+      if (!isPlaying || !waitModeOn || !waitTargets.size) return;
+      if (waitTargets.has(midi)) {
+        waitTargets.delete(midi);
+        scoreHits++; scoreTotal++; scoreCombo++;
+        updateScoreHud();
+        if (waitTargets.size === 0 && waitPausedAt !== null) {
+          // Resume playback smoothly from paused beat
+          playStartTime = performance.now() - (waitPausedAt / (bpm / 60)) * 1000;
+          waitPausedAt = null;
+        }
+      } else {
+        scoreTotal++; scoreCombo = 0;
+        updateScoreHud();
+      }
+    }
+
+    // ====== Live Grand Staff SVG Renderer (Treble + Bass Clef) ======
+    const DIA_MAP = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6]; // C,C#,D,D#,E,F,F#,G,G#,A,A#,B -> diatonic step
+    const IS_SHARP = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
+    function midiToDia(m) { return Math.floor(m / 12) * 7 + DIA_MAP[m % 12]; }
+
+    function renderGrandStaff(lhMidis = [], rhMidis = []) {
+      if (!staffOn) return;
+      const svg = document.getElementById('staffSvg');
+      if (!svg) return;
+      let html = '';
+      // Treble staff lines (y = 18, 26, 34, 42, 50) & Bass staff lines (y = 68, 76, 84, 92, 100)
+      [18, 26, 34, 42, 50, 68, 76, 84, 92, 100].forEach(y => {
+        html += `<line x1="18" y1="${y}" x2="448" y2="${y}" stroke="#b9a593" stroke-width="1"/>`;
+      });
+      html += `<line x1="18" y1="18" x2="18" y2="100" stroke="#543a2b" stroke-width="2.5"/>`;
+      html += `<text x="24" y="47" font-size="34" fill="#543a2b">𝄞</text>`;
+      html += `<text x="24" y="96" font-size="30" fill="#543a2b">𝄢</text>`;
+
+      // Reference: E4 (midi 64, dia 37) = y 50 (bottom line of treble); G2 (midi 43, dia 25) = y 100 (bottom line of bass)
+      const drawNotes = (midis, color, startX, isTreble) => {
+        midis.forEach((m, i) => {
+          const dia = midiToDia(m);
+          const y = isTreble ? 50 - (dia - 37) * 4 : 100 - (dia - 25) * 4;
+          const x = startX + i * 28;
+          if (y < 6 || y > 112) return;
+          if (IS_SHARP[m % 12]) html += `<text x="${x - 13}" y="${y + 4}" font-size="11" font-weight="800" fill="${color}">♯</text>`;
+          if (m === 60) html += `<line x1="${x - 9}" y1="${y}" x2="${x + 9}" y2="${y}" stroke="${color}" stroke-width="1.3"/>`;
+          html += `<ellipse cx="${x}" cy="${y}" rx="5.5" ry="4" fill="${color}" transform="rotate(-18 ${x} ${y})"/>`;
+          html += `<text x="${x}" y="${y - 7}" font-size="9" font-weight="700" text-anchor="middle" fill="${color}">${midiToNote(m)}</text>`;
+        });
+      };
+      drawNotes(lhMidis.slice(0, 4), '#d97706', 95, false);
+      drawNotes(rhMidis.slice(0, 5), '#0f766e', 230, true);
+      if (waitTargets.size) {
+        const wt = [...waitTargets];
+        drawNotes(wt.filter(m => m < 60), '#dc2626', 140, false);
+        drawNotes(wt.filter(m => m >= 60), '#dc2626', 320, true);
+      }
+      svg.innerHTML = html;
+    }
+
+    // ====== Standard MIDI (.mid) Binary File Importer ======
+    function parseMidiBuffer(buf, fileName) {
+      const view = new DataView(buf);
+      let pos = 0;
+      const readStr = (n) => { let s = ''; for (let i = 0; i < n; i++) s += String.fromCharCode(view.getUint8(pos++)); return s; };
+      const readU16 = () => { const v = view.getUint16(pos); pos += 2; return v; };
+      const readU32 = () => { const v = view.getUint32(pos); pos += 4; return v; };
+      const readVar = () => { let v = 0; while (true) { const b = view.getUint8(pos++); v = (v << 7) | (b & 0x7f); if (!(b & 0x80)) break; } return v; };
+
+      if (readStr(4) !== 'MThd') throw new Error('Không phải file MIDI (.mid) hợp lệ.');
+      readU32(); readU16();
+      const numTracks = readU16();
+      const ticksPerBeat = readU16() || 480;
+      const rawNotes = [];
+
+      for (let t = 0; t < numTracks; t++) {
+        if (pos + 8 > view.byteLength) break;
+        const hdr = readStr(4);
+        const len = readU32();
+        const end = pos + len;
+        if (hdr !== 'MTrk') { pos = end; continue; }
+        let tick = 0, running = 0;
+        const open = {};
+        while (pos < end) {
+          tick += readVar();
+          let status = view.getUint8(pos);
+          if (status & 0x80) { running = status; pos++; } else status = running;
+          const type = status & 0xf0;
+          if (type === 0x90 || type === 0x80) {
+            const note = view.getUint8(pos++), vel = view.getUint8(pos++);
+            if (type === 0x90 && vel > 0) { open[note] = tick; }
+            else if (open[note] !== undefined) {
+              rawNotes.push({ midi: note, startBeat: open[note] / ticksPerBeat, dur: Math.max(0.25, (tick - open[note]) / ticksPerBeat) });
+              delete open[note];
+            }
+          } else if (type === 0xc0 || type === 0xd0) pos += 1;
+          else if (type === 0xa0 || type === 0xb0 || type === 0xe0) pos += 2;
+          else if (status === 0xff) { pos++; pos += readVar(); }
+          else if (status === 0xf0 || status === 0xf7) { pos += readVar(); }
+          else break;
+        }
+        pos = end;
+      }
+      if (!rawNotes.length) throw new Error('File MIDI không chứa nốt nhạc.');
+
+      // Group into 4/4 bars (up to 32 bars)
+      const maxBar = Math.min(32, Math.ceil(Math.max(...rawNotes.map(n => n.startBeat)) / 4) + 1);
+      const bars = [];
+      for (let bi = 0; bi < maxBar; bi++) {
+        const bStart = bi * 4, bEnd = bStart + 4;
+        const inBar = rawNotes.filter(n => n.startBeat >= bStart && n.startBeat < bEnd);
+        const rh = inBar.filter(n => n.midi >= 60).map(n => ({ b: +(n.startBeat - bStart).toFixed(2), n: [midiToNote(n.midi)], d: Math.min(4, +n.dur.toFixed(2)) }));
+        const lh = inBar.filter(n => n.midi < 60).map(n => ({ b: +(n.startBeat - bStart).toFixed(2), n: [midiToNote(n.midi)], d: Math.min(4, +n.dur.toFixed(2)) }));
+        if (rh.length || lh.length) bars.push({ sec: 0, num: bi + 1, chord: `Ô ${bi + 1}`, lyric: `${rh.length + lh.length} nốt MIDI`, rh, lh });
+      }
+      const cleanName = fileName.replace(/\.(mid|midi)$/i, '');
+      const key = 'midi_' + Date.now();
+      SONGS[key] = {
+        title: cleanName,
+        subtitle: `📂 Nhập từ file MIDI (${bars.length} ô nhịp · ${rawNotes.length} nốt) • Hỗ trợ đầy đủ Nốt rơi, Chờ bấm, Dịch giọng & Lặp A–B`,
+        defaultBpm: 90, beatsPerBar: 4, hasSwing: false,
+        beatHint: 'Bản nhạc nhập trực tiếp từ file MIDI chuẩn (.mid). Dùng thanh BPM để giảm tốc độ khi mới tập.',
+        sections: ['Toàn bài MIDI'],
+        chords: [{ name:'MIDI', vi:'Tự động tách tay tại Đô giữa (C4)', en:'LH < C4 · RH ≥ C4', notes:['C4','E4','G4'], bass:'C3' }],
+        guideLeft: [`<b>Nguồn:</b> File <code>${fileName}</code> (${rawNotes.length} nốt nhạc).`, '<b>Tự động tách tay:</b> Nốt từ C4 trở lên vào Tay phải (xanh), dưới C4 vào Tay trái (cam).'],
+        guideRight: ['<b>Mẹo luyện tập:</b> Bật ⏳ <b>Chờ bấm (Wait Mode)</b> để tập từng nốt một cách chính xác tuyệt đối!'],
+        bars
+      };
+      const tabs = document.querySelector('.song-tabs');
+      const btn = document.createElement('button');
+      btn.className = 'song-tab';
+      btn.dataset.song = key;
+      btn.innerHTML = `<div class="st-title">📂 ${cleanName}</div><div class="st-meta">MIDI Import · ${bars.length} ô nhịp</div>`;
+      btn.onclick = () => {
+        curSongKey = key; curSecFilter = -1; transpose = 0;
+        document.getElementById('trVal').textContent = '0';
+        document.querySelectorAll('.song-tab').forEach(t => t.classList.toggle('active', t === btn));
+        renderSong();
+      };
+      tabs.appendChild(btn);
+      btn.click();
+    }
+
+    const fallingCanvas = document.getElementById('fallingCanvas');
+    const fCtx = fallingCanvas.getContext('2d');
+    const countInOverlay = document.getElementById('countInOverlay');
+    const nowText = document.getElementById('nowPlayingText');
+    const loopStartSel = document.getElementById('loopStart');
+    const loopEndSel = document.getElementById('loopEnd');
+    const loopToggleBtn = document.getElementById('loopToggle');
+
+    function getActiveBars() {
+      const s = SONGS[curSongKey];
+      const filtered = curSecFilter === -1 ? s.bars : s.bars.filter(b => b.sec === curSecFilter);
+      if (loopOn) {
+        const a = Math.max(0, Math.min(loopA, filtered.length - 1));
+        const b = Math.max(a, Math.min(loopB, filtered.length - 1));
+        return filtered.slice(a, b + 1).map((bar, idx) => ({ bar, origIdx: a + idx }));
+      }
+      return filtered.map((bar, idx) => ({ bar, origIdx: idx }));
+    }
+
+    function applySwing(beat) {
+      const s = SONGS[curSongKey];
+      if (!swingOn || !s.hasSwing) return beat;
+      const frac = beat - Math.floor(beat);
+      if (Math.abs(frac - 0.5) < 0.05) return Math.floor(beat) + 0.62;
+      return beat;
+    }
+
+    function buildTimeline() {
+      const s = SONGS[curSongKey];
+      const items = getActiveBars();
+      const events = [];
+      let cursor = 0;
+
+      items.forEach(({ bar, origIdx }) => {
+        for (let bt = 0; bt < s.beatsPerBar; bt++) {
+          events.push({ kind: 'beat', beat: cursor + bt, barBeat: bt, origIdx, bar });
+        }
+        if (handMode === 'both' || handMode === 'lh') {
+          bar.lh.forEach(ev => {
+            const b = cursor + applySwing(ev.b);
+            ev.n.forEach(n => events.push({ kind: 'lh', beat: b, dur: ev.d, midi: noteToMidi(n) + transpose, origIdx, bar }));
+          });
+        }
+        if (handMode === 'both' || handMode === 'rh') {
+          bar.rh.forEach(ev => {
+            const b = cursor + applySwing(ev.b);
+            ev.n.forEach(n => events.push({ kind: 'rh', beat: b, dur: ev.d, midi: noteToMidi(n) + transpose, f: ev.f, origIdx, bar }));
+          });
+        }
+        cursor += s.beatsPerBar;
+      });
+      timeline = events;
+      totalBeats = cursor;
+    }
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('fallingWrap');
+      fallingCanvas.width = wrap.clientWidth * window.devicePixelRatio;
+      fallingCanvas.height = wrap.clientHeight * window.devicePixelRatio;
+      fCtx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawFallingNotes(currentBeat) {
+      if (!fallingOn) return;
+      const w = fallingCanvas.width / window.devicePixelRatio;
+      const h = fallingCanvas.height / window.devicePixelRatio;
+      fCtx.clearRect(0, 0, w, h);
+
+      // Subtle vertical guide lines
+      fCtx.strokeStyle = 'rgba(255,255,255,0.05)';
+      fCtx.lineWidth = 1;
+      for (let i = 1; i < WHITE_KEYS.length; i++) {
+        const x = (i / WHITE_KEYS.length) * w;
+        fCtx.beginPath(); fCtx.moveTo(x, 0); fCtx.lineTo(x, h); fCtx.stroke();
+      }
+
+      const lookAhead = 4.5; // beats visible above keyboard
+      const pxPerBeat = h / lookAhead;
+
+      timeline.forEach(ev => {
+        if (ev.kind !== 'lh' && ev.kind !== 'rh') return;
+        const g = keyGeom[ev.midi];
+        if (!g) return;
+        const dt = ev.beat - currentBeat;
+        if (dt > lookAhead || dt + ev.dur < -0.2) return;
+
+        const yBottom = h - dt * pxPerBeat;
+        const barH = Math.max(14, ev.dur * pxPerBeat - 3);
+        const yTop = yBottom - barH;
+        const x = g.xFrac * w + 2;
+        const bw = Math.max(10, g.wFrac * w - 4);
+
+        fCtx.fillStyle = ev.kind === 'rh' ? '#14b8a6' : '#f59e0b';
+        fCtx.beginPath();
+        fCtx.roundRect(x, yTop, bw, barH, 5);
+        fCtx.fill();
+
+        if (barH >= 18) {
+          fCtx.fillStyle = '#140c08';
+          fCtx.font = '700 10px "Be Vietnam Pro", sans-serif';
+          fCtx.textAlign = 'center';
+          const label = ev.f ? String(ev.f) : midiToNote(ev.midi).replace(/\d/, '');
+          fCtx.fillText(label, x + bw / 2, yBottom - 5);
+        }
+      });
+    }
+
+    function animationLoop() {
+      if (!isPlaying) return;
+
+      // If waiting for user to press required notes in Wait Mode
+      if (waitModeOn && waitPausedAt !== null && waitTargets.size > 0) {
+        drawFallingNotes(waitPausedAt);
+        highlightMidi([], []);
+        rafId = requestAnimationFrame(animationLoop);
+        return;
+      }
+
+      const elapsedSec = (performance.now() - playStartTime) / 1000;
+      const curBeat = elapsedSec * (bpm / 60);
+
+      if (curBeat >= totalBeats) {
+        // Auto-Tempo Ramp (+5% BPM each completed loop up to 150)
+        if (rampOn && bpm < 150) {
+          bpm = Math.min(150, Math.round(bpm * 1.05));
+          document.getElementById('bpmSlider').value = bpm;
+          document.getElementById('bpmVal').textContent = bpm;
+        }
+        playStartTime = performance.now();
+        triggeredSet.clear();
+        rafId = requestAnimationFrame(animationLoop);
+        return;
+      }
+
+      const activeLH = [], activeRH = [];
+      const newWaitNotes = [];
+      timeline.forEach((ev, idx) => {
+        if (ev.beat <= curBeat && !triggeredSet.has(idx)) {
+          triggeredSet.add(idx);
+          if (ev.kind === 'beat') {
+            document.querySelectorAll('.beat-dot').forEach((d, i) => d.classList.toggle('on', i === ev.barBeat));
+            document.querySelectorAll('.bar-card').forEach((c, i) => c.classList.toggle('playing', i === ev.origIdx));
+            nowText.textContent = `${SONGS[curSongKey].title} · Ô ${ev.bar.num} (${ev.bar.chord}) — "${ev.bar.lyric}"`;
+            if (metroOn) playClick(ev.barBeat === 0);
+          } else {
+            if (waitModeOn) {
+              newWaitNotes.push(ev.midi);
+            } else {
+              const durSec = (ev.dur * 60) / bpm;
+              playMidiNote(ev.midi, durSec, ev.kind === 'rh' ? 0.22 : 0.19);
+            }
+          }
+        }
+        if ((ev.kind === 'lh' || ev.kind === 'rh') && curBeat >= ev.beat && curBeat < ev.beat + ev.dur * 0.92) {
+          if (ev.kind === 'lh') activeLH.push(ev.midi);
+          else activeRH.push(ev.midi);
+        }
+      });
+
+      if (waitModeOn && newWaitNotes.length) {
+        newWaitNotes.forEach(m => waitTargets.add(m));
+        waitPausedAt = curBeat;
+      }
+
+      highlightMidi(activeLH, activeRH);
+      drawFallingNotes(curBeat);
+      rafId = requestAnimationFrame(animationLoop);
+    }
+
+    let countInTimers = [];
+    function startPlayback() {
+      if (isPlaying) return;
+      getCtx();
+      buildTimeline();
+      resizeCanvas();
+      isPlaying = true;
+      document.getElementById('playBtn').textContent = '⏸ Tạm dừng';
+
+      if (countInOn) {
+        const beatMs = (60 / bpm) * 1000;
+        const beats = SONGS[curSongKey].beatsPerBar === 6 ? 3 : 4;
+        countInOverlay.classList.add('show');
+        for (let i = 0; i < beats; i++) {
+          countInTimers.push(setTimeout(() => {
+            countInOverlay.textContent = String(i + 1);
+            playClick(i === 0);
+          }, i * beatMs));
+        }
+        countInTimers.push(setTimeout(() => {
+          countInOverlay.classList.remove('show');
+          if (!isPlaying) return;
+          triggeredSet.clear();
+          playStartTime = performance.now();
+          rafId = requestAnimationFrame(animationLoop);
+        }, beats * beatMs));
+      } else {
+        triggeredSet.clear();
+        playStartTime = performance.now();
+        rafId = requestAnimationFrame(animationLoop);
+      }
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      waitTargets.clear();
+      waitPausedAt = null;
+      countInTimers.forEach(clearTimeout);
+      countInTimers = [];
+      countInOverlay.classList.remove('show');
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById('playBtn').textContent = '▶ Phát bản nhạc';
+      document.querySelectorAll('.bar-card').forEach(c => c.classList.remove('playing'));
+      document.querySelectorAll('.beat-dot').forEach(d => d.classList.remove('on'));
+      highlightMidi([], []);
+      drawFallingNotes(-10);
+    }
+
+    // ====== Render UI ======
+    function renderSong() {
+      stopPlayback();
+      const s = SONGS[curSongKey];
+      bpm = s.defaultBpm;
+      document.getElementById('bpmSlider').value = bpm;
+      document.getElementById('bpmVal').textContent = bpm;
+      document.getElementById('songSubtitle').textContent = s.subtitle;
+      document.getElementById('beatHint').textContent = s.beatHint;
+      document.getElementById('heroTitle').textContent = `🎄 ${s.title.toUpperCase()} — PIANO STUDIO PRO`;
+
+      const pills = document.getElementById('sectionPills');
+      pills.innerHTML = `<button class="sec-pill ${curSecFilter === -1 ? 'active' : ''}" data-sec="-1">Tất cả</button>` +
+        s.sections.map((n, i) => `<button class="sec-pill ${curSecFilter === i ? 'active' : ''}" data-sec="${i}">${n}</button>`).join('');
+      pills.querySelectorAll('.sec-pill').forEach(btn => {
+        btn.onclick = () => { curSecFilter = +btn.dataset.sec; loopOn = false; loopToggleBtn.textContent = 'TẮT'; loopToggleBtn.classList.remove('active'); renderBars(); pills.querySelectorAll('.sec-pill').forEach(b => b.classList.toggle('active', b === btn)); };
+      });
+
+      renderBars();
+
+      const cg = document.getElementById('chordsGrid');
+      cg.innerHTML = s.chords.map((c, i) => `<div class="chord-card" data-ci="${i}"><h3>${c.name}</h3><div class="vi">${c.vi}</div><div class="en">${c.en}</div></div>`).join('');
+      cg.querySelectorAll('.chord-card').forEach(card => {
+        card.onclick = () => {
+          const c = s.chords[+card.dataset.ci];
+          const bMidi = noteToMidi(c.bass) + transpose;
+          const rMidis = c.notes.map(n => noteToMidi(n) + transpose);
+          playMidiNote(bMidi, 1.5, 0.22);
+          rMidis.forEach((m, i) => setTimeout(() => playMidiNote(m, 1.4, 0.16), i * 25));
+          highlightMidi([bMidi], rMidis);
+          nowText.textContent = `Hợp âm ${c.name} (${c.vi})`;
+          cg.querySelectorAll('.chord-card').forEach(el => el.classList.toggle('active', el === card));
+        };
+      });
+
+      document.getElementById('guideGrid').innerHTML = `
+        <div class="guide-box"><h3>PHÂN TÍCH GIAI ĐIỆU &amp; SỐ NGÓN TAY</h3><ul class="guide-list">${s.guideLeft.map(x => `<li>• ${x}</li>`).join('')}</ul></div>
+        <div class="guide-box tinted"><h3>MẸO LUYỆN TẬP NHANH &amp; HIỆU QUẢ</h3><ul class="guide-list">${s.guideRight.map(x => `<li>• ${x}</li>`).join('')}</ul></div>
+      `;
+
+      document.getElementById('beatsWrap').innerHTML = Array.from({ length: s.beatsPerBar }, (_, i) => `<div class="beat-dot" data-beat="${i}">${i + 1}</div>`).join('');
+      resizeCanvas();
+      buildTimeline();
+      drawFallingNotes(0);
+    }
+
+    function renderBars() {
+      const s = SONGS[curSongKey];
+      const filtered = curSecFilter === -1 ? s.bars : s.bars.filter(b => b.sec === curSecFilter);
+
+      // Populate A-B loop selectors
+      loopStartSel.innerHTML = filtered.map((b, i) => `<option value="${i}">Ô ${b.num}</option>`).join('');
+      loopEndSel.innerHTML = filtered.map((b, i) => `<option value="${i}">Ô ${b.num}</option>`).join('');
+      loopA = 0; loopB = Math.min(3, filtered.length - 1);
+      loopStartSel.value = loopA; loopEndSel.value = loopB;
+
+      const bg = document.getElementById('barsGrid');
+      bg.innerHTML = filtered.map((bar, i) => `
+        <div class="bar-card ${loopOn && i >= loopA && i <= loopB ? 'in-loop' : ''}" data-bi="${i}">
+          <div class="bar-top"><span class="bar-chord">${bar.chord}</span><span class="bar-num">Ô ${bar.num}</span></div>
+          <div class="bar-lyric">${bar.lyric}</div>
+        </div>
+      `).join('');
+
+      bg.querySelectorAll('.bar-card').forEach(card => {
+        card.onclick = () => {
+          stopPlayback();
+          const bar = filtered[+card.dataset.bi];
+          const bMidi = bar.lh[0] ? bar.lh[0].n.map(n => noteToMidi(n) + transpose) : [];
+          const rMidi = bar.rh[0] ? bar.rh[0].n.map(n => noteToMidi(n) + transpose) : [];
+          bMidi.forEach(m => playMidiNote(m, 1.2, 0.2));
+          rMidi.forEach(m => playMidiNote(m, 1.2, 0.22));
+          highlightMidi(bMidi, rMidi);
+          bg.querySelectorAll('.bar-card').forEach(el => el.classList.toggle('playing', el === card));
+          nowText.textContent = `Ô ${bar.num} (${bar.chord}) — "${bar.lyric}"`;
+        };
+      });
+    }
+
+    // ====== Control Bindings ======
+    document.querySelectorAll('.song-tab').forEach(tab => {
+      tab.onclick = () => {
+        curSongKey = tab.dataset.song; curSecFilter = -1; transpose = 0;
+        document.getElementById('trVal').textContent = '0';
+        document.querySelectorAll('.song-tab').forEach(t => t.classList.toggle('active', t === tab));
+        renderSong();
+      };
+    });
+
+    document.getElementById('playBtn').onclick = () => (isPlaying ? stopPlayback() : startPlayback());
+    document.getElementById('stopBtn').onclick = stopPlayback;
+    document.getElementById('printBtn').onclick = () => window.print();
+    document.getElementById('bpmSlider').oninput = (e) => { bpm = +e.target.value; document.getElementById('bpmVal').textContent = bpm; };
+
+    document.getElementById('trDown').onclick = () => { transpose = Math.max(-7, transpose - 1); document.getElementById('trVal').textContent = transpose > 0 ? `+${transpose}` : transpose; buildTimeline(); drawFallingNotes(0); };
+    document.getElementById('trUp').onclick = () => { transpose = Math.min(7, transpose + 1); document.getElementById('trVal').textContent = transpose > 0 ? `+${transpose}` : transpose; buildTimeline(); drawFallingNotes(0); };
+
+    document.querySelectorAll('.hand-btn').forEach(btn => {
+      btn.onclick = () => { handMode = btn.dataset.hand; document.querySelectorAll('.hand-btn').forEach(b => b.classList.toggle('active', b === btn)); buildTimeline(); drawFallingNotes(0); };
+    });
+
+    document.getElementById('fallBtn').onclick = (e) => {
+      fallingOn = !fallingOn;
+      e.target.classList.toggle('active', fallingOn);
+      e.target.textContent = fallingOn ? '🌠 Nốt rơi: BẬT' : '🌠 Nốt rơi: TẮT';
+      document.getElementById('fallingWrap').classList.toggle('hidden', !fallingOn);
+      if (fallingOn) { resizeCanvas(); drawFallingNotes(0); }
+    };
+    document.getElementById('staffBtn').onclick = (e) => {
+      staffOn = !staffOn;
+      e.target.classList.toggle('active', staffOn);
+      e.target.textContent = staffOn ? '🎼 Khuông nhạc: BẬT' : '🎼 Khuông nhạc: TẮT';
+      document.getElementById('staffWrap').classList.toggle('hidden', !staffOn);
+      if (staffOn) renderGrandStaff([], []);
+    };
+    document.getElementById('waitBtn').onclick = (e) => {
+      waitModeOn = !waitModeOn;
+      waitTargets.clear(); waitPausedAt = null;
+      e.target.classList.toggle('active', waitModeOn);
+      e.target.textContent = waitModeOn ? '⏳ Chờ bấm: BẬT' : '⏳ Chờ bấm: TẮT';
+    };
+    document.getElementById('rampBtn').onclick = (e) => {
+      rampOn = !rampOn;
+      e.target.classList.toggle('active', rampOn);
+      e.target.textContent = rampOn ? '📈 Tăng tốc: BẬT' : '📈 Tăng tốc: TẮT';
+    };
+    document.getElementById('midiFileIn').onchange = async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const buf = await f.arrayBuffer();
+        parseMidiBuffer(buf, f.name);
+      } catch (err) {
+        alert('Lỗi đọc file MIDI: ' + err.message);
+      }
+      e.target.value = '';
+    };
+    document.getElementById('reverbBtn').onclick = (e) => {
+      reverbOn = !reverbOn;
+      if (reverbGain) reverbGain.gain.value = reverbOn ? 0.32 : 0;
+      e.target.classList.toggle('active', reverbOn);
+      e.target.textContent = reverbOn ? '🎼 Vang Pedal: BẬT' : '🎼 Vang Pedal: TẮT';
+    };
+    document.getElementById('swingBtn').onclick = (e) => {
+      swingOn = !swingOn;
+      e.target.classList.toggle('active', swingOn);
+      e.target.textContent = swingOn ? '🎷 Swing: BẬT' : '🎷 Swing: TẮT';
+      buildTimeline();
+    };
+    document.getElementById('countInBtn').onclick = (e) => {
+      countInOn = !countInOn;
+      e.target.classList.toggle('active', countInOn);
+      e.target.textContent = countInOn ? '⏱ Đếm vào: BẬT' : '⏱ Đếm vào: TẮT';
+    };
+    document.getElementById('metroBtn').onclick = (e) => {
+      metroOn = !metroOn;
+      e.target.classList.toggle('active', metroOn);
+      e.target.textContent = metroOn ? '🔔 Phách: BẬT' : '🔕 Phách: TẮT';
+    };
+
+    loopStartSel.onchange = () => { loopA = +loopStartSel.value; if (loopB < loopA) { loopB = loopA; loopEndSel.value = loopB; } updateLoopVisual(); };
+    loopEndSel.onchange = () => { loopB = +loopEndSel.value; if (loopB < loopA) { loopA = loopB; loopStartSel.value = loopA; } updateLoopVisual(); };
+    loopToggleBtn.onclick = () => {
+      loopOn = !loopOn;
+      loopToggleBtn.textContent = loopOn ? 'BẬT' : 'TẮT';
+      loopToggleBtn.classList.toggle('active', loopOn);
+      updateLoopVisual();
+    };
+    function updateLoopVisual() {
+      document.querySelectorAll('.bar-card').forEach((c, i) => c.classList.toggle('in-loop', loopOn && i >= loopA && i <= loopB));
+      buildTimeline();
+      drawFallingNotes(0);
+    }
+
+    // 15-min Practice Timer
+    const timerBtn = document.getElementById('timerBtn');
+    let pracLeft = 15 * 60, pracInt = null;
+    timerBtn.onclick = () => {
+      if (pracInt) { clearInterval(pracInt); pracInt = null; timerBtn.textContent = `⏱ Tiếp tục (${Math.floor(pracLeft/60)}:${String(pracLeft%60).padStart(2,'0')})`; return; }
+      pracInt = setInterval(() => {
+        pracLeft--;
+        if (pracLeft <= 0) { clearInterval(pracInt); pracInt = null; pracLeft = 15 * 60; timerBtn.textContent = '🎉 Hoàn thành 15 phút!'; return; }
+        timerBtn.textContent = `⏱ Đang luyện: ${Math.floor(pracLeft/60)}:${String(pracLeft%60).padStart(2,'0')}`;
+      }, 1000);
+    };
+
+    renderSong();
+  </script>
+</body>
+</html>
