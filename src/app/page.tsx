@@ -36,14 +36,14 @@ export default function HomePage() {
               Kết hợp trọn bộ Khóa 12 Tuần (48 bài), Lộ trình 4 trụ cột, Nốt rơi Synthesia, Khuông nhạc sống song song, Chế độ Chờ (Wait Mode) và hỗ trợ cắm đàn MIDI thật.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/pianolab" className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-extrabold text-emerald-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-300 sm:text-base">
-                <Music className="h-5 w-5" /> PianoLab 12 Tuần (48 bài)
+              <Link href="/daily" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-extrabold text-amber-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-amber-300 sm:text-base">
+                <GraduationCap className="h-5 w-5" /> Luyện 30 Ngày (Đọc nhạc · Ngón · Hợp âm)
               </Link>
-              <Link href="/studio" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-extrabold text-amber-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-amber-300 sm:text-base">
+              <Link href="/studio" className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-extrabold text-emerald-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-300 sm:text-base">
                 <Play className="h-5 w-5" /> Phòng Tập Pro (6 Tác phẩm)
               </Link>
-              <Link href="/roadmap" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 sm:text-base">
-                <GraduationCap className="h-5 w-5 text-amber-300" /> Lộ Trình 4 Bước
+              <Link href="/pianolab" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 sm:text-base">
+                <Music className="h-5 w-5 text-amber-300" /> PianoLab 12 Tuần
               </Link>
               <Link href="/canon" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 sm:text-base">
                 <BookOpen className="h-5 w-5 text-amber-300" /> Vòng Canon
