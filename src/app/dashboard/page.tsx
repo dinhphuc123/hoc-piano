@@ -10,8 +10,8 @@ import { useAuth } from '@/lib/useAuth';
 
 const TRACKS = [
   { href: '/daily', title: 'Luyện 30 Ngày', count: 'Đọc nhạc · Tập ngón · Hợp âm', color: 'from-amber-600 to-orange-700' },
+  { href: '/progressions', title: '35 Vòng Cảm Xúc', count: '7 Tâm trạng · Dịch 12 giọng', color: 'from-rose-600 to-pink-700' },
   { href: '/pianolab', title: 'PianoLab 12 Tuần', count: '48 bài · Bolero / Rumba / Từ điển', color: 'from-emerald-700 to-teal-800' },
-  { href: '/canon', title: 'Vòng Hợp Âm Canon', count: 'Cấp độ 1 · Giọng C · 1-5-8-5', color: 'from-[#543a2b] to-[#7d5b47]' },
   { href: '/studio', title: 'Phòng Tập Piano Pro', count: '6 Tác phẩm · Nốt rơi · MIDI', color: 'from-indigo-700 to-violet-800' },
 ];
 

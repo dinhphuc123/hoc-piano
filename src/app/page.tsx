@@ -45,6 +45,9 @@ export default function HomePage() {
               <Link href="/pianolab" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 sm:text-base">
                 <Music className="h-5 w-5 text-amber-300" /> PianoLab 12 Tuần
               </Link>
+              <Link href="/progressions" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 sm:text-base">
+                <Sparkles className="h-5 w-5 text-amber-300" /> 35 Vòng Cảm Xúc
+              </Link>
               <Link href="/canon" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 sm:text-base">
                 <BookOpen className="h-5 w-5 text-amber-300" /> Vòng Canon
               </Link>

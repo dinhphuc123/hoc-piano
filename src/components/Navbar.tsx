@@ -28,8 +28,8 @@ export function Navbar() {
 
   const links = [
     { href: '/daily', label: '30 Ngày', full: 'Luyện 30 Ngày', icon: GraduationCap },
+    { href: '/progressions', label: '35 Vòng', full: '35 Vòng Cảm Xúc', icon: BookOpen },
     { href: '/pianolab', label: '12 Tuần', full: 'PianoLab 12 Tuần', icon: Music },
-    { href: '/canon', label: 'Canon', full: 'Vòng Canon', icon: BookOpen },
     { href: '/studio', label: 'Tập Pro', full: 'Phòng tập Pro', icon: Music },
     { href: '/dashboard', label: 'Hồ sơ', full: 'Dashboard', icon: LayoutDashboard },
   ];
